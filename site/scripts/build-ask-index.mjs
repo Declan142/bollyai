@@ -7,6 +7,7 @@
 // downstream because the client can only answer from what this file contains.
 import fs from "node:fs";
 import path from "node:path";
+import { confirmedHome } from "../lib/availability-core.mjs";
 
 const siteRoot = process.cwd();
 const repoRoot = path.resolve(siteRoot, "..");
@@ -23,6 +24,14 @@ const clip = (s, n) => {
   const str = String(s).trim();
   if (str.length <= n) return str;
   return str.slice(0, n).replace(/\s+\S*$/, "").trim() + "…";
+};
+// India home: only from a fresh, first-party availability record (lib/availability-core.mjs).
+const indiaHomeFor = (slug) => {
+  const file = path.join(dataDir, "availability", "in", `${slug}.json`);
+  const home = fs.existsSync(file) ? confirmedHome(readJson(file)) : null;
+  if (!home) return null;
+  const d = new Date(`${home.checked_on}T00:00:00Z`);
+  return { s: home.service, d: d.toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }) };
 };
 const hasRealPoster = (src) => Boolean(src) && !src.includes("_fallback") && !src.endsWith(".svg");
 
@@ -159,6 +168,7 @@ for (const f of listJson(path.join(dataDir, "series"))) {
     e: endingSlugs.has(d.slug),
     pp: hasRealPoster(d.poster?.src),
     wtw: `/series/${d.slug}/where-to-watch/`,
+    ih: indiaHomeFor(d.slug),
     kw: buildKw({
       title, slug: d.slug, genres, origin: d.origin, platform: val(d.platform),
       logline: val(d.logline), basis: bm ? bm.basis : null, episodeProse

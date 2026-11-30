@@ -27,6 +27,7 @@ type Rec = {
   e: boolean;
   pp: boolean;
   wtw: string | null;
+  ih?: { s: string; d: string } | null;
   kw?: string;
 };
 
@@ -325,7 +326,7 @@ function VerdictCard({ rec, where }: { rec: Rec; where?: boolean }) {
           <h2 className="ask-answer__title">
             <a href={rec.u}>{rec.t}</a>
           </h2>
-          {rec.p && <span className="ask-answer__platform" data-where={where ? "" : undefined}>{where ? "Streams on " : ""}{rec.p}</span>}
+          {rec.p && <span className="ask-answer__platform" data-where={where ? "" : undefined}>{where ? (rec.ih ? `India: ${rec.ih.s}` : "India home not confirmed") : rec.p}</span>}
           {meta && <p className="ask-answer__meta">{meta}</p>}
         </div>
         {rec.v && (
@@ -338,7 +339,9 @@ function VerdictCard({ rec, where }: { rec: Rec; where?: boolean }) {
 
       <p className="ask-answer__lead">
         {where && rec.p
-          ? <>{rec.t} streams on <strong>{rec.p}</strong>{rec.o ? ` (${rec.o})` : ""}{rec.v ? <>. BollyAI calls it <strong>{RUNG_BLURB[rec.v] ?? rec.v.toLowerCase()}</strong>{rec.sc !== null ? <>, BollyMeter <strong>{rec.sc.toFixed(1)}</strong>.</> : "."}</> : "."}</>
+          ? <>{rec.ih
+              ? <>{rec.t} streams on <strong>{rec.ih.s}</strong> in India, per its own page checked on {rec.ih.d}</>
+              : <>The India streaming home of {rec.t} is not confirmed. Our record lists <strong>{rec.p}</strong>{rec.o ? ` (${rec.o})` : ""}, which is not proof of an India listing</>}{rec.v ? <>. BollyAI calls it <strong>{RUNG_BLURB[rec.v] ?? rec.v.toLowerCase()}</strong>{rec.sc !== null ? <>, BollyMeter <strong>{rec.sc.toFixed(1)}</strong>.</> : "."}</> : "."}</>
           : rec.v
             ? <>BollyAI calls {rec.t} <strong>{RUNG_BLURB[rec.v] ?? rec.v.toLowerCase()}</strong>{rec.sc !== null ? <>, BollyMeter <strong>{rec.sc.toFixed(1)}</strong>.</> : "."}</>
             : <>Here is what BollyAI has on {rec.t}.</>}

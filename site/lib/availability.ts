@@ -1,0 +1,124 @@
+import fs from "node:fs";
+import path from "node:path";
+import {
+  confirmedHome,
+  recordErrors,
+  titleProblem,
+  type AvailabilityRecord,
+  type ConfirmedHome
+} from "./availability-core.mjs";
+import { formatDate } from "./data";
+import type { Series } from "./series";
+
+type NetworkRow = { qid: string; networks: string[]; seasons_total: number | null };
+
+const root = path.resolve(process.cwd(), "..", "data", "availability");
+let records: Map<string, AvailabilityRecord> | null = null;
+let networks: Record<string, NetworkRow> | null = null;
+let networkDate = "";
+
+function loadRecords(): Map<string, AvailabilityRecord> {
+  if (records) return records;
+  const map = new Map<string, AvailabilityRecord>();
+  const dir = path.join(root, "in");
+  const errors: string[] = [];
+  for (const file of fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => f.endsWith(".json")) : []) {
+    const slug = file.replace(/\.json$/, "");
+    const record = JSON.parse(fs.readFileSync(path.join(dir, file), "utf8"));
+    errors.push(...recordErrors(record, slug));
+    map.set(slug, record as AvailabilityRecord);
+  }
+  // Fail the build rather than publish an availability claim that has no valid source.
+  if (errors.length) throw new Error(`data/availability/in is invalid:\n${errors.join("\n")}`);
+  records = map;
+  return map;
+}
+
+function networkRow(slug: string): NetworkRow | null {
+  if (!networks) {
+    const file = path.join(root, "original-network.json");
+    const raw = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, "utf8")) : { series: {}, fetched_on: "" };
+    networks = raw.series as Record<string, NetworkRow>;
+    networkDate = raw.fetched_on;
+  }
+  return networks[slug] ?? null;
+}
+
+export function indiaRecord(slug: string): AvailabilityRecord | null {
+  return loadRecords().get(slug) ?? null;
+}
+
+export function indiaHome(slug: string): ConfirmedHome | null {
+  return confirmedHome(indiaRecord(slug));
+}
+
+export function indiaTitleProblem(series: Series): string | null {
+  return titleProblem(series.platform.value, indiaRecord(series.slug));
+}
+
+// Same network, the name readers use.
+const NETWORK_SHORT: Record<string, string> = { "American Broadcasting Company": "ABC", "CBC Television": "CBC" };
+
+export type OriginalNetwork = { label: string; sourced: boolean; url: string | null; fetchedOn: string };
+
+// The original network per Wikidata when we could match the entity. Otherwise the network or
+// service in our own record, labelled as exactly that, because that field mixes the two.
+export function originalNetwork(series: Series): OriginalNetwork {
+  const row = networkRow(series.slug);
+  if (row?.networks.length) {
+    return { label: row.networks.map((n) => NETWORK_SHORT[n] ?? n).join(", "), sourced: true, url: `https://www.wikidata.org/wiki/${row.qid}`, fetchedOn: networkDate };
+  }
+  return { label: series.platform.value, sourced: false, url: null, fetchedOn: "" };
+}
+
+export type SeasonFacts = {
+  complete: boolean; // our season set is the whole run
+  range: string; // "Seasons 1 to 3"
+  covered: number;
+  total: number | null; // Wikidata's count, when it has one
+  sentence: string;
+};
+
+// "Complete" needs an ended show, an unbroken run from Season 1, and the same count on Wikidata.
+export function seasonFacts(series: Series): SeasonFacts {
+  const nums = series.seasons.map((s) => s.number).sort((a, b) => a - b);
+  const covered = nums.length;
+  const unbroken = nums.every((n, i) => n === i + 1);
+  const total = networkRow(series.slug)?.seasons_total ?? null;
+  const over = series.status === "ended" || series.status === "limited";
+  const complete = covered > 0 && unbroken && over && total === covered;
+  const range = !covered
+    ? "no seasons"
+    : covered === 1
+      ? `Season ${nums[0]}`
+      : unbroken
+        ? `Seasons 1 to ${covered}`
+        : `Seasons ${nums.join(", ")}`;
+  const t = series.title.value;
+  const sentence = complete
+    ? `${t} ran for ${covered} season${covered === 1 ? "" : "s"}, and BollyAI covers the full run.`
+    : `BollyAI covers ${range} of ${t}${total && total > covered ? `; Wikidata counts ${total} seasons in all` : ""}. This is our coverage, not the length of the show.`;
+  return { complete, range, covered, total, sentence };
+}
+
+// The one India answer used by the hub FAQ, its JSON-LD and the where-to-watch page.
+export function indiaAnswer(series: Series): string {
+  const t = series.title.value;
+  const home = indiaHome(series.slug);
+  if (home) {
+    const seasons = home.seasons_listed ? `, with ${home.seasons_listed} season${home.seasons_listed === 1 ? "" : "s"} listed` : "";
+    const access = home.access === "free-ads" ? "free with ads" : "a paid plan is needed";
+    return `${t} streams on ${home.service} in India, per ${home.service}'s own page checked on ${formatDate(home.checked_on)}${seasons} (${access}). Catalogues change, so check the page before you pay.`;
+  }
+  const net = originalNetwork(series);
+  const where = net.sourced ? `Its original network is ${net.label}, per Wikidata.` : `Our series record lists ${net.label}, which is not proof of an India listing.`;
+  return `The India streaming home of ${t} is not confirmed. BollyAI has no current listing from a streaming service's own India page. ${where}`;
+}
+
+export function checkLine(check: AvailabilityRecord["checks"][number]): string {
+  const when = formatDate(check.fetched_on);
+  if (check.result === "listed") return `${check.service} India listed the title on ${when}.`;
+  if (check.result === "not_available_notice")
+    return `${check.service} India has a page for the title, but on ${when} it said the title is not available to watch in India.`;
+  return `${check.service} India: the title's address did not open a page for the show on ${when}.`;
+}
