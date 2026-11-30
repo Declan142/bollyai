@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import type { DeskSlug } from "./desks";
 import type { Confidence, SourceValue } from "./data";
-import { checkLine, indiaAnswer, indiaHome, indiaRecord, originalNetwork, seasonFacts } from "./availability";
+import { indiaAnswer, indiaHome, seasonFacts } from "./availability";
 import { formatDate } from "./data";
 import { platformTokens } from "./availability-core.mjs";
 
@@ -252,8 +252,6 @@ export function moreOnPlatform(series: Series, limit = 6): Series[] {
 export function whereToWatchFaq(series: Series): Array<{ q: string; a: string }> {
   const t = series.title.value;
   const home = indiaHome(series.slug);
-  const record = indiaRecord(series.slug);
-  const net = originalNetwork(series);
   const lang = series.original_language.value;
   const faq: Array<{ q: string; a: string }> = [];
 
@@ -263,17 +261,9 @@ export function whereToWatchFaq(series: Series): Array<{ q: string; a: string }>
     a: home
       ? home.access === "free-ads"
         ? `${home.service} showed ${t} as free with ads when checked on ${formatDate(home.checked_on)}.`
-        : `Not on ${home.service}: when checked on ${formatDate(home.checked_on)} the page asked for a paid plan. BollyAI has not confirmed a free, legal option in India.`
+        : `No. ${home.service} asked for a paid plan when checked on ${formatDate(home.checked_on)}, and BollyAI has not confirmed a free, legal option in India.`
       : `Not known. BollyAI has not confirmed any legal India listing for ${t}, free or paid.`
   });
-  if (!home) {
-    faq.push({
-      q: `Is ${t} on ${net.label} in India?`,
-      a: `${net.sourced ? `${net.label} is the original network per Wikidata` : `${net.label} is what our series record lists`}. That says where the show belongs, not where it can be watched in India.${
-        record ? ` ${record.checks.map(checkLine).join(" ")}` : ""
-      }`
-    });
-  }
   faq.push({ q: `How many seasons of ${t} are there?`, a: seasonFacts(series).sentence });
   faq.push({
     q: `What language is ${t} in?`,

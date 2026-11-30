@@ -97,6 +97,17 @@ def test_undated_future_and_unlisted_records_fail():
     assert errors(good(status="unconfirmed", home=None))
 
 
+def test_newer_contradiction_and_wrong_show_fail():
+    rec = good()
+    rec["checks"].append({**rec["checks"][0], "fetched_on": "2026-12-02", "result": "not_available_notice"})
+    rec["checked_on"] = "2026-12-02"
+    assert errors(rec)
+    assert node(f"c.confirmedHome({json.dumps(rec)}, {NOW})") is None
+    rec = good(slug="succession", home={"service": "JioHotstar", "access": "subscription", "seasons_listed": 1})
+    rec["checks"][0].update(service="JioHotstar", url="https://www.hotstar.com/in/shows/the-bear/1")
+    assert any("another show" in e for e in node(f"c.recordErrors({json.dumps(rec)}, 'succession', {NOW})"))
+
+
 def test_confirmation_expires():
     rec = json.dumps(good())
     assert node(f"c.confirmedHome({rec}, {NOW})")["service"] == "Netflix"

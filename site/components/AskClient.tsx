@@ -341,7 +341,7 @@ function VerdictCard({ rec, where }: { rec: Rec; where?: boolean }) {
         {where && rec.p
           ? <>{rec.ih
               ? <>{rec.t} streams on <strong>{rec.ih.s}</strong> in India, per its own page checked on {rec.ih.d}</>
-              : <>The India streaming home of {rec.t} is not confirmed. Our record lists <strong>{rec.p}</strong>{rec.o ? ` (${rec.o})` : ""}, which is not proof of an India listing</>}{rec.v ? <>. BollyAI calls it <strong>{RUNG_BLURB[rec.v] ?? rec.v.toLowerCase()}</strong>{rec.sc !== null ? <>, BollyMeter <strong>{rec.sc.toFixed(1)}</strong>.</> : "."}</> : "."}</>
+              : <>We have not confirmed where {rec.t} streams in India. Our record lists <strong>{rec.p}</strong>{rec.o ? ` (${rec.o})` : ""}, which is not proof of an India listing</>}{rec.v ? <>. BollyAI calls it <strong>{RUNG_BLURB[rec.v] ?? rec.v.toLowerCase()}</strong>{rec.sc !== null ? <>, BollyMeter <strong>{rec.sc.toFixed(1)}</strong>.</> : "."}</> : "."}</>
           : rec.v
             ? <>BollyAI calls {rec.t} <strong>{RUNG_BLURB[rec.v] ?? rec.v.toLowerCase()}</strong>{rec.sc !== null ? <>, BollyMeter <strong>{rec.sc.toFixed(1)}</strong>.</> : "."}</>
             : <>Here is what BollyAI has on {rec.t}.</>}

@@ -54,7 +54,7 @@ export async function generateMetadata(props: { params: Promise<{ slug: string }
   const description = (
     home
       ? `${t} is on ${home.service} in India, checked ${formatDate(home.checked_on)} on its own page. Seasons, where to start and whether it is worth it.`
-      : `${t}: India streaming home not confirmed. ${net.sourced ? "Original network" : "On record"}: ${net.label}. ${facts.range} covered and where to start.`
+      : `${t}: India streaming home not confirmed. ${net.sourced ? "Made for" : "On record"}: ${net.label}. BollyAI covers ${facts.range}.`
   )
     .slice(0, 158)
     .replace(/[^.]$/, (tail) => `${tail}...`)
@@ -85,8 +85,11 @@ export default async function WhereToWatchPage(props: { params: Promise<{ slug: 
   const cohort = moreOnPlatform(series, 6);
   const seasonsAsc = [...series.seasons].sort((a, b) => a.number - b.number);
   const worthIt = peak?.verdict === "MUST-WATCH" || peak?.verdict === "WORTH-IT";
+  const modified =
+    record && record.checked_on > series.date_modified.slice(0, 10) ? record.checked_on : series.date_modified;
   const first = seasonsAsc[0];
-  const ottSlug = home ? ottPageSlug(home.service) : null;
+  const ottName = home ? home.service : plat;
+  const ottSlug = ottPageSlug(ottName);
   const renewalLine =
     series.renewal.state === "renewed"
       ? `Another season of ${t} has been confirmed.`
@@ -136,8 +139,8 @@ export default async function WhereToWatchPage(props: { params: Promise<{ slug: 
               </>
             ) : (
               <>
-                <strong>India home not confirmed.</strong> BollyAI has no current India listing for {t} from a
-                streaming service&apos;s own page. {net.sourced ? "Original network" : "Network or service on record"}:{" "}
+                <strong>We have not confirmed where {t} streams in India.</strong> BollyAI has no current listing from a
+                streaming service&apos;s own India page. {net.sourced ? "It was made for" : "Our record lists"}{" "}
                 <strong>{net.label}</strong>.
               </>
             )}
@@ -146,7 +149,7 @@ export default async function WhereToWatchPage(props: { params: Promise<{ slug: 
               : " Verdict still tracking."}
           </p>
           {latest && <SeasonVerdict rung={latest.verdict} />}
-          <DateModified value={series.date_modified} />
+          <DateModified value={modified} />
         </div>
       </section>
 
@@ -155,7 +158,7 @@ export default async function WhereToWatchPage(props: { params: Promise<{ slug: 
           <h2>How to Watch {t} in India</h2>
           <dl className="watch-faq">
             <div>
-              <dt>India home</dt>
+              <dt>Watch in India on</dt>
               <dd>
                 {home ? (
                   <>
@@ -163,7 +166,7 @@ export default async function WhereToWatchPage(props: { params: Promise<{ slug: 
                     {formatDate(home.checked_on)}. <a href={home.url}>Source page</a>
                   </>
                 ) : (
-                  "Not confirmed. We name a service only after reading the title on that service's India page."
+                  "Not confirmed yet."
                 )}
               </dd>
             </div>
@@ -173,12 +176,12 @@ export default async function WhereToWatchPage(props: { params: Promise<{ slug: 
                 <dd>
                   {home.access === "free-ads"
                     ? "Free with ads when checked."
-                    : `Paid plan needed when checked. ${home.service} shows the current plan or add-on on the page.`}
+                    : `Needs a paid plan (checked ${formatDate(home.checked_on)}).`}
                 </dd>
               </div>
             )}
             <div>
-              <dt>{net.sourced ? "Original network" : "Network or service on record"}</dt>
+              <dt>{net.sourced ? "Made for" : "Listed in our record as"}</dt>
               <dd>
                 {net.label}
                 {net.url ? (
@@ -186,9 +189,7 @@ export default async function WhereToWatchPage(props: { params: Promise<{ slug: 
                     {" "}
                     (<a href={net.url}>Wikidata</a>, read {formatDate(net.fetchedOn)})
                   </>
-                ) : (
-                  ", from our series record"
-                )}
+                ) : null}
                 . This is not an India listing.
               </dd>
             </div>
@@ -196,7 +197,7 @@ export default async function WhereToWatchPage(props: { params: Promise<{ slug: 
               <dt>Seasons</dt>
               <dd>
                 {facts.sentence}
-                {eps ? ` ${eps} episodes are in our ${facts.complete ? "record" : "coverage"}.` : ""}
+                {eps ? ` Our record has ${eps} episodes.` : ""}
                 {record?.note ? ` ${record.note}` : ""}
               </dd>
             </div>
@@ -217,26 +218,26 @@ export default async function WhereToWatchPage(props: { params: Promise<{ slug: 
 
         {!home && (
           <section className="panel">
-            <h2>What Is Still Unconfirmed</h2>
+            <h2>{record ? "What Is Still Unconfirmed" : "Before You Subscribe"}</h2>
             <dl className="watch-faq">
+              {record && (
+                <div>
+                  <dt>What we checked</dt>
+                  <dd>
+                    {record.checks.map((c, i) => (
+                      <span key={c.url}>
+                        {i > 0 ? " " : ""}
+                        {checkLine(c)} <a href={c.url}>See the {c.service} page</a>
+                      </span>
+                    ))}
+                  </dd>
+                </div>
+              )}
               <div>
-                <dt>What we checked</dt>
+                <dt>{record ? "Before you pay" : "Check the app first"}</dt>
                 <dd>
-                  {record
-                    ? record.checks.map((c, i) => (
-                        <span key={c.url}>
-                          {i > 0 ? " " : ""}
-                          {checkLine(c)} <a href={c.url}>Page</a>
-                        </span>
-                      ))
-                    : "No service page on file yet for this title."}
-                </dd>
-              </div>
-              <div>
-                <dt>Before you pay</dt>
-                <dd>
-                  Search for {t} inside the app of any service you already have. If it does not show up there, do not
-                  subscribe on the strength of a network name: a show&apos;s home channel abroad often has no India service.
+                  Search for {t} inside the app of any service you already have. Do not start a new plan for it until you
+                  see it listed there.
                 </dd>
               </div>
             </dl>
@@ -341,7 +342,7 @@ export default async function WhereToWatchPage(props: { params: Promise<{ slug: 
 
         <nav className="mesh-links" aria-label="Series links">
           <a href={`/series/${series.slug}/`}>Full {t} review</a>
-          {ottSlug && <a href={`/ott/${ottSlug}/`}>What&apos;s new on {home?.service}</a>}
+          {ottSlug && <a href={`/ott/${ottSlug}/`}>What&apos;s new on {ottName}</a>}
           <a href="/browse/">Browse all series</a>
         </nav>
       </section>

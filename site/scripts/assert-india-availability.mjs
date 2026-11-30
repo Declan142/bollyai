@@ -42,7 +42,9 @@ for (const slug of fs.readdirSync(out)) {
     const html = fs.readFileSync(file, "utf8");
     const record = records.get(slug) ?? null;
     const home = confirmedHome(record);
-    const text = strip(html);
+    // strip() drops meta tags, so their content is checked as text too.
+    const metas = [...html.matchAll(/<meta[^>]+content="([^"]*)"/g)].map((m) => m[1]).join(" . ");
+    const text = ` ${strip(html)} . ${strip(metas)}`;
     for (const re of CLAIMS) {
       for (const m of text.matchAll(re)) {
         if (home && m[1].trim() === home.service && m[0].startsWith(" streams on")) continue;

@@ -59,6 +59,8 @@ export function indiaTitleProblem(series: Series): string | null {
 // Same network, the name readers use.
 const NETWORK_SHORT: Record<string, string> = { "American Broadcasting Company": "ABC", "CBC Television": "CBC" };
 
+const listNames = (names: string[]) => (names.length < 2 ? names.join("") : `${names.slice(0, -1).join(", ")} and ${names.at(-1)}`);
+
 export type OriginalNetwork = { label: string; sourced: boolean; url: string | null; fetchedOn: string };
 
 // The original network per Wikidata when we could match the entity. Otherwise the network or
@@ -66,7 +68,7 @@ export type OriginalNetwork = { label: string; sourced: boolean; url: string | n
 export function originalNetwork(series: Series): OriginalNetwork {
   const row = networkRow(series.slug);
   if (row?.networks.length) {
-    return { label: row.networks.map((n) => NETWORK_SHORT[n] ?? n).join(", "), sourced: true, url: `https://www.wikidata.org/wiki/${row.qid}`, fetchedOn: networkDate };
+    return { label: listNames(row.networks.map((n) => NETWORK_SHORT[n] ?? n)), sourced: true, url: `https://www.wikidata.org/wiki/${row.qid}`, fetchedOn: networkDate };
   }
   return { label: series.platform.value, sourced: false, url: null, fetchedOn: "" };
 }
@@ -97,7 +99,7 @@ export function seasonFacts(series: Series): SeasonFacts {
   const t = series.title.value;
   const sentence = complete
     ? `${t} ran for ${covered} season${covered === 1 ? "" : "s"}, and BollyAI covers the full run.`
-    : `BollyAI covers ${range} of ${t}${total && total > covered ? `; Wikidata counts ${total} seasons in all` : ""}. This is our coverage, not the length of the show.`;
+    : `BollyAI covers ${range} of ${t}. ${total && total > covered ? `Wikidata lists ${total} seasons.` : "We have not confirmed the total number of seasons."}`;
   return { complete, range, covered, total, sentence };
 }
 
@@ -111,13 +113,13 @@ export function indiaAnswer(series: Series): string {
     return `${t} streams on ${home.service} in India, per ${home.service}'s own page checked on ${formatDate(home.checked_on)}${seasons} (${access}). Catalogues change, so check the page before you pay.`;
   }
   const net = originalNetwork(series);
-  const where = net.sourced ? `Its original network is ${net.label}, per Wikidata.` : `Our series record lists ${net.label}, which is not proof of an India listing.`;
-  return `The India streaming home of ${t} is not confirmed. BollyAI has no current listing from a streaming service's own India page. ${where}`;
+  const where = net.sourced ? `It was made for ${net.label}, per Wikidata.` : `Our series record lists ${net.label}, which is not proof of an India listing.`;
+  return `We have not confirmed where ${t} streams in India. BollyAI has no current listing from a streaming service's own India page. ${where}`;
 }
 
 export function checkLine(check: AvailabilityRecord["checks"][number]): string {
   const when = formatDate(check.fetched_on);
-  if (check.result === "listed") return `${check.service} India listed the title on ${when}.`;
+  if (check.result === "listed") return `${check.service} India listed the title on ${when}. That is too old to rely on now.`;
   if (check.result === "not_available_notice")
     return `${check.service} India has a page for the title, but on ${when} it said the title is not available to watch in India.`;
   return `${check.service} India: the title's address did not open a page for the show on ${when}.`;

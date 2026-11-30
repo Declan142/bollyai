@@ -5,15 +5,14 @@
 export const RECORD_MAX_AGE_DAYS = 180;
 const dayMs = 86_400_000;
 
-// Service name -> the only URL shapes accepted as first-party India evidence.
+// Service name -> the only URL shape accepted as first-party India evidence. Add a service
+// here only after one of its India title pages has been opened and read.
 const FIRST_PARTY = {
-  Netflix: [/^https:\/\/www\.netflix\.com\/in\/title\/\d+$/],
-  JioHotstar: [/^https:\/\/www\.hotstar\.com\/in\/(shows|tv|movies)\/[a-z0-9-]+\/\d+$/],
-  "Apple TV": [/^https:\/\/tv\.apple\.com\/in\/(show|movie)\/[a-z0-9-]+\/umc\.cmc\.[a-z0-9]+$/],
-  "Prime Video": [/^https:\/\/www\.primevideo\.com\/(region\/eu\/)?detail\/[A-Z0-9]+\/?$/, /^https:\/\/www\.aboutamazon\.in\/news\/.+/],
-  SonyLIV: [/^https:\/\/www\.sonyliv\.com\/shows\/.+/],
-  ZEE5: [/^https:\/\/www\.zee5\.com\/(web-series|tv-shows|movies)\/.+/]
+  Netflix: /^https:\/\/www\.netflix\.com\/in\/title\/\d+$/,
+  JioHotstar: /^https:\/\/www\.hotstar\.com\/in\/shows\/([a-z0-9-]+)\/\d+$/,
+  "Apple TV": /^https:\/\/tv\.apple\.com\/in\/show\/([a-z0-9-]+)\/umc\.cmc\.[a-z0-9]+$/
 };
+const squash = (s) => String(s).replace(/[^a-z0-9]/g, "");
 
 const BANNED = /justwatch|imdb|letterboxd|themoviedb|tmdb/i;
 const RESULTS = new Set(["listed", "not_available_notice", "no_title_page"]);
@@ -44,9 +43,11 @@ export function recordErrors(record, slug, now = Date.now()) {
   const checks = Array.isArray(record.checks) ? record.checks : [];
   if (!checks.length) bad("needs at least one check");
   for (const c of checks) {
-    const shapes = FIRST_PARTY[c?.service];
-    if (!shapes) bad(`unknown service ${c?.service}`);
-    else if (!shapes.some((re) => re.test(String(c.url)))) bad(`not a first-party India URL: ${c.url}`);
+    const shape = FIRST_PARTY[c?.service];
+    const match = shape && String(c.url).match(shape);
+    if (!shape) bad(`unknown service ${c?.service}`);
+    else if (!match) bad(`not a first-party India URL: ${c.url}`);
+    else if (match[1] && !squash(match[1]).includes(squash(slug))) bad(`URL is for another show: ${c.url}`);
     const day = isoDay(c?.fetched_on);
     if (!Number.isFinite(day)) bad("check needs fetched_on YYYY-MM-DD");
     else if (day > now + dayMs) bad("check is dated in the future");
@@ -59,7 +60,7 @@ export function recordErrors(record, slug, now = Date.now()) {
     if (!h || !ACCESS.has(h.access)) bad("confirmed needs home.service and home.access");
     else {
       if (!(h.seasons_listed === null || (Number.isInteger(h.seasons_listed) && h.seasons_listed > 0))) bad("seasons_listed must be a positive integer or null");
-      if (!checks.some((c) => c.service === h.service && c.result === "listed")) bad("confirmed home has no listed check on that service");
+      if (!listedCheck(record)) bad("confirmed home has no listed check on that service, or a newer check contradicts it");
     }
   } else if (record.status === "unconfirmed") {
     if (record.home !== null) bad("unconfirmed must have home null");
@@ -68,12 +69,19 @@ export function recordErrors(record, slug, now = Date.now()) {
   return errors;
 }
 
+// The newest check on the home service, and only if that newest check is a listing. A same-day
+// contradiction counts against the listing.
+function listedCheck(record) {
+  const mine = record.checks.filter((c) => c.service === record.home.service);
+  const newest = mine.map((c) => c.fetched_on).sort().at(-1);
+  const latest = mine.filter((c) => c.fetched_on === newest);
+  return latest.length && latest.every((c) => c.result === "listed") ? latest[0] : null;
+}
+
 // The check that supports the confirmed home, while it is fresh. Null means "not confirmed".
 export function confirmedHome(record, now = Date.now()) {
   if (!record || record.status !== "confirmed") return null;
-  const check = record.checks
-    .filter((c) => c.service === record.home.service && c.result === "listed")
-    .sort((a, b) => b.fetched_on.localeCompare(a.fetched_on))[0];
+  const check = listedCheck(record);
   if (!check || now - isoDay(check.fetched_on) > RECORD_MAX_AGE_DAYS * dayMs) return null;
   return { ...record.home, url: check.url, checked_on: check.fetched_on };
 }
