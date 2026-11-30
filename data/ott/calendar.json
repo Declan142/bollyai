@@ -1,127 +1,13 @@
 {
   "_provenance": {
+    "daily_source": {
+      "feed": "https://www.apple.com/tv-pr/news-feed.xml",
+      "scope": "Apple Originals streaming premieres checked against Apple TV India"
+    },
     "source": "official_announcements",
     "verification_rule": "official source or two distinct trade sources"
   },
   "entries": [
-    {
-      "_status": "verified",
-      "confidence": "verified",
-      "fetched_at": "2026-11-23T21:04:19Z",
-      "id": "film-way-of-the-warrior-kid",
-      "industry": {
-        "confidence": "verified",
-        "fetched_at": "2026-11-23T21:04:19Z",
-        "sources": [
-          {
-            "name": "Apple TV India",
-            "type": "press",
-            "url": "https://tv.apple.com/in/movie/way-of-the-warrior-kid/umc.cmc.21vzhs44oeejdkoxenkcdmre0"
-          },
-          {
-            "name": "Apple TV Press",
-            "type": "press",
-            "url": "https://www.apple.com/tv-pr/originals/way-of-the-warrior-kid/"
-          }
-        ],
-        "value": "streaming"
-      },
-      "language": {
-        "confidence": "verified",
-        "fetched_at": "2026-11-23T21:04:19Z",
-        "sources": [
-          {
-            "name": "Apple TV India",
-            "type": "press",
-            "url": "https://tv.apple.com/in/movie/way-of-the-warrior-kid/umc.cmc.21vzhs44oeejdkoxenkcdmre0"
-          },
-          {
-            "name": "Apple TV Press",
-            "type": "press",
-            "url": "https://www.apple.com/tv-pr/originals/way-of-the-warrior-kid/"
-          }
-        ],
-        "value": "en"
-      },
-      "platform": {
-        "confidence": "verified",
-        "fetched_at": "2026-11-23T21:04:19Z",
-        "sources": [
-          {
-            "name": "Apple TV India",
-            "type": "press",
-            "url": "https://tv.apple.com/in/movie/way-of-the-warrior-kid/umc.cmc.21vzhs44oeejdkoxenkcdmre0"
-          },
-          {
-            "name": "Apple TV Press",
-            "type": "press",
-            "url": "https://www.apple.com/tv-pr/originals/way-of-the-warrior-kid/"
-          }
-        ],
-        "value": "Apple TV+"
-      },
-      "qid": null,
-      "release_date": {
-        "confidence": "verified",
-        "fetched_at": "2026-11-23T21:04:19Z",
-        "sources": [
-          {
-            "name": "Apple TV India",
-            "type": "press",
-            "url": "https://tv.apple.com/in/movie/way-of-the-warrior-kid/umc.cmc.21vzhs44oeejdkoxenkcdmre0"
-          },
-          {
-            "name": "Apple TV Press",
-            "type": "press",
-            "url": "https://www.apple.com/tv-pr/originals/way-of-the-warrior-kid/"
-          }
-        ],
-        "value": "2026-11-25"
-      },
-      "section": "this_week",
-      "slug": null,
-      "source_type": "press",
-      "source_url": "https://tv.apple.com/in/movie/way-of-the-warrior-kid/umc.cmc.21vzhs44oeejdkoxenkcdmre0",
-      "sources": [
-        {
-          "name": "Apple TV India",
-          "type": "press",
-          "url": "https://tv.apple.com/in/movie/way-of-the-warrior-kid/umc.cmc.21vzhs44oeejdkoxenkcdmre0"
-        },
-        {
-          "name": "Apple TV Press",
-          "type": "press",
-          "url": "https://www.apple.com/tv-pr/originals/way-of-the-warrior-kid/"
-        }
-      ],
-      "title": {
-        "confidence": "verified",
-        "fetched_at": "2026-11-23T21:04:19Z",
-        "sources": [
-          {
-            "name": "Apple TV India",
-            "type": "press",
-            "url": "https://tv.apple.com/in/movie/way-of-the-warrior-kid/umc.cmc.21vzhs44oeejdkoxenkcdmre0"
-          },
-          {
-            "name": "Apple TV Press",
-            "type": "press",
-            "url": "https://www.apple.com/tv-pr/originals/way-of-the-warrior-kid/"
-          }
-        ],
-        "value": "Way of the Warrior Kid"
-      },
-      "type": "film",
-      "url": null,
-      "verdict_line": "English-language film listed for Apple TV+ on 2026-11-25.",
-      "verdict_line_basis": {
-        "kind": "calendar_facts",
-        "source_field": "calendar.platform_date_language",
-        "source_url": null
-      },
-      "verification": "official_source",
-      "week": "2026-W48"
-    },
     {
       "_status": "verified",
       "confidence": "verified",
@@ -176,7 +62,7 @@
         ],
         "value": "2026-12-02"
       },
-      "section": "coming",
+      "section": "this_week",
       "slug": null,
       "source_type": "press",
       "source_url": "https://www.netflix.com/tudum/articles/new-fall-movies-on-netflix",
@@ -284,7 +170,7 @@
         ],
         "value": "2026-12-04"
       },
-      "section": "coming",
+      "section": "this_week",
       "slug": null,
       "source_type": "press",
       "source_url": "https://tv.apple.com/in/movie/fraggle-rock-a-holiday-gift/umc.cmc.1w4haw75eryfelk71js2doeog",
@@ -327,9 +213,127 @@
       },
       "verification": "official_source",
       "week": "2026-W49"
+    },
+    {
+      "_status": "verified",
+      "confidence": "verified",
+      "fetched_at": "2026-11-26T03:46:12Z",
+      "id": "series-timberlake",
+      "industry": {
+        "confidence": "verified",
+        "fetched_at": "2026-11-26T03:46:12Z",
+        "sources": [
+          {
+            "name": "Apple TV India",
+            "type": "press",
+            "url": "https://tv.apple.com/in/show/timberlake/umc.cmc.4v3f5oodan8l5jvjcj6lo8j34"
+          },
+          {
+            "name": "Apple TV Press",
+            "type": "press",
+            "url": "https://www.apple.com/tv-pr/originals/timberlake/"
+          }
+        ],
+        "value": "streaming"
+      },
+      "language": {
+        "confidence": "verified",
+        "fetched_at": "2026-11-26T03:46:12Z",
+        "sources": [
+          {
+            "name": "Apple TV India",
+            "type": "press",
+            "url": "https://tv.apple.com/in/show/timberlake/umc.cmc.4v3f5oodan8l5jvjcj6lo8j34"
+          },
+          {
+            "name": "Apple TV Press",
+            "type": "press",
+            "url": "https://www.apple.com/tv-pr/originals/timberlake/"
+          }
+        ],
+        "value": "en"
+      },
+      "platform": {
+        "confidence": "verified",
+        "fetched_at": "2026-11-26T03:46:12Z",
+        "sources": [
+          {
+            "name": "Apple TV India",
+            "type": "press",
+            "url": "https://tv.apple.com/in/show/timberlake/umc.cmc.4v3f5oodan8l5jvjcj6lo8j34"
+          },
+          {
+            "name": "Apple TV Press",
+            "type": "press",
+            "url": "https://www.apple.com/tv-pr/originals/timberlake/"
+          }
+        ],
+        "value": "Apple TV+"
+      },
+      "qid": null,
+      "release_date": {
+        "confidence": "verified",
+        "fetched_at": "2026-11-26T03:46:12Z",
+        "sources": [
+          {
+            "name": "Apple TV India",
+            "type": "press",
+            "url": "https://tv.apple.com/in/show/timberlake/umc.cmc.4v3f5oodan8l5jvjcj6lo8j34"
+          },
+          {
+            "name": "Apple TV Press",
+            "type": "press",
+            "url": "https://www.apple.com/tv-pr/originals/timberlake/"
+          }
+        ],
+        "value": "2026-12-11"
+      },
+      "section": "coming",
+      "slug": null,
+      "source_type": "press",
+      "source_url": "https://tv.apple.com/in/show/timberlake/umc.cmc.4v3f5oodan8l5jvjcj6lo8j34",
+      "sources": [
+        {
+          "name": "Apple TV India",
+          "type": "press",
+          "url": "https://tv.apple.com/in/show/timberlake/umc.cmc.4v3f5oodan8l5jvjcj6lo8j34"
+        },
+        {
+          "name": "Apple TV Press",
+          "type": "press",
+          "url": "https://www.apple.com/tv-pr/originals/timberlake/"
+        }
+      ],
+      "title": {
+        "confidence": "verified",
+        "fetched_at": "2026-11-26T03:46:12Z",
+        "sources": [
+          {
+            "name": "Apple TV India",
+            "type": "press",
+            "url": "https://tv.apple.com/in/show/timberlake/umc.cmc.4v3f5oodan8l5jvjcj6lo8j34"
+          },
+          {
+            "name": "Apple TV Press",
+            "type": "press",
+            "url": "https://www.apple.com/tv-pr/originals/timberlake/"
+          }
+        ],
+        "value": "TIMBERLAKE"
+      },
+      "type": "series",
+      "url": null,
+      "verdict_line": "English-language series listed for Apple TV+ on 2026-12-11.",
+      "verdict_line_basis": {
+        "kind": "calendar_facts",
+        "source_field": "calendar.platform_date_language",
+        "source_url": null
+      },
+      "verification": "official_source",
+      "week": "2026-W50"
     }
   ],
-  "generated_at": "2026-11-29T13:39:39Z",
+  "generated_at": "2026-11-30T02:56:08Z",
   "schema": "ott-calendar/v1",
   "tracking": {
     "missing_platforms": [
@@ -340,12 +344,7 @@
       "Paramount+",
       "Peacock"
     ],
-    "omitted_unverified": [
-      {
-        "id": "film-the-further-mis-adventures-of-cliff-booth",
-        "title": "The Further Mis-Adventures of Cliff Booth"
-      }
-    ],
+    "omitted_unverified": [],
     "platforms": [
       "Netflix",
       "Prime Video",
@@ -359,32 +358,32 @@
   },
   "weeks": [
     {
-      "archive_url": "/ott/calendar/2026/wk-48/",
-      "end": "2026-11-29",
-      "entry_count": 1,
-      "iso_week": "2026-W48",
-      "label": "This week",
-      "start": "2026-11-23",
-      "status": "current",
-      "week": 48,
-      "year": 2026
-    },
-    {
       "archive_url": "/ott/calendar/2026/wk-49/",
       "end": "2026-12-06",
       "entry_count": 2,
       "iso_week": "2026-W49",
-      "label": "Coming next week",
+      "label": "This week",
       "start": "2026-11-30",
-      "status": "coming",
+      "status": "current",
       "week": 49,
+      "year": 2026
+    },
+    {
+      "archive_url": "/ott/calendar/2026/wk-50/",
+      "end": "2026-12-13",
+      "entry_count": 1,
+      "iso_week": "2026-W50",
+      "label": "Coming next week",
+      "start": "2026-12-07",
+      "status": "coming",
+      "week": 50,
       "year": 2026
     }
   ],
   "window": {
     "basis": "official_announcements",
-    "end": "2026-12-06",
-    "start": "2026-11-23",
+    "end": "2026-12-13",
+    "start": "2026-11-30",
     "weeks": 2
   }
 }
