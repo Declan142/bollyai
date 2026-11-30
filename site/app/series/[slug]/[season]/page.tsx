@@ -73,15 +73,15 @@ export default async function SeasonPage(props: { params: Promise<{ slug: string
         </div>
         <div className="film-hero__copy">
           <p className="eyebrow">
-            {series.title.value} · Season {season.number} · {series.platform.value}
+            {series.title.value} · Season {season.number}
           </p>
           <h1>
             {series.title.value} Season {season.number}
           </h1>
           <AnswerBlock>
             {season.verdict
-              ? `${series.title.value} Season ${season.number} is a ${season.verdict}${season.bollymeter ? `, BollyMeter ${season.bollymeter.score.toFixed(1)}/10` : ""}. ${season.episodes} episodes on ${series.platform.value} from ${formatDate(season.release_date.value)}.`
-              : `${series.title.value} Season ${season.number} is still dropping on ${series.platform.value}. BollyAI opens a verdict once the season finishes.`}
+              ? `${series.title.value} Season ${season.number} is a ${season.verdict}${season.bollymeter ? `, BollyMeter ${season.bollymeter.score.toFixed(1)}/10` : ""}. ${season.episodes} episode${season.episodes === 1 ? "" : "s"}, first released ${formatDate(season.release_date.value)}.`
+              : `${series.title.value} Season ${season.number} is still dropping. BollyAI opens a verdict once the season finishes.`}
           </AnswerBlock>
           <SeasonVerdict rung={season.verdict} />
           {season.bollymeter && <BollyMeter score={season.bollymeter.score} basis={season.bollymeter.basis} />}
