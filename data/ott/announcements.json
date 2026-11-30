@@ -325,8 +325,8 @@
     "fetched_at": "2026-12-01T09:00:00+05:30",
     "sources": [
       {
-        "name": "Netflix Tudum",
-        "url": "https://www.netflix.com/tudum/articles/new-on-netflix",
+        "name": "Netflix Tudum (not India-specific)",
+        "url": "https://www.netflix.com/tudum/articles/14th-release-date-news",
         "type": "press"
       }
     ],
@@ -457,8 +457,8 @@
     "fetched_at": "2026-12-01T09:00:00+05:30",
     "sources": [
       {
-        "name": "Netflix Tudum",
-        "url": "https://www.netflix.com/tudum/articles/new-on-netflix",
+        "name": "Netflix Tudum (not India-specific)",
+        "url": "https://www.netflix.com/tudum/articles/david-fincher-new-film-release-date",
         "type": "press"
       }
     ],
@@ -478,27 +478,8 @@
     "fetched_at": "2026-12-01T09:00:00+05:30",
     "sources": [
       {
-        "name": "Netflix Tudum",
-        "url": "https://www.netflix.com/tudum/articles/new-on-netflix",
-        "type": "press"
-      }
-    ]
-  },
-  {
-    "id": "film-ray-gunn",
-    "qid": null,
-    "title": "Ray Gunn",
-    "slug": null,
-    "industry": "streaming",
-    "language": "en",
-    "type": "film",
-    "platform": "Netflix",
-    "date": "2026-12-18",
-    "fetched_at": "2026-12-01T09:00:00+05:30",
-    "sources": [
-      {
-        "name": "Netflix Tudum",
-        "url": "https://www.netflix.com/tudum/articles/new-on-netflix",
+        "name": "Netflix Tudum (not India-specific)",
+        "url": "https://www.netflix.com/tudum/articles/emily-in-paris-season-6-plot-release-date-news",
         "type": "press"
       }
     ]
@@ -516,7 +497,7 @@
     "fetched_at": "2026-12-01T09:00:00+05:30",
     "sources": [
       {
-        "name": "Apple TV Press",
+        "name": "Apple TV Press (not India-specific)",
         "url": "https://www.apple.com/tv-pr/originals/neuromancer/",
         "type": "press"
       }

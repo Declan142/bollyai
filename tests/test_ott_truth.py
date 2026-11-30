@@ -68,3 +68,16 @@ def test_14th_and_cliff_booth_carry_netflix_tudum_dates():
     assert rows["film-the-further-mis-adventures-of-cliff-booth"]["date"] == "2026-12-23"
     for key in ("film-14th", "film-the-further-mis-adventures-of-cliff-booth"):
         assert oa.verified_receipts(oa.announcement_from_dict(rows[key])), key
+
+
+def test_new_december_rows_cite_dated_per_title_pages_not_the_rolling_monthly_list():
+    rows = json.loads((DATA / "ott" / "announcements.json").read_text(encoding="utf8"))
+    for row in rows:
+        if row["id"] in ("film-14th", "film-the-further-mis-adventures-of-cliff-booth", "series-emily-in-paris-s6"):
+            for source in row["sources"]:
+                assert not source["url"].endswith("/tudum/articles/new-on-netflix"), row["id"]
+    ids = {r["id"] for r in rows}
+    assert "film-ray-gunn" not in ids
+    for key in ("film-14th", "film-the-further-mis-adventures-of-cliff-booth", "series-emily-in-paris-s6", "series-neuromancer"):
+        row = next(r for r in rows if r["id"] == key)
+        assert "not India-specific" in row["sources"][0]["name"], key

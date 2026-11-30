@@ -96,3 +96,14 @@ def test_every_deploy_workflow_runs_auth_preflight_before_build():
         assert "|| true" not in step["run"]
         assert "dry_run != 'true'" in step["if"]
         assert names.index("Preflight Cloudflare auth") < names.index("Build static site"), path.name
+
+
+def test_rate_limit_429_is_inconclusive_not_a_failure(capsys):
+    code, out = run({"/tokens/verify": (429, {}), }, capsys=capsys)
+    assert code == 0 and "::warning" in out.out
+    code, out = run({"/tokens/verify": ACTIVE, "/projects/bollyai-in": (429, {})}, capsys=capsys)
+    assert code == 0 and "::warning" in out.out
+
+
+def test_failure_text_says_read_access_only():
+    assert "READ" in pf.MINT_HINT and "Edit" in pf.MINT_HINT

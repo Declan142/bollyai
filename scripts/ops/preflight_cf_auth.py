@@ -9,7 +9,10 @@ Cloudflare directly (read-only GETs) and fails in seconds with the reason:
 1. token verify (account-owned token, then user-owned token): status active / expired / disabled
 2. Pages project read: proves the token can see the account AND the Pages project
 
-Only a definitive auth answer fails the run (exit 1). A network error or a Cloudflare 5xx
+Limit: both checks are read-only, so they prove READ access only. A token with Pages
+Read but not Pages Edit passes this preflight and still fails at the wrangler deploy.
+
+Only a definitive auth answer fails the run (exit 1). A network error, HTTP 429 or a Cloudflare 5xx
 is reported as a warning and exits 0, because the deploy step has its own retry and a
 Cloudflare blip must not block publishing.
 
@@ -30,6 +33,8 @@ import urllib.request
 
 API_ROOT = "https://api.cloudflare.com/client/v4"
 MINT_HINT = (
+    "This preflight only proves the token can READ the Pages project; it does not prove "
+    "deploy (Edit) permission, so a deploy can still fail after it passes. "
     "Mint a new token at https://dash.cloudflare.com/profile/api-tokens "
     "(Create Custom Token, permission: Account > Cloudflare Pages > Edit, "
     "account resource: the BollyAI account), then update the CLOUDFLARE_API_TOKEN "
@@ -63,7 +68,7 @@ def verify_token(account_id: str, token: str, get=cf_get) -> tuple[str, str]:
     last_detail = "token verify endpoints gave no answer"
     for path in (f"/accounts/{account_id}/tokens/verify", "/user/tokens/verify"):
         status, body = get(path, token)
-        if status >= 500:
+        if status >= 500 or status == 429:
             return "unknown", f"Cloudflare returned HTTP {status} on {path.split('/')[-2]}/verify"
         if body.get("success"):
             token_status = (body.get("result") or {}).get("status", "")
@@ -76,7 +81,7 @@ def verify_token(account_id: str, token: str, get=cf_get) -> tuple[str, str]:
 
 def check_project(account_id: str, project: str, token: str, get=cf_get) -> tuple[str, str]:
     status, body = get(f"/accounts/{account_id}/pages/projects/{project}", token)
-    if status >= 500:
+    if status >= 500 or status == 429:
         return "unknown", f"Cloudflare returned HTTP {status} reading the Pages project"
     if body.get("success"):
         return "ok", f"Pages project '{project}' readable"

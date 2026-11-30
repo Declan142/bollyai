@@ -2,7 +2,7 @@
   "_provenance": {
     "refresh": {
       "added": 0,
-      "at": "2026-11-30T18:43:59Z",
+      "at": "2026-11-30T19:11:09Z",
       "fetched": 0,
       "mode": "no-fetch",
       "updated": 0
@@ -227,9 +227,9 @@
         "fetched_at": "2026-12-01T09:00:00+05:30",
         "sources": [
           {
-            "name": "Netflix Tudum",
+            "name": "Netflix Tudum (not India-specific)",
             "type": "press",
-            "url": "https://www.netflix.com/tudum/articles/new-on-netflix"
+            "url": "https://www.netflix.com/tudum/articles/14th-release-date-news"
           }
         ],
         "value": "streaming"
@@ -239,9 +239,9 @@
         "fetched_at": "2026-12-01T09:00:00+05:30",
         "sources": [
           {
-            "name": "Netflix Tudum",
+            "name": "Netflix Tudum (not India-specific)",
             "type": "press",
-            "url": "https://www.netflix.com/tudum/articles/new-on-netflix"
+            "url": "https://www.netflix.com/tudum/articles/14th-release-date-news"
           }
         ],
         "value": "en"
@@ -251,9 +251,9 @@
         "fetched_at": "2026-12-01T09:00:00+05:30",
         "sources": [
           {
-            "name": "Netflix Tudum",
+            "name": "Netflix Tudum (not India-specific)",
             "type": "press",
-            "url": "https://www.netflix.com/tudum/articles/new-on-netflix"
+            "url": "https://www.netflix.com/tudum/articles/14th-release-date-news"
           }
         ],
         "value": "Netflix"
@@ -264,9 +264,9 @@
         "fetched_at": "2026-12-01T09:00:00+05:30",
         "sources": [
           {
-            "name": "Netflix Tudum",
+            "name": "Netflix Tudum (not India-specific)",
             "type": "press",
-            "url": "https://www.netflix.com/tudum/articles/new-on-netflix"
+            "url": "https://www.netflix.com/tudum/articles/14th-release-date-news"
           }
         ],
         "value": "2026-12-04"
@@ -274,12 +274,12 @@
       "section": "this_week",
       "slug": null,
       "source_type": "press",
-      "source_url": "https://www.netflix.com/tudum/articles/new-on-netflix",
+      "source_url": "https://www.netflix.com/tudum/articles/14th-release-date-news",
       "sources": [
         {
-          "name": "Netflix Tudum",
+          "name": "Netflix Tudum (not India-specific)",
           "type": "press",
-          "url": "https://www.netflix.com/tudum/articles/new-on-netflix"
+          "url": "https://www.netflix.com/tudum/articles/14th-release-date-news"
         }
       ],
       "title": {
@@ -287,9 +287,9 @@
         "fetched_at": "2026-12-01T09:00:00+05:30",
         "sources": [
           {
-            "name": "Netflix Tudum",
+            "name": "Netflix Tudum (not India-specific)",
             "type": "press",
-            "url": "https://www.netflix.com/tudum/articles/new-on-netflix"
+            "url": "https://www.netflix.com/tudum/articles/14th-release-date-news"
           }
         ],
         "value": "14th"
@@ -306,7 +306,7 @@
       "week": "2026-W49"
     }
   ],
-  "generated_at": "2026-11-30T18:43:59Z",
+  "generated_at": "2026-11-30T19:11:09Z",
   "schema": "ott-calendar-week/v1",
   "week": {
     "archive_url": "/ott/calendar/2026/wk-49/",
