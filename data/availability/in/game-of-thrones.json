@@ -1,0 +1,21 @@
+{
+  "slug": "game-of-thrones",
+  "country": "IN",
+  "status": "confirmed",
+  "home": {
+    "service": "JioHotstar",
+    "access": "subscription",
+    "seasons_listed": 8
+  },
+  "checks": [
+    {
+      "service": "JioHotstar",
+      "url": "https://www.hotstar.com/in/shows/game-of-thrones/1971002880",
+      "fetched_on": "2026-12-01",
+      "method": "rendered page read",
+      "result": "listed",
+      "page_says": "8 Seasons; Subscribe to Watch"
+    }
+  ],
+  "checked_on": "2026-12-01"
+}

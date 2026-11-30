@@ -1,0 +1,21 @@
+{
+  "slug": "peaky-blinders",
+  "country": "IN",
+  "status": "confirmed",
+  "home": {
+    "service": "Netflix",
+    "access": "subscription",
+    "seasons_listed": 6
+  },
+  "checks": [
+    {
+      "service": "Netflix",
+      "url": "https://www.netflix.com/in/title/80002479",
+      "fetched_on": "2026-12-01",
+      "method": "page read",
+      "result": "listed",
+      "page_says": "6 Seasons; Netflix India storefront with rupee plan prices"
+    }
+  ],
+  "checked_on": "2026-12-01"
+}

@@ -1,0 +1,25 @@
+{
+  "slug": "how-to-get-away-with-murder",
+  "country": "IN",
+  "status": "unconfirmed",
+  "home": null,
+  "checks": [
+    {
+      "service": "Netflix",
+      "url": "https://www.netflix.com/in/title/80024057",
+      "fetched_on": "2026-12-01",
+      "method": "page read",
+      "result": "not_available_notice",
+      "page_says": "This title currently isn't available to watch in your country"
+    },
+    {
+      "service": "JioHotstar",
+      "url": "https://www.hotstar.com/in/shows/how-to-get-away-with-murder/1271329215",
+      "fetched_on": "2026-12-01",
+      "method": "rendered page read",
+      "result": "no_title_page",
+      "page_says": "The address shows the JioHotstar home page, not the show"
+    }
+  ],
+  "checked_on": "2026-12-01"
+}

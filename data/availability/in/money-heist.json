@@ -1,0 +1,22 @@
+{
+  "slug": "money-heist",
+  "country": "IN",
+  "status": "confirmed",
+  "home": {
+    "service": "Netflix",
+    "access": "subscription",
+    "seasons_listed": null
+  },
+  "checks": [
+    {
+      "service": "Netflix",
+      "url": "https://www.netflix.com/in/title/80192098",
+      "fetched_on": "2026-12-01",
+      "method": "page read",
+      "result": "listed",
+      "page_says": "5 Parts; Netflix India storefront with rupee plan prices"
+    }
+  ],
+  "checked_on": "2026-12-01",
+  "note": "Netflix groups this show into 5 parts rather than seasons."
+}

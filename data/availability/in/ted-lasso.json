@@ -1,0 +1,21 @@
+{
+  "slug": "ted-lasso",
+  "country": "IN",
+  "status": "confirmed",
+  "home": {
+    "service": "Apple TV",
+    "access": "subscription",
+    "seasons_listed": 4
+  },
+  "checks": [
+    {
+      "service": "Apple TV",
+      "url": "https://tv.apple.com/in/show/ted-lasso/umc.cmc.vtoh0mn0xn7t3c643xqonfzy",
+      "fetched_on": "2026-12-01",
+      "method": "page read",
+      "result": "listed",
+      "page_says": "Season tabs 1 to 4; Sign Up to Watch"
+    }
+  ],
+  "checked_on": "2026-12-01"
+}

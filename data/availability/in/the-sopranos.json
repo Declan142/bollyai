@@ -1,0 +1,21 @@
+{
+  "slug": "the-sopranos",
+  "country": "IN",
+  "status": "confirmed",
+  "home": {
+    "service": "JioHotstar",
+    "access": "subscription",
+    "seasons_listed": 6
+  },
+  "checks": [
+    {
+      "service": "JioHotstar",
+      "url": "https://www.hotstar.com/in/shows/the-sopranos/1971002996",
+      "fetched_on": "2026-12-01",
+      "method": "rendered page read",
+      "result": "listed",
+      "page_says": "6 Seasons; Subscribe to Watch"
+    }
+  ],
+  "checked_on": "2026-12-01"
+}
