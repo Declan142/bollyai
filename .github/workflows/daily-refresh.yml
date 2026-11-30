@@ -52,6 +52,14 @@ jobs:
           fetch-depth: 1
           ref: main
 
+      - name: Preflight Cloudflare auth
+        if: ${{ github.event.inputs.dry_run != 'true' }}
+        env:
+          HC_URL_DAILY: ${{ secrets.HC_URL_DAILY }}
+          TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
+          TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
+        run: python3 scripts/ops/preflight_cf_auth.py --project bollyai-in --healthcheck-env HC_URL_DAILY
+
       - uses: actions/setup-node@v4
         with:
           node-version: "20"

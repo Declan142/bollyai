@@ -321,18 +321,17 @@
     "language": "en",
     "type": "film",
     "platform": "Netflix",
-    "date": "2026-10-09",
-    "fetched_at": "2026-09-28T09:27:34Z",
+    "date": "2026-12-04",
+    "fetched_at": "2026-12-01T09:00:00+05:30",
     "sources": [
       {
-        "name": "Wikidata",
-        "url": "https://www.wikidata.org/wiki/Q141182280",
+        "name": "Netflix Tudum (not India-specific)",
+        "url": "https://www.netflix.com/tudum/articles/14th-release-date-news",
         "type": "press"
       }
     ],
     "url": null,
-    "verdict_line": null,
-    "origin": "fetched"
+    "verdict_line": null
   },
   {
     "id": "film-steps",
@@ -454,17 +453,54 @@
     "language": "en",
     "type": "film",
     "platform": "Netflix",
-    "date": "2026-11-25",
-    "fetched_at": "2026-11-26T11:58:47Z",
+    "date": "2026-12-23",
+    "fetched_at": "2026-12-01T09:00:00+05:30",
     "sources": [
       {
-        "name": "Wikidata",
-        "url": "https://www.wikidata.org/wiki/Q134236545",
-        "type": "catalogue"
+        "name": "Netflix Tudum (not India-specific)",
+        "url": "https://www.netflix.com/tudum/articles/david-fincher-new-film-release-date",
+        "type": "press"
       }
     ],
     "url": null,
-    "verdict_line": null,
-    "origin": "fetched"
+    "verdict_line": null
+  },
+  {
+    "id": "series-emily-in-paris-s6",
+    "qid": null,
+    "title": "Emily in Paris Season 6",
+    "slug": "emily-in-paris",
+    "industry": "streaming",
+    "language": "en",
+    "type": "series",
+    "platform": "Netflix",
+    "date": "2026-12-24",
+    "fetched_at": "2026-12-01T09:00:00+05:30",
+    "sources": [
+      {
+        "name": "Netflix Tudum (not India-specific)",
+        "url": "https://www.netflix.com/tudum/articles/emily-in-paris-season-6-plot-release-date-news",
+        "type": "press"
+      }
+    ]
+  },
+  {
+    "id": "series-neuromancer",
+    "qid": null,
+    "title": "Neuromancer",
+    "slug": null,
+    "industry": "streaming",
+    "language": "en",
+    "type": "series",
+    "platform": "Apple TV+",
+    "date": "2027-01-22",
+    "fetched_at": "2026-12-01T09:00:00+05:30",
+    "sources": [
+      {
+        "name": "Apple TV Press (not India-specific)",
+        "url": "https://www.apple.com/tv-pr/originals/neuromancer/",
+        "type": "press"
+      }
+    ]
   }
 ]

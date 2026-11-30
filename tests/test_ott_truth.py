@@ -1,0 +1,83 @@
+"""L5 calendar truth: no row publishes on a catalogue page alone, old archives obey the same rule."""
+import json
+from pathlib import Path
+import sys
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(REPO_ROOT / "engine" / "fetchers"))
+
+import ott_announcements as oa  # noqa: E402
+
+DATA = REPO_ROOT / "data"
+
+
+def ann(sources, platform="Netflix", date="2026-12-04"):
+    return oa.announcement_from_dict({"id": "x", "title": "X", "platform": platform, "date": date, "sources": sources})
+
+
+def test_single_wikidata_row_is_rejected_whatever_its_type():
+    for kind in ("press", "catalogue", "trade", "official_social"):
+        row = ann([{"name": "Wikidata", "url": "https://www.wikidata.org/wiki/Q141182280", "type": kind}])
+        assert oa.verified_receipts(row) == (), kind
+
+
+def test_wikipedia_list_page_typed_as_press_is_rejected():
+    row = ann([{"name": "Wikipedia", "url": "https://en.wikipedia.org/wiki/List_of_Netflix_original_films_(since_2026)", "type": "press"}])
+    assert oa.verified_receipts(row) == ()
+
+
+def test_wikidata_plus_one_trade_is_still_not_enough():
+    row = ann([
+        {"name": "Wikidata", "url": "https://www.wikidata.org/wiki/Q1", "type": "catalogue"},
+        {"name": "Deadline", "url": "https://deadline.com/2026/12/x/", "type": "trade"},
+    ])
+    assert oa.verified_receipts(row) == ()
+
+
+def test_platform_first_party_page_passes():
+    row = ann([{"name": "Netflix Tudum", "url": "https://www.netflix.com/tudum/articles/new-on-netflix", "type": "press"}])
+    assert len(oa.verified_receipts(row)) == 1
+
+
+def test_every_committed_archive_entry_passes_the_rule():
+    assert oa.audit_week_archives(DATA, write=False) == []
+    calendar = json.loads((DATA / "ott" / "calendar.json").read_text(encoding="utf8"))
+    for entry in calendar["entries"]:
+        row = oa.announcement_from_dict({"id": entry["id"], "title": "t", "platform": oa.unwrap_claim(entry["platform"]), "date": oa.unwrap_claim(entry["release_date"]), "sources": entry["sources"]})
+        assert oa.verified_receipts(row), entry["id"]
+
+
+def test_audit_drops_a_stale_wikidata_entry_and_fixes_the_count(tmp_path):
+    archive = tmp_path / "ott" / "calendar"
+    archive.mkdir(parents=True)
+    bad = {"id": "film-bad", "platform": {"value": "Netflix"}, "release_date": {"value": "2026-10-09"}, "title": {"value": "Bad"},
+           "sources": [{"name": "Wikidata", "url": "https://www.wikidata.org/wiki/Q1", "type": "press"}]}
+    good = {"id": "film-good", "platform": {"value": "Netflix"}, "release_date": {"value": "2026-10-09"}, "title": {"value": "Good"},
+            "sources": [{"name": "Netflix Tudum", "url": "https://www.netflix.com/tudum/articles/x", "type": "press"}]}
+    path = archive / "2026-W41.json"
+    path.write_text(json.dumps({"week": {"entry_count": 2}, "entries": [bad, good]}))
+    dropped = oa.audit_week_archives(tmp_path)
+    saved = json.loads(path.read_text())
+    assert [d["id"] for d in dropped] == ["film-bad"]
+    assert [e["id"] for e in saved["entries"]] == ["film-good"] and saved["week"]["entry_count"] == 1
+
+
+def test_14th_and_cliff_booth_carry_netflix_tudum_dates():
+    rows = {r["id"]: r for r in json.loads((DATA / "ott" / "announcements.json").read_text(encoding="utf8"))}
+    assert rows["film-14th"]["date"] == "2026-12-04"
+    assert rows["film-the-further-mis-adventures-of-cliff-booth"]["date"] == "2026-12-23"
+    for key in ("film-14th", "film-the-further-mis-adventures-of-cliff-booth"):
+        assert oa.verified_receipts(oa.announcement_from_dict(rows[key])), key
+
+
+def test_new_december_rows_cite_dated_per_title_pages_not_the_rolling_monthly_list():
+    rows = json.loads((DATA / "ott" / "announcements.json").read_text(encoding="utf8"))
+    for row in rows:
+        if row["id"] in ("film-14th", "film-the-further-mis-adventures-of-cliff-booth", "series-emily-in-paris-s6"):
+            for source in row["sources"]:
+                assert not source["url"].endswith("/tudum/articles/new-on-netflix"), row["id"]
+    ids = {r["id"] for r in rows}
+    assert "film-ray-gunn" not in ids
+    for key in ("film-14th", "film-the-further-mis-adventures-of-cliff-booth", "series-emily-in-paris-s6", "series-neuromancer"):
+        row = next(r for r in rows if r["id"] == key)
+        assert "not India-specific" in row["sources"][0]["name"], key
