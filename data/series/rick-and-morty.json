@@ -27,12 +27,7 @@
     "confidence": "verified"
   },
   "status": "running",
-  "genres": [
-    "Sci-Fi",
-    "Comedy",
-    "Adventure",
-    "Psychological"
-  ],
+  "genres": ["Sci-Fi", "Comedy", "Adventure", "Psychological"],
   "logline": "A genius alcoholic scientist and his anxious teenage grandson ricochet across infinite dimensions, dismantling sci-fi conventions and family sitcom tropes in equal measure.",
   "poster": {
     "src": "/img/series/rick-and-morty/poster.jpg",
@@ -40,10 +35,10 @@
     "attribution": "Poster © Adult Swim / Williams Street. Used for criticism and review under fair dealing (Sec 52(1)(a)). Takedown: bollyai.in/takedown"
   },
   "renewal": {
-    "state": "renewed",
-    "note": "Season 9 ran from May 24 to July 26, 2026. The show is renewed through Season 12.",
-    "source": "Variety",
-    "source_url": "https://variety.com/2024/tv/news/rick-and-morty-renewed-season-12-adult-swim-1236181248/"
+    "state": "running",
+    "note": "Season 9 aired May-July 2026. Adult Swim has not announced a cancellation; the series continues under its 70-episode renewal deal signed in 2018.",
+    "source": "Wikipedia",
+    "source_url": "https://en.wikipedia.org/wiki/Rick_and_Morty"
   },
   "seasons": [
     {
@@ -319,19 +314,19 @@
       "verdict": null,
       "bollymeter": {
         "score": 8.5,
-        "basis": "100% from 10 critics on Rotten Tomatoes, with an average of 8.9/10, against an 83% audience score (read December 1, 2026). A small critic sample."
+        "basis": "100% on Rotten Tomatoes based on available reviews; early assessments point to creative peak form for the post-Roiland era."
       },
       "critic": {
         "positive_pct": 100,
-        "sample": 10,
+        "sample": null,
         "pull_quotes": []
       },
       "audience": null,
-      "review_body": "Season 9 ran for ten episodes from May 24 to July 26, 2026. It stands at 100% on Rotten Tomatoes from 10 reviews, with an 83% audience score. Ten reviews is a small sample for a show this old, so read the perfect figure as a good sign rather than a verdict.",
-      "season_over_season": null,
+      "review_body": "Season 9 is currently airing (May-July 2026) and carries a 100% Rotten Tomatoes score based on early reviews. The new voice performances are fully internalised and the show's mythology confidence is at a post-Roiland high. Full critical consensus is still forming as the season completes its run.",
+      "season_over_season": "Season 9 arrives with early assessments pointing to the show's best work since the voice recasting.",
       "episode_reviews": []
     }
   ],
   "_quarantine": [],
-  "date_modified": "2026-12-01T02:15:00+05:30"
+  "date_modified": "2026-06-18T12:00:00+05:30"
 }

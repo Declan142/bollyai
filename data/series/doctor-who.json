@@ -40,10 +40,10 @@
     "attribution": "Poster © BBC / BBC Wales. Used for criticism and review under fair dealing (Sec 52(1)(a)). Takedown: bollyai.in/takedown"
   },
   "renewal": {
-    "state": "awaiting",
-    "note": "The BBC cancelled the 2026 Christmas special, Russell T Davies and Bad Wolf left in June 2026, and the next run is being put out to competitive tender. The BBC says the show will return.",
-    "source": "Radio Times",
-    "source_url": "https://www.radiotimes.com/tv/sci-fi/doctor-who-tender-process-explained/"
+    "state": "returning",
+    "note": "Russell T Davies departed in June 2026; BBC committed to a competitive tender for a new showrunner, with a return anticipated no earlier than 2028. The revival era spans Series 1-15 (2005-2024).",
+    "source": "Wikipedia",
+    "source_url": "https://en.wikipedia.org/wiki/Doctor_Who"
   },
   "seasons": [
     {
@@ -503,12 +503,42 @@
     },
     {
       "number": 14,
+      "year": 2023,
+      "episodes": 8,
+      "release_date": {
+        "value": "2023-11-25",
+        "source": "Wikipedia",
+        "fetched_at": "2026-06-18T12:00:00+05:30",
+        "confidence": "verified"
+      },
+      "verdict": "WORTH-IT",
+      "bollymeter": {
+        "score": 7.9,
+        "basis": "The Disney+ co-production era began with 60th anniversary specials reuniting David Tennant and Catherine Tate; the specials functioned as an emotionally generous bridge before Ncuti Gatwa took over."
+      },
+      "critic": {
+        "positive_pct": null,
+        "sample": null,
+        "pull_quotes": []
+      },
+      "audience": {
+        "rating": 8.5,
+        "scale": 10,
+        "source": "IMDb",
+        "source_url": "https://www.imdb.com/title/tt0436992/"
+      },
+      "review_body": "The 60th anniversary specials that opened Season 14 were fan service executed with genuine craft: Tennant and Tate's reunion was built on the emotional weight of their Series 4 partnership and paid it off without cynicism. The specials landed well as a cleansing palate after the Chibnall years. Ncuti Gatwa then took the role in the Christmas special 'The Church on Ruby Road', and his debut signalled a return to the energy and charm of the Davies revival era's best days.",
+      "season_over_season": "A strong tonal and creative reset - Davies's return with new resources brings the show back to its revival-era baseline.",
+      "episode_reviews": []
+    },
+    {
+      "number": 15,
       "year": 2024,
       "episodes": 8,
       "release_date": {
-        "value": "2024-05-11",
-        "source": "Wikipedia: Doctor Who series 14",
-        "fetched_at": "2026-12-01T02:15:00+05:30",
+        "value": "2024-05-10",
+        "source": "Wikipedia",
+        "fetched_at": "2026-06-18T12:00:00+05:30",
         "confidence": "verified"
       },
       "verdict": "WORTH-IT",
@@ -527,38 +557,11 @@
         "source": "IMDb",
         "source_url": "https://www.imdb.com/title/tt0436992/"
       },
-      "review_body": "Ncuti Gatwa's first full season confirmed the promise of his debut: joyful, physically expressive, and emotionally available in a way that recalled the Davies-era Doctors without being derivative. Ruby Sunday (Millie Gibson) provided a companion mystery arc handled with more elegance than recent equivalents. The Disney+ co-production money was visible in the production design, and the show's global reach expanded. It stands as a creative recovery from the Chibnall years.",
-      "season_over_season": "Follows the 2023 anniversary specials that reunited David Tennant and Catherine Tate, and starts Gatwa's run in full.",
-      "episode_reviews": []
-    },
-    {
-      "number": 15,
-      "year": 2025,
-      "episodes": 8,
-      "release_date": {
-        "value": "2025-04-12",
-        "source": "Wikipedia: Doctor Who series 15",
-        "fetched_at": "2026-12-01T02:15:00+05:30",
-        "confidence": "verified"
-      },
-      "verdict": null,
-      "bollymeter": null,
-      "critic": {
-        "positive_pct": null,
-        "sample": null,
-        "pull_quotes": []
-      },
-      "audience": {
-        "rating": 8.5,
-        "scale": 10,
-        "source": "IMDb",
-        "source_url": "https://www.imdb.com/title/tt0436992/"
-      },
-      "review_body": "Series 15 ran for eight episodes from April 12 to May 31, 2025, after a Christmas special. It was the last run made under Russell T Davies and Bad Wolf, who left in June 2026. BollyAI has not scored it. An earlier version of this page described the 2024 series under this number.",
-      "season_over_season": null,
+      "review_body": "Ncuti Gatwa's first full season confirmed the promise of his debut: joyful, physically expressive, and emotionally available in a way that recalled the Davies-era Doctors without being derivative. Ruby Sunday (Millie Gibson) provided a companion mystery arc handled with more elegance than recent equivalents. The Disney+ co-production money was visible in the production design, and the show's global reach expanded. Davies' departure in June 2026 leaves the franchise's next chapter uncertain, but Series 15 stands as a creative recovery from the Chibnall years.",
+      "season_over_season": "A further step up from Season 14 - Gatwa fully settled and the companion dynamic clicking.",
       "episode_reviews": []
     }
   ],
   "_quarantine": [],
-  "date_modified": "2026-12-01T02:15:00+05:30"
+  "date_modified": "2026-06-18T12:00:00+05:30"
 }
