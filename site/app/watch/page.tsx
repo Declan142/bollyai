@@ -8,7 +8,7 @@ import { pageSeo } from "../../lib/seo";
 export const metadata = {
   title: "What to Watch - Curated Western Streaming Picks",
   description:
-    "Curated watchlists across Western film and TV. What is worth a weekend, where it streams, and why - grounded picks without an infinite scroll.",
+    "Curated watchlists across Western film and TV. What is worth a weekend and why - grounded picks without an infinite scroll.",
   ...pageSeo({ path: "/watch/" })
 };
 
@@ -28,8 +28,8 @@ export default function WatchIndex() {
         title="What to Watch"
         lede={
           <>
-            Not a star-rating dump. <b>Curated lists for a specific mood, platform, or weekend,</b> each pick naming
-            where it streams and earning its slot on craft and word of mouth. BollyAI has not watched these. BollyAI
+            Not a star-rating dump. <b>Curated lists for a specific mood or weekend,</b> each pick
+            earning its slot on craft and word of mouth. BollyAI has not watched these. BollyAI
             has read everyone who has.
           </>
         }

@@ -239,3 +239,153 @@ def test_templates_no_longer_assert_from_the_platform_field():
         text = path.read_text(encoding="utf-8")
         assert not re.search(r"streams on (<strong>)?\{?\$?\{?(series\.platform|plat\b|rec\.p\b)", text), path
     assert not (ROOT / "site/lib/platforms.ts").exists()
+
+
+# Watch lists and source files outside data/series.
+NET = {"series": {"x": {"qid": "Q1", "networks": ["AMC"], "seasons_total": 1}}}
+OPEN_LINE = "India streaming home not confirmed."
+PAGE_LINE = "A title page exists on Netflix in India (read on 1 December 2026). Seasons and plan not confirmed."
+
+
+def card(line, slug="x", kind="Series"):
+    inner = f'<p class="pick-card__where"><span class="pick-card__type">{kind}</span><span>{line}</span></p>'
+    return f'<li class="pick-card"><a href="/series/{slug}/">{inner}</a></li>' if slug else f'<li class="pick-card">{inner}</li>'
+
+
+def run_watch(tmp_path, cards, record=None, extra="", head="", picks=None, files=None, page=True, known=None):
+    lists = tmp_path / "data/recommendations"
+    lists.mkdir(parents=True)
+    (lists / "best.json").write_text(json.dumps({"slug": "best", "picks": picks if picks is not None else [{"title": "X"}] * len(cards)}))
+    for rel, value in (files or {}).items():
+        (tmp_path / "data" / rel).parent.mkdir(parents=True, exist_ok=True)
+        (tmp_path / "data" / rel).write_text(json.dumps(value))
+    if page:
+        out = tmp_path / "site/out/watch/best/index.html"
+        out.parent.mkdir(parents=True)
+        out.write_text(f"<html><head>{head}</head><body><ol>{''.join(cards)}</ol><p>{extra}</p></body></html>")
+    (tmp_path / "data/availability/in").mkdir(parents=True)
+    (tmp_path / "data/availability/original-network.json").write_text(json.dumps(NET))
+    (tmp_path / "data/series").mkdir()
+    (tmp_path / "data/series/x.json").write_text(json.dumps({"platform": {"value": "Netflix"}}))
+    if record:
+        (tmp_path / "data/availability/in/x.json").write_text(json.dumps(record))
+    if known:
+        (tmp_path / "data/availability/known-claims.json").write_text(json.dumps({"pages": known}))
+    (tmp_path / "site/out/series").mkdir(parents=True)
+    return subprocess.run(["node", str(LINT)], cwd=tmp_path / "site", capture_output=True, text=True)
+
+
+def past(rec):
+    rec["checks"][0]["fetched_at"] = "2026-11-30T10:00+05:30"
+    return rec
+
+
+@pytest.mark.parametrize(
+    "line, record",
+    [
+        (OPEN_LINE, None),
+        (OPEN_LINE + " Made for AMC, per Wikidata.", None),
+        (OPEN_LINE + " Made for AMC, per Wikidata. Read the verdict →", None),
+        (PAGE_LINE, past(good())),
+        (PAGE_LINE.replace("A title page", "A title<!-- --> page") + " Made for AMC, per Wikidata.", past(good())),
+    ],
+)
+def test_watch_cards_that_pass(tmp_path, line, record):
+    done = run_watch(tmp_path, [card(line)], record)
+    assert done.returncode == 0, done.stderr
+
+
+STALE = past(good())
+STALE["checks"][0]["fetched_at"] = "2026-01-01T10:00+05:30"
+
+
+@pytest.mark.parametrize(
+    "line, slug, record",
+    [
+        ("Streaming on Netflix", "x", None),
+        ("Streaming on JioHotstar (HBO)", "x", past(good())),
+        ("Streaming on Hulu", "x", None),
+        ("Netflix", "x", None),
+        ("", "x", None),
+        (PAGE_LINE, "x", None),
+        (PAGE_LINE, "x", STALE),
+        (PAGE_LINE, "y", past(good())),
+        (PAGE_LINE, None, past(good())),
+        (PAGE_LINE.replace("Netflix", "JioHotstar"), "x", past(good())),
+        (PAGE_LINE.replace(" Seasons and plan not confirmed.", ""), "x", past(good())),
+        (OPEN_LINE, "x", past(good())),
+        (OPEN_LINE + " Made for BBC One, per Wikidata.", "y", None),
+        (OPEN_LINE + " On Netflix.", "x", None),
+    ],
+)
+def test_watch_cards_that_fail(tmp_path, line, slug, record):
+    done = run_watch(tmp_path, [card(line, slug)], record)
+    assert done.returncode == 1, done.stdout
+    assert "problem(s)" in done.stderr and "card" in done.stderr
+
+
+@pytest.mark.parametrize(
+    "over",
+    [
+        {"extra": "Every title here is available in India right now."},
+        {"extra": "Both are available on Netflix India."},
+        {"extra": "Netflix India provides dubbing."},
+        {"extra": "X is available on Netflix."},
+        {"extra": "Full catalogue now streaming on Netflix."},
+        {"extra": "Now streaming on MX Player."},
+        {"extra": "Streaming in India"},
+        {"head": '<meta name="description" content="Available now: X is on Netflix India.">'},
+        {"head": '<script type="application/ld+json">{"text":"Netflix India offers all titles."}</script>'},
+        {"picks": []},
+        {"picks": [{"title": "X"}, {"title": "Y"}]},
+        {"page": False},
+    ],
+)
+def test_watch_page_text_and_missing_cards_fail(tmp_path, over):
+    done = run_watch(tmp_path, [card(OPEN_LINE)], **over)
+    assert done.returncode == 1, done.stdout
+
+
+def test_watch_page_line_cannot_excuse_other_text(tmp_path):
+    done = run_watch(tmp_path, [card(PAGE_LINE)], past(good()), extra="X is now on Netflix in India.")
+    assert done.returncode == 1 and 'claim "Netflix in India"' in done.stderr
+
+
+@pytest.mark.parametrize(
+    "rel, value, code",
+    [
+        ("episodes/x/S01E01.json", {"verdict_line": "Streams on JioHotstar India tonight."}, 1),
+        ("episodes/x/S01E01.json", {"threads": [{"text": "X is available on Netflix."}]}, 1),
+        ("episodes/x/S01E01.json", {"where": "Netflix"}, 1),
+        ("episodes/x/S01E01.json", {"info": {"platform": {"value": "Netflix"}}}, 1),
+        ("episodes/x/S01E01.json", {"recap": "Per JustWatch, yes."}, 1),
+        ("episodes/x/S01E01.json", {"recap": "Where the story goes next, nobody knows."}, 0),
+        ("recommendations/old/b.json", {"picks": [{"title": "X", "where": "Netflix"}]}, 1),
+    ],
+)
+def test_source_files_outside_data_series(tmp_path, rel, value, code):
+    done = run_watch(tmp_path, [card(OPEN_LINE)], files={rel: value})
+    assert done.returncode == code, done.stderr + done.stdout
+
+
+def test_known_claim_outside_series_is_one_phrase_on_one_path(tmp_path):
+    text = "Streaming in India"
+    known = {"/watch/best/index.html": [text]}
+    assert run_watch(tmp_path / "a", [card(OPEN_LINE)], extra=text, known=known).returncode == 0
+    assert run_watch(tmp_path / "b", [card(OPEN_LINE)], extra=text, known={"/watch/other/index.html": [text]}).returncode == 1
+    both = run_watch(tmp_path / "c", [card(OPEN_LINE)], extra=text + ". X is available on Netflix.", known=known)
+    assert both.returncode == 1
+
+
+def test_watch_template_and_data_carry_no_platform_field():
+    page = (ROOT / "site/app/watch/[slug]/page.tsx").read_text(encoding="utf-8")
+    assert "watchCardLine(pickSeriesSlug(pick))" in page and "pick.where" not in page
+    for path in (ROOT / "data/recommendations").glob("*.json"):
+        assert all("where" not in pick for pick in json.loads(path.read_text(encoding="utf-8"))["picks"]), path
+
+
+@pytest.mark.parametrize("path", sorted((ROOT / "site/public").rglob("*.svg")), ids=lambda p: str(p.relative_to(ROOT)))
+def test_published_svgs_are_well_formed(path):
+    import xml.dom.minidom
+
+    xml.dom.minidom.parse(str(path))

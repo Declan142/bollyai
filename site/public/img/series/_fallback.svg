@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 342 513" role="img" aria-label="BollyAI edition placeholder">
   <!-- Posterless one-sheet. Colours mirror the CSS tokens (inline SVG cannot read CSS vars):
-       #e9a23c == --accent oklch(80% .19 64); #17161c/#0c0b10 == graphite bg hue 285.
+       #e9a23c == accent token oklch(80% .19 64); #17161c/#0c0b10 == graphite bg hue 285.
        Fonts are Georgia/monospace lookalikes for Fraunces/JetBrains (no webfont in SVG).
-       If --accent or the bg tokens are retuned, update these hex values to match. -->
+       If accent token or the bg tokens are retuned, update these hex values to match. -->
   <defs>
     <linearGradient id="bed" x1="0" y1="0" x2="0.7" y2="1">
       <stop offset="0" stop-color="#17161c"/>

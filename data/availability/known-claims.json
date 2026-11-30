@@ -1,18 +1,14 @@
 {
-  "why": "Availability wording already on main in files this lane may not edit (data/series, other explainers). One exact phrase per page, reported on every build. Delete an entry when the file is fixed; never add one for new copy.",
+  "why": "Availability wording already on main that the current lane may not edit. One exact phrase per page, reported on every build. Paths starting with / are outside series/. Delete an entry when the file is fixed; never add one for new copy.",
   "pages": {
-    "house-of-the-dragon/index.html": [
-      "on JioHotstar India",
-      "JioHotstar in India"
+    "/watch/best-spanish-language-series/index.html": [
+      "Streaming in India"
     ],
-    "house-of-the-dragon/s3/index.html": [
-      "on JioHotstar India"
+    "/watch/index.html": [
+      "Streaming in India"
     ],
-    "shogun/index.html": [
-      "Disney+ Hotstar in India"
-    ],
-    "shogun/s1/e1/index.html": [
-      "Disney+ Hotstar in India"
+    "/data/recommendations/best-spanish-language-series.json": [
+      "Streaming in India"
     ]
   }
 }

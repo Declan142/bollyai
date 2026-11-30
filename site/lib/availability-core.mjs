@@ -103,7 +103,7 @@ export function titleMayNameService(platform, record, now = Date.now()) {
 }
 
 // Availability wording no page may carry, in any template or prose field.
-const SERVICE = "(?:Amazon )?(?:Netflix|Prime Video|JioHotstar|Disney\\+ Hotstar|Hotstar|Apple TV\\+?|SonyLIV|ZEE5|HBO Max|Lionsgate Play|MGM\\+)";
+const SERVICE = "(?:Amazon )?(?:Netflix|Prime Video|JioHotstar|Disney\\+ Hotstar|Hotstar|Apple TV\\+?|SonyLIV|ZEE5|HBO Max|Lionsgate Play|MGM\\+|MX Player)";
 const CLAIMS = [
   / streams? (?:free with ads )?on ([^.:;?!"]{1,60}?) in India/g,
   / needs an? ([^.:;?!"]{1,60}?) (?:subscription|plan) in India/g,
@@ -114,6 +114,11 @@ const CLAIMS = [
   /still dropping on [A-Z]/g,
   new RegExp(`\\bon (?:the )?${SERVICE} India\\b(?!['\u2019]s)`, "g"),
   new RegExp(`\\b${SERVICE} in India\\b`, "g"),
+  new RegExp(`\\b[Ss]treaming (?:now )?on ${SERVICE}`, "g"),
+  new RegExp(`\\b(?:is|are) (?:now |also |both )?available (?:to stream |to watch )?on ${SERVICE}`, "g"),
+  new RegExp(`\\b${SERVICE} India (?:offers|provides|carries|streams|shows)\\b`, "g"),
+  /\b(?:is|are) (?:all |now |currently )?available (?:to stream |to watch )?in India\b/g,
+  /\b[Ss]treaming in India\b/g,
   /justwatch/gi
 ];
 
@@ -126,6 +131,30 @@ export function indiaClaims(text, page = null) {
       const allowed = page && m[0] === `${page.service} in India` && text.slice(0, m.index).endsWith("exists on ");
       if (!allowed) found.push(m[0].trim());
     }
+  }
+  return found;
+}
+
+// The one India line a watch-list card may carry, for the pick's own fresh title page (or none).
+export function watchLine(page, dateText) {
+  return page
+    ? `A title page exists on ${page.service} in India (read on ${dateText}). Seasons and plan not confirmed.`
+    : "India streaming home not confirmed.";
+}
+
+// Every string in a data file that feeds pages, titles or meta tags, as [json path, text].
+function* everyString(value, at = "") {
+  if (typeof value === "string") yield [at, value];
+  else if (value && typeof value === "object") for (const [k, v] of Object.entries(value)) yield* everyString(v, at ? `${at}.${k}` : k);
+}
+
+// Source files that reach pages without passing through data/series: no availability prose, and
+// no bare platform or where field for a template to turn into a claim.
+export function sourceClaims(json) {
+  const found = [];
+  for (const [at, text] of everyString(json)) {
+    if (/(?:^|\.)(?:where|platform|streaming_on|available_on)(?:\.|$)/.test(at)) found.push([at, `field "${at}"`]);
+    for (const claim of new Set(indiaClaims(` ${text} `))) found.push([at, claim]);
   }
   return found;
 }

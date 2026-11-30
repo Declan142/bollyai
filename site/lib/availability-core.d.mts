@@ -29,4 +29,6 @@ export function titlePage(record: AvailabilityRecord | null | undefined, now?: n
 export function platformTokens(platform: string): string[];
 export function sameService(platform: string, service: string): boolean;
 export function titleMayNameService(platform: string, record: AvailabilityRecord | null | undefined, now?: number): boolean;
+export function watchLine(page: TitlePage | null, dateText: string): string;
+export function sourceClaims(json: unknown): Array<[string, string]>;
 export function indiaClaims(text: string, page?: TitlePage | null): string[];

@@ -4,6 +4,7 @@ import {
   recordErrors,
   titlePage,
   titleMayNameService,
+  watchLine,
   type AvailabilityRecord,
   type TitlePage
 } from "./availability-core.mjs";
@@ -119,4 +120,12 @@ export function checkLine(check: AvailabilityRecord["checks"][number]): string {
   if (check.result === "not_available_notice")
     return `${check.service} India has a page for the title, but on ${when} it said the title is not available to watch in India.`;
   return `${check.service} India: the title's address did not open a page for the show on ${when}.`;
+}
+
+// The India line on a watch-list card. slug is null for a pick with no series page here.
+export function watchCardLine(slug: string | null): string {
+  const page = slug ? indiaPage(slug) : null;
+  const row = slug ? networkRow(slug) : null;
+  const made = row?.networks.length ? ` Made for ${listNames(row.networks.map((n) => NETWORK_SHORT[n] ?? n))}, per Wikidata.` : "";
+  return watchLine(page, page ? formatDate(page.checked_at) : "") + made;
 }
