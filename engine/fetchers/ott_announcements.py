@@ -457,6 +457,46 @@ def write_week_archives(data_dir: Path, calendar: dict[str, Any]) -> list[Path]:
     return written
 
 
+def audit_week_archives(data_dir: Path = DATA_DIR, *, write: bool = True) -> list[dict[str, str]]:
+    """Re-run the verification rule over every committed week archive.
+
+    Archives older than the rolling window are never regenerated, so rows published
+    before the rule tightened (single Wikidata or Wikipedia pages typed as "press")
+    stayed live. Any entry whose own sources no longer pass ``verified_receipts`` is
+    dropped from its archive (the week file and URL stay, entry_count is corrected).
+    Returns one record per dropped entry.
+    """
+    dropped: list[dict[str, str]] = []
+    for path in sorted((data_dir / "ott" / ARCHIVE_DIRNAME).glob("*.json")):
+        doc = read_json(path, default=None)
+        if not isinstance(doc, dict) or not isinstance(doc.get("entries"), list):
+            continue
+        kept = []
+        for entry in doc["entries"]:
+            try:
+                announcement = Announcement(
+                    item_id=str(entry.get("id") or ""),
+                    platform=str(unwrap_claim(entry.get("platform")) or ""),
+                    date=str(unwrap_claim(entry.get("release_date")) or ""),
+                    sources=source_refs_from_item({"sources": entry.get("sources") or []}),
+                    fetched_at=str(entry.get("fetched_at") or ""),
+                    title=str(unwrap_claim(entry.get("title")) or ""),
+                )
+                ok = bool(verified_receipts(announcement))
+            except ValueError:
+                ok = False
+            if ok:
+                kept.append(entry)
+            else:
+                dropped.append({"week": path.stem, "id": str(entry.get("id")), "title": str(unwrap_claim(entry.get("title")))})
+        if len(kept) != len(doc["entries"]) and write:
+            doc["entries"] = kept
+            if isinstance(doc.get("week"), dict):
+                doc["week"]["entry_count"] = len(kept)
+            write_json(path, doc)
+    return dropped
+
+
 def verified_receipts(announcement: Announcement) -> tuple[SourceRef, ...]:
     """Only the named platform or two separate trade outlets can substantiate a date."""
     platform = PUBLISHERS["aliases"].get(announcement.platform, announcement.platform)

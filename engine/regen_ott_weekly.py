@@ -21,6 +21,7 @@ sys.path.insert(0, str(FETCHERS_DIR))
 from common import DATA_DIR, read_json, repo_path, stable_unique, utc_now, write_json  # noqa: E402
 from ott_announcements import (  # noqa: E402
     build_calendar,
+    audit_week_archives,
     current_week_start,
     default_today,
     load_announcements,
@@ -192,6 +193,8 @@ def main(argv: list[str] | None = None) -> int:
         wrote.append(str(calendar_path))
         for archive_path in write_week_archives(data_dir, calendar):
             wrote.append(str(archive_path))
+        for item in audit_week_archives(data_dir):
+            print(f"audit: dropped unverified archive entry {item['id']} from {item['week']}", file=sys.stderr)
         changed_path = data_dir / "_state" / "changed-urls.json"
         write_json(
             changed_path,

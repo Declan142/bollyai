@@ -1,5 +1,12 @@
 {
   "_provenance": {
+    "refresh": {
+      "added": 0,
+      "at": "2026-11-30T18:43:59Z",
+      "fetched": 0,
+      "mode": "no-fetch",
+      "updated": 0
+    },
     "source": "official_announcements",
     "verification_rule": "official source or two distinct trade sources"
   },
@@ -209,14 +216,102 @@
       },
       "verification": "official_source",
       "week": "2026-W49"
+    },
+    {
+      "_status": "verified",
+      "confidence": "verified",
+      "fetched_at": "2026-12-01T09:00:00+05:30",
+      "id": "film-14th",
+      "industry": {
+        "confidence": "verified",
+        "fetched_at": "2026-12-01T09:00:00+05:30",
+        "sources": [
+          {
+            "name": "Netflix Tudum",
+            "type": "press",
+            "url": "https://www.netflix.com/tudum/articles/new-on-netflix"
+          }
+        ],
+        "value": "streaming"
+      },
+      "language": {
+        "confidence": "verified",
+        "fetched_at": "2026-12-01T09:00:00+05:30",
+        "sources": [
+          {
+            "name": "Netflix Tudum",
+            "type": "press",
+            "url": "https://www.netflix.com/tudum/articles/new-on-netflix"
+          }
+        ],
+        "value": "en"
+      },
+      "platform": {
+        "confidence": "verified",
+        "fetched_at": "2026-12-01T09:00:00+05:30",
+        "sources": [
+          {
+            "name": "Netflix Tudum",
+            "type": "press",
+            "url": "https://www.netflix.com/tudum/articles/new-on-netflix"
+          }
+        ],
+        "value": "Netflix"
+      },
+      "qid": "Q141182280",
+      "release_date": {
+        "confidence": "verified",
+        "fetched_at": "2026-12-01T09:00:00+05:30",
+        "sources": [
+          {
+            "name": "Netflix Tudum",
+            "type": "press",
+            "url": "https://www.netflix.com/tudum/articles/new-on-netflix"
+          }
+        ],
+        "value": "2026-12-04"
+      },
+      "section": "this_week",
+      "slug": null,
+      "source_type": "press",
+      "source_url": "https://www.netflix.com/tudum/articles/new-on-netflix",
+      "sources": [
+        {
+          "name": "Netflix Tudum",
+          "type": "press",
+          "url": "https://www.netflix.com/tudum/articles/new-on-netflix"
+        }
+      ],
+      "title": {
+        "confidence": "verified",
+        "fetched_at": "2026-12-01T09:00:00+05:30",
+        "sources": [
+          {
+            "name": "Netflix Tudum",
+            "type": "press",
+            "url": "https://www.netflix.com/tudum/articles/new-on-netflix"
+          }
+        ],
+        "value": "14th"
+      },
+      "type": "film",
+      "url": null,
+      "verdict_line": "English-language film listed for Netflix on 2026-12-04.",
+      "verdict_line_basis": {
+        "kind": "calendar_facts",
+        "source_field": "calendar.platform_date_language",
+        "source_url": null
+      },
+      "verification": "official_source",
+      "week": "2026-W49"
     }
   ],
-  "generated_at": "2026-11-30T16:00:04Z",
+  "generated_at": "2026-11-30T18:43:59Z",
   "schema": "ott-calendar-week/v1",
   "week": {
     "archive_url": "/ott/calendar/2026/wk-49/",
     "end": "2026-12-06",
-    "entry_count": 2,
+    "entry_count": 3,
     "iso_week": "2026-W49",
     "label": "This week",
     "start": "2026-11-30",
