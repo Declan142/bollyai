@@ -44,11 +44,10 @@ export async function generateMetadata(props: { params: Promise<{ slug: string }
   const series = getSeries(params.slug);
   if (!series) return {};
   const t = series.title.value;
-  const plat = series.platform.value;
   const page = indiaPage(params.slug);
-  // "Stream on X" stays only while a title page on that same service is on file.
-  const title = titleNamesService(series)
-    ? `Where to Watch ${t} in India - Stream on ${plat}`
+  // A service is named only while a title page on that same service is on file.
+  const title = page && titleNamesService(series)
+    ? `Where to Watch ${t} in India - On ${page.service}, Seasons Not Confirmed`
     : `Where to Watch ${t} in India - What Is Confirmed`;
   const net = originalNetwork(series);
   const facts = seasonFacts(series);

@@ -58,7 +58,10 @@ for (const file of htmlFiles(out)) {
   if (rel === `${slug}/where-to-watch/index.html`) {
     const title = decode(html.match(/<title>([^<]*)/)?.[1] ?? "");
     const platform = readJson(jsonFile).platform.value;
-    if (/stream on/i.test(title) && !titleMayNameService(platform, record)) problems.push(`${rel}: title names a service with no title page on file: "${title}"`);
+    const named = title.match(/ in India - On (.+), Seasons Not Confirmed/)?.[1];
+    if (/stream on/i.test(title) || (named && (!titleMayNameService(platform, record) || named !== page.service)))
+      problems.push(`${rel}: title claims a service the record does not support: "${title}"`);
+    if (!named && !/ in India - What Is Confirmed/.test(title)) problems.push(`${rel}: unexpected where-to-watch title: "${title}"`);
     if (page && (!html.includes(page.url) || !/Seasons are not confirmed/i.test(text))) problems.push(`${rel}: title-page record must link its source and say seasons are not confirmed`);
     if (!page && !/not confirmed where/i.test(text)) problems.push(`${rel}: page without a record must say the India home is not confirmed`);
   }

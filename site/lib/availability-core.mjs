@@ -95,8 +95,8 @@ export function sameService(platform, service) {
   return tokens.length === 1 && tokens[0] === canonical(service.toLowerCase());
 }
 
-// A <title> may keep "Stream on <platform>" only while a fresh title page is on file for exactly
-// that service. No record, an expired record or another service means a neutral title.
+// A <title> may say "On <service>, Seasons Not Confirmed" only while a fresh title page is on file for exactly
+// that service. Otherwise it is neutral. "Stream on" is never allowed.
 export function titleMayNameService(platform, record, now = Date.now()) {
   const page = titlePage(record, now);
   return Boolean(page) && sameService(platform, page.service);

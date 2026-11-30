@@ -190,6 +190,8 @@ def test_lint_passes_a_neutral_page(tmp_path):
     "rel, over",
     [
         ("where-to-watch/index.html", {"title": "Where to Watch X in India - Stream on Netflix"}),
+        ("where-to-watch/index.html", {"title": "Where to Watch X in India - On Netflix, Seasons Not Confirmed"}),
+        ("where-to-watch/index.html", {"title": "Where to Watch X in India - Netflix"}),
         ("where-to-watch/index.html", {"body": "A page about X."}),
         ("where-to-watch/index.html", {"head": '<meta name="description" content="X streams on Netflix in India.">'}),
         ("where-to-watch/index.html", {"body": NEUTRAL["body"] + " A title page for X exists on Netflix in India."}),
@@ -205,6 +207,13 @@ def test_lint_passes_a_neutral_page(tmp_path):
 def test_lint_fails_rendered_claims(tmp_path, rel, over):
     done = run_lint(tmp_path, rel, WTW.format(**{**NEUTRAL, **over}))
     assert done.returncode == 1, done.stdout
+
+
+@pytest.mark.parametrize("title, code", [("On Netflix, Seasons Not Confirmed", 0), ("On JioHotstar, Seasons Not Confirmed", 1), ("Stream on Netflix", 1)])
+def test_lint_title_with_a_title_page(tmp_path, title, code):
+    body = 'A <a href="https://www.netflix.com/in/title/1">title page</a> exists on Netflix in India. Seasons are not confirmed.'
+    html = WTW.format(title=f"Where to Watch X in India - {title}", head="", body=body)
+    assert run_lint(tmp_path, html=html, record=good()).returncode == code
 
 
 def test_known_claim_is_one_exact_phrase_on_one_page(tmp_path):
