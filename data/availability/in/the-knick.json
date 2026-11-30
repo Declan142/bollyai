@@ -1,21 +1,33 @@
 {
   "slug": "the-knick",
   "country": "IN",
-  "status": "confirmed",
-  "home": {
-    "service": "JioHotstar",
-    "access": "subscription",
-    "seasons_listed": 2
+  "status": "title_page",
+  "service": "JioHotstar",
+  "season_scope": {
+    "confirmed": null,
+    "shown_on_page": [
+      1,
+      2
+    ]
+  },
+  "plan": {
+    "confirmed": null,
+    "page_cta": "Subscribe to Watch"
+  },
+  "languages_shown": {
+    "audio": [
+      "English"
+    ],
+    "subtitles": null
   },
   "checks": [
     {
       "service": "JioHotstar",
       "url": "https://www.hotstar.com/in/shows/the-knick/1971003060",
-      "fetched_on": "2026-12-01",
-      "method": "rendered page read",
-      "result": "listed",
-      "page_says": "2 Seasons; Subscribe to Watch"
+      "fetched_at": "2026-12-01T00:45:03+05:30",
+      "method": "logged-out page read",
+      "result": "title_page",
+      "page_says": "Season tabs 1 to 2; Subscribe to Watch; plan or add-on for this title not stated"
     }
-  ],
-  "checked_on": "2026-12-01"
+  ]
 }

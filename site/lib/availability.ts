@@ -1,11 +1,11 @@
 import fs from "node:fs";
 import path from "node:path";
 import {
-  confirmedHome,
   recordErrors,
-  titleProblem,
+  titlePage,
+  titleMayNameService,
   type AvailabilityRecord,
-  type ConfirmedHome
+  type TitlePage
 } from "./availability-core.mjs";
 import { formatDate } from "./data";
 import type { Series } from "./series";
@@ -48,12 +48,12 @@ export function indiaRecord(slug: string): AvailabilityRecord | null {
   return loadRecords().get(slug) ?? null;
 }
 
-export function indiaHome(slug: string): ConfirmedHome | null {
-  return confirmedHome(indiaRecord(slug));
+export function indiaPage(slug: string): TitlePage | null {
+  return titlePage(indiaRecord(slug));
 }
 
-export function indiaTitleProblem(series: Series): string | null {
-  return titleProblem(series.platform.value, indiaRecord(series.slug));
+export function titleNamesService(series: Series): boolean {
+  return titleMayNameService(series.platform.value, indiaRecord(series.slug));
 }
 
 // Same network, the name readers use.
@@ -106,20 +106,16 @@ export function seasonFacts(series: Series): SeasonFacts {
 // The one India answer used by the hub FAQ, its JSON-LD and the where-to-watch page.
 export function indiaAnswer(series: Series): string {
   const t = series.title.value;
-  const home = indiaHome(series.slug);
-  if (home) {
-    const seasons = home.seasons_listed ? `, with ${home.seasons_listed} season${home.seasons_listed === 1 ? "" : "s"} listed` : "";
-    const access = home.access === "free-ads" ? "free with ads" : "a paid plan is needed";
-    return `${t} streams on ${home.service} in India, per ${home.service}'s own page checked on ${formatDate(home.checked_on)}${seasons} (${access}). Catalogues change, so check the page before you pay.`;
-  }
+  const page = indiaPage(series.slug);
+  if (page) return `A title page for ${t} exists on ${page.service} in India (read on ${formatDate(page.checked_at)}). Seasons are not confirmed, and the page does not say whether the base plan is enough or a paid add-on is needed.`;
   const net = originalNetwork(series);
   const where = net.sourced ? `It was made for ${net.label}, per Wikidata.` : `Our series record lists ${net.label}, which is not proof of an India listing.`;
   return `We have not confirmed where ${t} streams in India. BollyAI has no current listing from a streaming service's own India page. ${where}`;
 }
 
 export function checkLine(check: AvailabilityRecord["checks"][number]): string {
-  const when = formatDate(check.fetched_on);
-  if (check.result === "listed") return `${check.service} India listed the title on ${when}. That is too old to rely on now.`;
+  const when = formatDate(check.fetched_at);
+  if (check.result === "title_page") return `${check.service} India had a title page on ${when}. Seasons and plan not confirmed.`;
   if (check.result === "not_available_notice")
     return `${check.service} India has a page for the title, but on ${when} it said the title is not available to watch in India.`;
   return `${check.service} India: the title's address did not open a page for the show on ${when}.`;

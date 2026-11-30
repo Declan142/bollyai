@@ -1,21 +1,41 @@
 {
   "slug": "the-mentalist",
   "country": "IN",
-  "status": "confirmed",
-  "home": {
-    "service": "Netflix",
-    "access": "subscription",
-    "seasons_listed": 7
+  "status": "title_page",
+  "service": "Netflix",
+  "season_scope": {
+    "confirmed": null,
+    "shown_on_page": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  "plan": {
+    "confirmed": null,
+    "page_cta": "Join now"
+  },
+  "languages_shown": {
+    "audio": [
+      "English"
+    ],
+    "subtitles": [
+      "English",
+      "Hindi"
+    ]
   },
   "checks": [
     {
       "service": "Netflix",
       "url": "https://www.netflix.com/in/title/70155590",
-      "fetched_on": "2026-12-01",
-      "method": "page read",
-      "result": "listed",
-      "page_says": "7 Seasons; Netflix India storefront with rupee plan prices"
+      "fetched_at": "2026-12-01T00:45:00+05:30",
+      "method": "logged-out page read",
+      "result": "title_page",
+      "page_says": "Season tabs 1 to 7; Join now; plan or add-on for this title not stated"
     }
-  ],
-  "checked_on": "2026-12-01"
+  ]
 }

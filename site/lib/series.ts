@@ -2,8 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import type { DeskSlug } from "./desks";
 import type { Confidence, SourceValue } from "./data";
-import { indiaAnswer, indiaHome, seasonFacts } from "./availability";
-import { formatDate } from "./data";
+import { indiaAnswer, indiaPage, seasonFacts } from "./availability";
 import { platformTokens } from "./availability-core.mjs";
 
 // OTT verdict ladder (Seat 05 series/OTT variant): 5 rungs, craft + word-of-mouth, not box office.
@@ -251,25 +250,31 @@ export function moreOnPlatform(series: Series, limit = 6): Series[] {
 // record (lib/availability.ts). With no fresh record the answer is "not confirmed".
 export function whereToWatchFaq(series: Series): Array<{ q: string; a: string }> {
   const t = series.title.value;
-  const home = indiaHome(series.slug);
+  const page = indiaPage(series.slug);
   const lang = series.original_language.value;
   const faq: Array<{ q: string; a: string }> = [];
 
   faq.push({ q: `Which service has ${t} in India?`, a: indiaAnswer(series) });
   faq.push({
     q: `Is ${t} free to watch in India?`,
-    a: home
-      ? home.access === "free-ads"
-        ? `${home.service} showed ${t} as free with ads when checked on ${formatDate(home.checked_on)}.`
-        : `No. ${home.service} asked for a paid plan when checked on ${formatDate(home.checked_on)}, and BollyAI has not confirmed a free, legal option in India.`
+    a: page
+      ? `Not confirmed. BollyAI read the ${page.service} page without signing in, and it does not show which plan or add-on ${t} needs.`
       : `Not known. BollyAI has not confirmed any legal India listing for ${t}, free or paid.`
   });
   faq.push({ q: `How many seasons of ${t} are there?`, a: seasonFacts(series).sentence });
   faq.push({
     q: `What language is ${t} in?`,
-    a: `${t} was made in ${languageName(lang)}. Dub and subtitle choices depend on the service, and BollyAI has not checked them for India.`
+    a: `${t} was made in ${languageName(lang)}. ${languageLine(page) || "BollyAI has not checked dubs or subtitles for India."}`
   });
   return faq;
+}
+
+// Languages exactly as the service's India page lists them.
+export function languageLine(page: ReturnType<typeof indiaPage>): string {
+  const l = page?.languages;
+  if (!page || !l) return "";
+  const parts = [l.audio && `audio ${l.audio.join(", ")}`, l.subtitles && `subtitles ${l.subtitles.join(", ")}`].filter(Boolean);
+  return `The ${page.service} India page lists ${parts.join("; ")}.`;
 }
 
 const languageNames = new Intl.DisplayNames(["en"], { type: "language" });

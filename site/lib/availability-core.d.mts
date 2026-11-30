@@ -1,31 +1,32 @@
 export type AvailabilityCheck = {
   service: string;
   url: string;
-  fetched_on: string;
+  fetched_at: string;
   method: string;
-  result: "listed" | "not_available_notice" | "no_title_page";
+  result: "title_page" | "not_available_notice" | "no_title_page";
   page_says: string;
 };
+export type LanguagesShown = { audio: string[] | null; subtitles: string[] | null } | null;
 export type AvailabilityRecord = {
   slug: string;
   country: "IN";
-  status: "confirmed" | "unconfirmed";
-  home: { service: string; access: "subscription" | "free-ads"; seasons_listed: number | null } | null;
   checks: AvailabilityCheck[];
-  checked_on: string;
-  note?: string;
-};
-export type ConfirmedHome = {
-  service: string;
-  access: "subscription" | "free-ads";
-  seasons_listed: number | null;
-  url: string;
-  checked_on: string;
-};
+} & (
+  | {
+      status: "title_page";
+      service: string;
+      season_scope: { confirmed: null; shown_on_page: number[] | null };
+      plan: { confirmed: null; page_cta: string };
+      languages_shown: LanguagesShown;
+    }
+  | { status: "unconfirmed" }
+);
+export type TitlePage = { service: string; url: string; checked_at: string; languages: LanguagesShown };
 export const RECORD_MAX_AGE_DAYS: number;
-export function isoDay(value: unknown): number;
+export function stamp(value: unknown): number;
 export function recordErrors(record: unknown, slug: string, now?: number): string[];
-export function confirmedHome(record: AvailabilityRecord | null | undefined, now?: number): ConfirmedHome | null;
+export function titlePage(record: AvailabilityRecord | null | undefined, now?: number): TitlePage | null;
 export function platformTokens(platform: string): string[];
 export function sameService(platform: string, service: string): boolean;
-export function titleProblem(platform: string, record: AvailabilityRecord | null | undefined, now?: number): string | null;
+export function titleMayNameService(platform: string, record: AvailabilityRecord | null | undefined, now?: number): boolean;
+export function indiaClaims(text: string, page?: TitlePage | null): string[];

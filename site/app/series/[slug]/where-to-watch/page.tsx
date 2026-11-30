@@ -9,6 +9,7 @@ import {
   getSeries,
   peakSeason,
   latestSeason,
+  languageLine,
   languageName,
   totalEpisodes,
   moreOnPlatform,
@@ -18,11 +19,11 @@ import {
 import { formatDate, ottPageSlug } from "../../../../lib/data";
 import {
   checkLine,
-  indiaHome,
+  indiaPage,
   indiaRecord,
-  indiaTitleProblem,
   originalNetwork,
-  seasonFacts
+  seasonFacts,
+  titleNamesService
 } from "../../../../lib/availability";
 import { hasEnding } from "../../../../lib/endings";
 import { breadcrumbJsonLd, seriesJsonLd, seriesFaqJsonLd } from "../../../../lib/jsonld";
@@ -44,16 +45,16 @@ export async function generateMetadata(props: { params: Promise<{ slug: string }
   if (!series) return {};
   const t = series.title.value;
   const plat = series.platform.value;
-  const home = indiaHome(params.slug);
-  // The old "Stream on X" title stays only where it is not known to be wrong.
-  const title = indiaTitleProblem(series)
-    ? `Where to Watch ${t} in India - ${home ? `Stream on ${home.service}` : "What Is Confirmed"}`
-    : `Where to Watch ${t} in India - Stream on ${plat}`;
+  const page = indiaPage(params.slug);
+  // "Stream on X" stays only while a title page on that same service is on file.
+  const title = titleNamesService(series)
+    ? `Where to Watch ${t} in India - Stream on ${plat}`
+    : `Where to Watch ${t} in India - What Is Confirmed`;
   const net = originalNetwork(series);
   const facts = seasonFacts(series);
   const description = (
-    home
-      ? `${t} is on ${home.service} in India, checked ${formatDate(home.checked_on)} on its own page. Seasons, where to start and whether it is worth it.`
+    page
+      ? `A title page for ${t} exists on ${page.service} in India (${formatDate(page.checked_at)}). Seasons and plan not confirmed. Where to start, worth it or not.`
       : `${t}: India streaming home not confirmed. ${net.sourced ? "Made for" : "On record"}: ${net.label}. BollyAI covers ${facts.range}.`
   )
     .slice(0, 158)
@@ -73,7 +74,7 @@ export default async function WhereToWatchPage(props: { params: Promise<{ slug: 
 
   const t = series.title.value;
   const plat = series.platform.value;
-  const home = indiaHome(series.slug);
+  const page = indiaPage(series.slug);
   const record = indiaRecord(series.slug);
   const net = originalNetwork(series);
   const facts = seasonFacts(series);
@@ -86,9 +87,9 @@ export default async function WhereToWatchPage(props: { params: Promise<{ slug: 
   const seasonsAsc = [...series.seasons].sort((a, b) => a.number - b.number);
   const worthIt = peak?.verdict === "MUST-WATCH" || peak?.verdict === "WORTH-IT";
   const modified =
-    record && record.checked_on > series.date_modified.slice(0, 10) ? record.checked_on : series.date_modified;
+    page && Date.parse(page.checked_at) > Date.parse(series.date_modified) ? page.checked_at : series.date_modified;
   const first = seasonsAsc[0];
-  const ottName = home ? home.service : plat;
+  const ottName = page ? page.service : plat;
   const ottSlug = ottPageSlug(ottName);
   const renewalLine =
     series.renewal.state === "renewed"
@@ -128,14 +129,11 @@ export default async function WhereToWatchPage(props: { params: Promise<{ slug: 
           <p className="eyebrow">{series.origin} · Streaming Guide</p>
           <h1>Where to Watch {t} in India</h1>
           <p className="answer-block">
-            {home ? (
+            {page ? (
               <>
-                <strong>{t}</strong> streams on <strong>{home.service}</strong> in India, per{" "}
-                <a href={home.url}>{home.service}&apos;s own page</a> checked on {formatDate(home.checked_on)}
-                {home.seasons_listed
-                  ? `, with ${home.seasons_listed} season${home.seasons_listed === 1 ? "" : "s"} listed`
-                  : ""}
-                .
+                A <a href={page.url}>title page</a> for <strong>{t}</strong> exists on{" "}
+                <strong>{page.service}</strong> in India (read {formatDate(page.checked_at)}). Seasons are not
+                confirmed, and neither is the plan or add-on it needs.
               </>
             ) : (
               <>
@@ -160,24 +158,20 @@ export default async function WhereToWatchPage(props: { params: Promise<{ slug: 
             <div>
               <dt>Watch in India on</dt>
               <dd>
-                {home ? (
+                {page ? (
                   <>
-                    {ottSlug ? <a href={`/ott/${ottSlug}/`}>{home.service}</a> : home.service}, confirmed on{" "}
-                    {formatDate(home.checked_on)}. <a href={home.url}>Source page</a>
+                    Title page on {ottSlug ? <a href={`/ott/${ottSlug}/`}>{page.service}</a> : page.service},
+                    read {formatDate(page.checked_at)} without signing in. <a href={page.url}>Source page</a>
                   </>
                 ) : (
                   "Not confirmed yet."
                 )}
               </dd>
             </div>
-            {home && (
+            {page && (
               <div>
-                <dt>Cost</dt>
-                <dd>
-                  {home.access === "free-ads"
-                    ? "Free with ads when checked."
-                    : `Needs a paid plan (checked ${formatDate(home.checked_on)}).`}
-                </dd>
+                <dt>Plan</dt>
+                <dd>Not confirmed. The page does not say if the base plan is enough or a paid add-on is needed.</dd>
               </div>
             )}
             <div>
@@ -198,7 +192,7 @@ export default async function WhereToWatchPage(props: { params: Promise<{ slug: 
               <dd>
                 {facts.sentence}
                 {eps ? ` Our record has ${eps} episodes.` : ""}
-                {record?.note ? ` ${record.note}` : ""}
+                {page ? " Which of them play in India is not confirmed." : ""}
               </dd>
             </div>
             {first?.number === 1 && (
@@ -211,38 +205,36 @@ export default async function WhereToWatchPage(props: { params: Promise<{ slug: 
             )}
             <div>
               <dt>Language</dt>
-              <dd>{languageName(series.original_language.value)} original. India dubs and subtitles not checked.</dd>
+              <dd>{languageName(series.original_language.value)} original. {languageLine(page) || "India dubs and subtitles not checked."}</dd>
             </div>
           </dl>
         </section>
 
-        {!home && (
-          <section className="panel">
-            <h2>{record ? "What Is Still Unconfirmed" : "Before You Subscribe"}</h2>
-            <dl className="watch-faq">
-              {record && (
-                <div>
-                  <dt>What we checked</dt>
-                  <dd>
-                    {record.checks.map((c, i) => (
-                      <span key={c.url}>
-                        {i > 0 ? " " : ""}
-                        {checkLine(c)} <a href={c.url}>See the {c.service} page</a>
-                      </span>
-                    ))}
-                  </dd>
-                </div>
-              )}
+        <section className="panel">
+          <h2>{record ? "What Is Still Unconfirmed" : "Before You Subscribe"}</h2>
+          <dl className="watch-faq">
+            {record && (
               <div>
-                <dt>{record ? "Before you pay" : "Check the app first"}</dt>
+                <dt>What we checked</dt>
                 <dd>
-                  Search for {t} inside the app of any service you already have. Do not start a new plan for it until you
-                  see it listed there.
+                  {record.checks.map((c, i) => (
+                    <span key={c.url}>
+                      {i > 0 ? " " : ""}
+                      {checkLine(c)} <a href={c.url}>See the {c.service} page</a>
+                    </span>
+                  ))}
                 </dd>
               </div>
-            </dl>
-          </section>
-        )}
+            )}
+            <div>
+              <dt>{record ? "Before you pay" : "Check the app first"}</dt>
+              <dd>
+                Search for {t} inside the app of any service you already have. Do not start a plan or add-on for it until
+                the app shows the season you want.
+              </dd>
+            </div>
+          </dl>
+        </section>
 
         {seasonsAsc.length > 0 && (
           <section className="panel">
@@ -293,7 +285,7 @@ export default async function WhereToWatchPage(props: { params: Promise<{ slug: 
           // minWidth 0 lets the poster strip scroll inside its panel; without it the strip
           // stretched every panel past a phone screen and cut the text off.
           <section className="panel" style={{ minWidth: 0 }}>
-            <h2>More From {plat}</h2>
+            <h2>More Shows to Explore</h2>
             <div className="poster-wall">
               {cohort.map((s) => {
                 const cp = peakSeason(s);
@@ -313,7 +305,7 @@ export default async function WhereToWatchPage(props: { params: Promise<{ slug: 
                     />
                     <span className="poster-card__plate">
                       <strong>{s.title.value}</strong>
-                      <span className="poster-card__money">{s.platform.value}</span>
+                      <span className="poster-card__money">{s.origin}</span>
                       {cp && <SeasonVerdict rung={cp.verdict} compact />}
                     </span>
                   </a>

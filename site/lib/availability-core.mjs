@@ -1,6 +1,7 @@
 // India availability truth gate, shared by the pages, the Ask index, the build lint and tests.
-// A page may say a title is on a service in India only while a dated record that points at
-// the service's own India page is fresh. Everything else is "not confirmed".
+// A logged-out page read can prove one thing: the service's India site has a page for the title.
+// It cannot prove which seasons play, or whether the base plan or a paid add-on is needed, so
+// those fields must stay null and no page may say a title "streams on X in India".
 
 export const RECORD_MAX_AGE_DAYS = 180;
 const dayMs = 86_400_000;
@@ -15,22 +16,15 @@ const FIRST_PARTY = {
 const squash = (s) => String(s).replace(/[^a-z0-9]/g, "");
 
 const BANNED = /justwatch|imdb|letterboxd|themoviedb|tmdb/i;
-const RESULTS = new Set(["listed", "not_available_notice", "no_title_page"]);
-const ACCESS = new Set(["subscription", "free-ads"]);
+const RESULTS = new Set(["title_page", "not_available_notice", "no_title_page"]);
 
-// Services a title may keep in its <title> while its record is still pending. This is about
-// wording already on the page, never proof that a given show is on the service.
-const INDIA_SERVICES = new Set([
-  "netflix", "prime video", "amazon prime video", "apple tv", "apple tv+", "jiohotstar", "sonyliv", "zee5",
-  "mx player", "amazon mx player", "youtube", "crunchyroll", "lionsgate play", "mubi", "discovery+",
-  "hbo max", "mgm+", "amc+"
-]);
-
-export function isoDay(value) {
-  if (typeof value !== "string" || !/^\d{4}-\d\d-\d\d$/.test(value)) return NaN;
-  const t = Date.parse(`${value}T00:00:00Z`);
-  return Number.isFinite(t) && new Date(t).toISOString().slice(0, 10) === value ? t : NaN;
+// "2026-12-01T00:45+05:30" (seconds optional) -> epoch ms, NaN when malformed.
+export function stamp(value) {
+  if (typeof value !== "string" || !/^\d{4}-\d\d-\d\dT\d\d:\d\d(:\d\d)?\+05:30$/.test(value)) return NaN;
+  return Date.parse(value);
 }
+
+const strings = (v) => Array.isArray(v) && v.length > 0 && v.every((x) => typeof x === "string" && x.trim());
 
 export function recordErrors(record, slug, now = Date.now()) {
   const errors = [];
@@ -48,42 +42,43 @@ export function recordErrors(record, slug, now = Date.now()) {
     if (!shape) bad(`unknown service ${c?.service}`);
     else if (!match) bad(`not a first-party India URL: ${c.url}`);
     else if (match[1] && !squash(match[1]).includes(squash(slug))) bad(`URL is for another show: ${c.url}`);
-    const day = isoDay(c?.fetched_on);
-    if (!Number.isFinite(day)) bad("check needs fetched_on YYYY-MM-DD");
-    else if (day > now + dayMs) bad("check is dated in the future");
+    const at = stamp(c?.fetched_at);
+    if (!Number.isFinite(at)) bad("check needs fetched_at with +05:30 time");
+    else if (at > now) bad("check is dated in the future");
     if (!RESULTS.has(c?.result)) bad(`bad check result ${c?.result}`);
     if (typeof c?.page_says !== "string" || !c.page_says.trim()) bad("check needs page_says");
   }
-  if (record.checked_on !== checks.map((c) => c?.fetched_on).sort().at(-1)) bad("checked_on must equal the newest check");
-  if (record.status === "confirmed") {
-    const h = record.home;
-    if (!h || !ACCESS.has(h.access)) bad("confirmed needs home.service and home.access");
-    else {
-      if (!(h.seasons_listed === null || (Number.isInteger(h.seasons_listed) && h.seasons_listed > 0))) bad("seasons_listed must be a positive integer or null");
-      if (!listedCheck(record)) bad("confirmed home has no listed check on that service, or a newer check contradicts it");
-    }
+  if (record.status === "title_page") {
+    if (!newestCheck(record)) bad("title_page needs a title_page check on that service, with no newer contradiction");
+    const s = record.season_scope;
+    if (!s || s.confirmed !== null) bad("season_scope.confirmed must be null: a logged-out page cannot confirm seasons");
+    if (!s || !(s.shown_on_page === null || (Array.isArray(s.shown_on_page) && s.shown_on_page.every(Number.isInteger)))) bad("season_scope.shown_on_page must be a list of season numbers or null");
+    const plan = record.plan;
+    if (!plan || plan.confirmed !== null) bad("plan.confirmed must be null: base plan or add-on is not shown on a logged-out page");
+    if (!plan || typeof plan.page_cta !== "string" || !plan.page_cta) bad("plan.page_cta must quote the page");
+    const l = record.languages_shown;
+    if (l === undefined || (l !== null && !strings(l.audio) && !strings(l.subtitles))) bad("languages_shown must be null or list audio or subtitles");
   } else if (record.status === "unconfirmed") {
-    if (record.home !== null) bad("unconfirmed must have home null");
-    if (checks.some((c) => c?.result === "listed")) bad("unconfirmed record carries a listed check");
+    if (checks.some((c) => c?.result === "title_page")) bad("unconfirmed record carries a title_page check");
   } else bad(`bad status ${record.status}`);
   return errors;
 }
 
-// The newest check on the home service, and only if that newest check is a listing. A same-day
-// contradiction counts against the listing.
-function listedCheck(record) {
-  const mine = record.checks.filter((c) => c.service === record.home.service);
-  const newest = mine.map((c) => c.fetched_on).sort().at(-1);
-  const latest = mine.filter((c) => c.fetched_on === newest);
-  return latest.length && latest.every((c) => c.result === "listed") ? latest[0] : null;
+// The newest check on the recorded service, and only if it found the title page. A check at the
+// same moment that contradicts it counts against it.
+function newestCheck(record) {
+  const mine = (Array.isArray(record.checks) ? record.checks : []).filter((c) => c?.service === record.service);
+  const newest = Math.max(...mine.map((c) => stamp(c.fetched_at)));
+  const latest = mine.filter((c) => stamp(c.fetched_at) === newest);
+  return latest.length && latest.every((c) => c.result === "title_page") ? latest[0] : null;
 }
 
-// The check that supports the confirmed home, while it is fresh. Null means "not confirmed".
-export function confirmedHome(record, now = Date.now()) {
-  if (!record || record.status !== "confirmed") return null;
-  const check = listedCheck(record);
-  if (!check || now - isoDay(check.fetched_on) > RECORD_MAX_AGE_DAYS * dayMs) return null;
-  return { ...record.home, url: check.url, checked_on: check.fetched_on };
+// The service's India title page, while the read is fresh. Null means nothing is on file.
+export function titlePage(record, now = Date.now()) {
+  if (!record || record.status !== "title_page") return null;
+  const check = newestCheck(record);
+  if (!check || now - stamp(check.fetched_at) > RECORD_MAX_AGE_DAYS * dayMs) return null;
+  return { service: record.service, url: check.url, checked_at: check.fetched_at, languages: record.languages_shown };
 }
 
 export function platformTokens(platform) {
@@ -100,13 +95,37 @@ export function sameService(platform, service) {
   return tokens.length === 1 && tokens[0] === canonical(service.toLowerCase());
 }
 
-// Why the old "Stream on <platform>" title cannot stand, or null when it may stay as it is.
-export function titleProblem(platform, record, now = Date.now()) {
-  const home = confirmedHome(record, now);
-  const foreign = platform.split("/").map((t) => t.trim()).filter((t) => t && !INDIA_SERVICES.has(t.toLowerCase()));
-  if (foreign.length) return `names ${foreign.join(", ")} as the India home`;
-  if (home && !sameService(platform, home.service)) return `first-party page names ${home.service}, not ${platform}`;
-  const denied = record?.checks.find((c) => c.result === "not_available_notice" && sameService(platform, c.service));
-  if (denied && !home) return `${denied.service} says the title is not available in India`;
-  return null;
+// A <title> may keep "Stream on <platform>" only while a fresh title page is on file for exactly
+// that service. No record, an expired record or another service means a neutral title.
+export function titleMayNameService(platform, record, now = Date.now()) {
+  const page = titlePage(record, now);
+  return Boolean(page) && sameService(platform, page.service);
+}
+
+// Availability wording no page may carry, in any template or prose field.
+const SERVICE = "(?:Amazon )?(?:Netflix|Prime Video|JioHotstar|Disney\\+ Hotstar|Hotstar|Apple TV\\+?|SonyLIV|ZEE5|HBO Max|Lionsgate Play|MGM\\+)";
+const CLAIMS = [
+  / streams? (?:free with ads )?on ([^.:;?!"]{1,60}?) in India/g,
+  / needs an? ([^.:;?!"]{1,60}?) (?:subscription|plan) in India/g,
+  /(?<!Where to )Watch [^.:;?!"]{1,80}? on ([^.:;?!"]{1,60}?) in India -/g,
+  /included with an? ([^.:;?!"]{1,60}?) subscription/g,
+  /plays in full on ([^.:;?!"]{1,60})/g,
+  /\d+ episodes? on [^.:;]{1,50}? from \d/g,
+  /still dropping on [A-Z]/g,
+  new RegExp(`\\bon (?:the )?${SERVICE} India\\b(?!['\u2019]s)`, "g"),
+  new RegExp(`\\b${SERVICE} in India\\b`, "g"),
+  /justwatch/gi
+];
+
+// Claims found in reader-visible text. "exists on X in India" is the one allowed sentence, and
+// only when page (the fresh title page) is on that same service.
+export function indiaClaims(text, page = null) {
+  const found = [];
+  for (const re of CLAIMS) {
+    for (const m of text.matchAll(re)) {
+      const allowed = page && m[0] === `${page.service} in India` && text.slice(0, m.index).endsWith("exists on ");
+      if (!allowed) found.push(m[0].trim());
+    }
+  }
+  return found;
 }

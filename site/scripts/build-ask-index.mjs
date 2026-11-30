@@ -7,7 +7,7 @@
 // downstream because the client can only answer from what this file contains.
 import fs from "node:fs";
 import path from "node:path";
-import { confirmedHome } from "../lib/availability-core.mjs";
+import { titlePage } from "../lib/availability-core.mjs";
 
 const siteRoot = process.cwd();
 const repoRoot = path.resolve(siteRoot, "..");
@@ -28,10 +28,10 @@ const clip = (s, n) => {
 // India home: only from a fresh, first-party availability record (lib/availability-core.mjs).
 const indiaHomeFor = (slug) => {
   const file = path.join(dataDir, "availability", "in", `${slug}.json`);
-  const home = fs.existsSync(file) ? confirmedHome(readJson(file)) : null;
+  const home = fs.existsSync(file) ? titlePage(readJson(file)) : null;
   if (!home) return null;
-  const d = new Date(`${home.checked_on}T00:00:00Z`);
-  return { s: home.service, d: d.toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }) };
+  const d = new Date(home.checked_at);
+  return { s: home.service, d: d.toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Kolkata" }) };
 };
 const hasRealPoster = (src) => Boolean(src) && !src.includes("_fallback") && !src.endsWith(".svg");
 
