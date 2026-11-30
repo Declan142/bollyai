@@ -17,7 +17,7 @@ export function TrajectoryChart({ rows, title }: { rows: DayRow[]; title: string
     return (
       <figure className="chart-panel">
         <svg viewBox="0 0 500 150" role="img" aria-label={`${title} cumulative box office`}>
-          <title>{title} cumulative box office</title>
+          <title>{`${title} cumulative box office`}</title>
           <rect x="0" y="0" width="500" height="150" rx="4" fill="var(--surface)" />
           <text x="36" y="52" className="svg-kicker">
             {latest.label.toUpperCase()}
@@ -47,7 +47,7 @@ export function TrajectoryChart({ rows, title }: { rows: DayRow[]; title: string
   return (
     <figure className="chart-panel">
       <svg viewBox="0 0 500 240" role="img" aria-label={`${title} day-wise box office trajectory`}>
-        <title>{title} day-wise box office trajectory</title>
+        <title>{`${title} day-wise box office trajectory`}</title>
         <desc>Inline static chart generated from published day-wise India nett trade estimate rows.</desc>
         <rect x="0" y="0" width="500" height="240" rx="4" fill="var(--surface)" />
         {[0, 1, 2, 3].map((tick) => {
