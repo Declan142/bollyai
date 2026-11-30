@@ -26,7 +26,7 @@
     "fetched_at": "2026-06-08T05:00:00+05:30",
     "confidence": "verified"
   },
-  "status": "returning",
+  "status": "ended",
   "genres": [
     "Crime",
     "Thriller"
@@ -38,10 +38,10 @@
     "attribution": "Poster © Netflix / Vancouver Media. Used for criticism and review under fair dealing (Sec 52(1)(a)). Takedown: bollyai.in/takedown"
   },
   "renewal": {
-    "state": "returning",
-    "note": "Season 2 (Berlin and the Lady with an Ermine) released May 15, 2026; Season 3 not yet announced as of June 2026.",
-    "source": "Wikipedia",
-    "source_url": "https://en.wikipedia.org/wiki/Berlin_(Spanish_TV_series)"
+    "state": "ended",
+    "note": "Season 2 was released on May 15, 2026. Netflix described it as the final chapter in Berlin's story.",
+    "source": "Gulf News, quoting a Netflix press release",
+    "source_url": "https://gulfnews.com/entertainment/why-berlin-season-3-is-not-happening-the-real-reason-behind-netflixs-farewell-1.500544590"
   },
   "seasons": [
     {
@@ -363,5 +363,5 @@
     }
   ],
   "_quarantine": [],
-  "date_modified": "2026-07-05T13:00:00+05:30"
+  "date_modified": "2026-12-01T02:15:00+05:30"
 }
