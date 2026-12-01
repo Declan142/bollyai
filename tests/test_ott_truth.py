@@ -81,3 +81,66 @@ def test_new_december_rows_cite_dated_per_title_pages_not_the_rolling_monthly_li
     for key in ("film-14th", "film-the-further-mis-adventures-of-cliff-booth", "series-emily-in-paris-s6", "series-neuromancer"):
         row = next(r for r in rows if r["id"] == key)
         assert "not India-specific" in row["sources"][0]["name"], key
+
+
+def _bad(i):
+    return {"id": f"bad-{i}", "platform": {"value": "Netflix"}, "release_date": {"value": "2026-10-09"}, "title": {"value": f"B{i}"},
+            "sources": [{"name": "Wikidata", "url": "https://www.wikidata.org/wiki/Q1", "type": "press"}]}
+
+
+def _good(i=0):
+    return {"id": f"good-{i}", "platform": {"value": "Netflix"}, "release_date": {"value": "2026-10-09"}, "title": {"value": "G"},
+            "sources": [{"name": "Netflix Tudum", "url": "https://www.netflix.com/tudum/articles/x", "type": "press"}]}
+
+
+def _write_archive(root, entries):
+    archive = root / "ott" / "calendar"
+    archive.mkdir(parents=True, exist_ok=True)
+    path = archive / "2026-W41.json"
+    path.write_text(json.dumps({"week": {"entry_count": len(entries)}, "entries": entries}))
+    return path
+
+
+def test_audit_aborts_with_nothing_written_when_publisher_map_is_empty(tmp_path, monkeypatch):
+    path = _write_archive(tmp_path, [_good(i) for i in range(16)])
+    before = path.read_text()
+    monkeypatch.setattr(oa, "PUBLISHERS", {"platforms": {}, "aliases": {}, "trades": []})
+    import pytest
+    with pytest.raises(oa.ArchiveAuditAbort):
+        oa.audit_week_archives(tmp_path)
+    assert path.read_text() == before
+
+
+def test_audit_aborts_above_the_cap_and_when_everything_would_go(tmp_path):
+    import pytest
+    path = _write_archive(tmp_path, [_good()] + [_bad(i) for i in range(4)])
+    before = path.read_text()
+    with pytest.raises(oa.ArchiveAuditAbort):
+        oa.audit_week_archives(tmp_path)
+    assert path.read_text() == before
+    path = _write_archive(tmp_path, [_bad(0), _bad(1)])
+    before = path.read_text()
+    with pytest.raises(oa.ArchiveAuditAbort):
+        oa.audit_week_archives(tmp_path)
+    assert path.read_text() == before
+
+
+def test_audit_tolerates_malformed_rows_and_keeps_them(tmp_path):
+    weird = ["not a dict", None, {"id": "no-sources"}, {"id": "s", "sources": "oops", "platform": 5}]
+    path = _write_archive(tmp_path, [_good(), _bad(0)] + weird)
+    dropped = oa.audit_week_archives(tmp_path)
+    saved = json.loads(path.read_text())["entries"]
+    assert "bad-0" in [d["id"] for d in dropped]
+    assert "not a dict" in saved and None in saved and _good() in saved
+
+
+def test_regen_exits_nonzero_and_writes_nothing_when_audit_aborts(tmp_path, monkeypatch, capsys):
+    sys.path.insert(0, str(REPO_ROOT / "engine"))
+    import regen_ott_weekly as regen
+    (tmp_path / "ott").mkdir(exist_ok=True)
+    (tmp_path / "ott" / "announcements.json").write_text("[]")
+    path = _write_archive(tmp_path, [_good()] + [_bad(i) for i in range(4)])
+    before = path.read_text()
+    code = regen.main(["--data-dir", str(tmp_path), "--no-fetch", "--today", "2026-12-01"])
+    assert code == 1 and path.read_text() == before
+    assert not (tmp_path / "ott" / "calendar.json").exists()

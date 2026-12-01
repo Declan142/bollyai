@@ -12,7 +12,7 @@ Cloudflare directly (read-only GETs) and fails in seconds with the reason:
 Limit: both checks are read-only, so they prove READ access only. A token with Pages
 Read but not Pages Edit passes this preflight and still fails at the wrangler deploy.
 
-Only a definitive auth answer fails the run (exit 1). A network error, HTTP 429 or a Cloudflare 5xx
+Only a definitive auth answer fails the run (exit 1). A network error, HTTP 429, a Cloudflare 5xx or a non-JSON / code-less refusal
 is reported as a warning and exits 0, because the deploy step has its own retry and a
 Cloudflare blip must not block publishing.
 
@@ -63,6 +63,14 @@ def error_codes(body: dict) -> list[int]:
     return [e.get("code") for e in (body.get("errors") or []) if isinstance(e, dict) and "code" in e]
 
 
+def definitive(body: dict) -> bool:
+    """A real Cloudflare refusal: JSON with success=false and at least one error code.
+
+    A proxy page, an HTML 403 or an empty body is not Cloudflare saying the token is bad.
+    """
+    return isinstance(body, dict) and body.get("success") is False and bool(error_codes(body))
+
+
 def verify_token(account_id: str, token: str, get=cf_get) -> tuple[str, str]:
     """Return (verdict, detail). verdict in ok | bad | unknown."""
     last_detail = "token verify endpoints gave no answer"
@@ -75,6 +83,8 @@ def verify_token(account_id: str, token: str, get=cf_get) -> tuple[str, str]:
             if token_status == "active":
                 return "ok", "token verify: active"
             return "bad", f"token status is '{token_status or 'unknown'}' (not active)"
+        if not definitive(body):
+            return "unknown", f"HTTP {status} from {path.split('/')[-2]}/verify carried no Cloudflare auth error code (not JSON?)"
         last_detail = f"HTTP {status}, codes {error_codes(body)}"
     return "bad", f"Cloudflare rejected the token on both verify endpoints ({last_detail})"
 
@@ -85,6 +95,8 @@ def check_project(account_id: str, project: str, token: str, get=cf_get) -> tupl
         return "unknown", f"Cloudflare returned HTTP {status} reading the Pages project"
     if body.get("success"):
         return "ok", f"Pages project '{project}' readable"
+    if not definitive(body):
+        return "unknown", f"HTTP {status} reading the Pages project carried no Cloudflare error code (not JSON?)"
     codes = error_codes(body)
     if status == 404 or 8000007 in codes:
         return "bad", f"Pages project '{project}' not found in this account (HTTP {status}, codes {codes})"

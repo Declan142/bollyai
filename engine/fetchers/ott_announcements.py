@@ -457,7 +457,16 @@ def write_week_archives(data_dir: Path, calendar: dict[str, Any]) -> list[Path]:
     return written
 
 
-def audit_week_archives(data_dir: Path = DATA_DIR, *, write: bool = True) -> list[dict[str, str]]:
+class ArchiveAuditAbort(RuntimeError):
+    """The archive audit refuses to delete: the rule looks broken, not the rows."""
+
+
+MAX_AUDIT_DROPS = 3
+
+
+def audit_week_archives(
+    data_dir: Path = DATA_DIR, *, write: bool = True, max_drops: int = MAX_AUDIT_DROPS
+) -> list[dict[str, str]]:
     """Re-run the verification rule over every committed week archive.
 
     Archives older than the rolling window are never regenerated, so rows published
@@ -465,14 +474,27 @@ def audit_week_archives(data_dir: Path = DATA_DIR, *, write: bool = True) -> lis
     stayed live. Any entry whose own sources no longer pass ``verified_receipts`` is
     dropped from its archive (the week file and URL stay, entry_count is corrected).
     Returns one record per dropped entry.
+
+    Safety: this runs unattended in the cron, so a broken rule must not erase history.
+    Raises ``ArchiveAuditAbort`` BEFORE writing anything when the publisher map is empty,
+    when more than ``max_drops`` entries would go, or when every entry would go. Malformed
+    entries (not a dict) are kept and left for a human.
     """
+    if not (PUBLISHERS.get("platforms") or {}):
+        raise ArchiveAuditAbort("publisher platform map is empty; every row would fail verification")
+    plans: list[tuple[Path, dict[str, Any], list[Any]]] = []
     dropped: list[dict[str, str]] = []
+    total = 0
     for path in sorted((data_dir / "ott" / ARCHIVE_DIRNAME).glob("*.json")):
         doc = read_json(path, default=None)
         if not isinstance(doc, dict) or not isinstance(doc.get("entries"), list):
             continue
         kept = []
         for entry in doc["entries"]:
+            total += 1
+            if not isinstance(entry, dict):
+                kept.append(entry)
+                continue
             try:
                 announcement = Announcement(
                     item_id=str(entry.get("id") or ""),
@@ -483,13 +505,20 @@ def audit_week_archives(data_dir: Path = DATA_DIR, *, write: bool = True) -> lis
                     title=str(unwrap_claim(entry.get("title")) or ""),
                 )
                 ok = bool(verified_receipts(announcement))
-            except ValueError:
+            except (ValueError, TypeError, AttributeError, KeyError):
                 ok = False
             if ok:
                 kept.append(entry)
             else:
                 dropped.append({"week": path.stem, "id": str(entry.get("id")), "title": str(unwrap_claim(entry.get("title")))})
-        if len(kept) != len(doc["entries"]) and write:
+        if len(kept) != len(doc["entries"]):
+            plans.append((path, doc, kept))
+    if len(dropped) > max_drops:
+        raise ArchiveAuditAbort(f"audit would drop {len(dropped)} of {total} archive entries (cap {max_drops}); nothing written")
+    if dropped and len(dropped) == total:
+        raise ArchiveAuditAbort(f"audit would drop all {total} archive entries; nothing written")
+    if write:
+        for path, doc, kept in plans:
             doc["entries"] = kept
             if isinstance(doc.get("week"), dict):
                 doc["week"]["entry_count"] = len(kept)

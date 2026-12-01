@@ -107,3 +107,15 @@ def test_rate_limit_429_is_inconclusive_not_a_failure(capsys):
 
 def test_failure_text_says_read_access_only():
     assert "READ" in pf.MINT_HINT and "Edit" in pf.MINT_HINT
+
+
+def test_non_json_403_is_unknown_not_a_bad_token(capsys):
+    code, out = run({"/tokens/verify": (403, {})}, capsys=capsys)
+    assert code == 0 and "::warning" in out.out
+    code, out = run({"/tokens/verify": ACTIVE, "/projects/bollyai-in": (403, {})}, capsys=capsys)
+    assert code == 0 and "::warning" in out.out
+
+
+def test_json_refusal_without_error_codes_is_unknown(capsys):
+    code, out = run({"/tokens/verify": (403, {"success": False})}, capsys=capsys)
+    assert code == 0

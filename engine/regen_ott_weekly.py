@@ -21,6 +21,7 @@ sys.path.insert(0, str(FETCHERS_DIR))
 from common import DATA_DIR, read_json, repo_path, stable_unique, utc_now, write_json  # noqa: E402
 from ott_announcements import (  # noqa: E402
     build_calendar,
+    ArchiveAuditAbort,
     audit_week_archives,
     current_week_start,
     default_today,
@@ -186,6 +187,14 @@ def main(argv: list[str] | None = None) -> int:
     }
     urls = changed_urls(calendar)
 
+    if not args.dry_run:
+        # Dry-run the history audit first: if it would abort, nothing has been written yet.
+        try:
+            audit_week_archives(data_dir, write=False)
+        except ArchiveAuditAbort as exc:
+            print(f"::error title=OTT archive audit aborted::{exc}", file=sys.stderr)
+            return 1
+
     wrote: list[str] = []
     if not args.dry_run:
         calendar_path = data_dir / "ott" / "calendar.json"
@@ -193,7 +202,12 @@ def main(argv: list[str] | None = None) -> int:
         wrote.append(str(calendar_path))
         for archive_path in write_week_archives(data_dir, calendar):
             wrote.append(str(archive_path))
-        for item in audit_week_archives(data_dir):
+        try:
+            audited = audit_week_archives(data_dir)
+        except ArchiveAuditAbort as exc:
+            print(f"::error title=OTT archive audit aborted::{exc}", file=sys.stderr)
+            return 1
+        for item in audited:
             print(f"audit: dropped unverified archive entry {item['id']} from {item['week']}", file=sys.stderr)
         changed_path = data_dir / "_state" / "changed-urls.json"
         write_json(
