@@ -14,7 +14,8 @@ import {
   totalEpisodes,
   moreOnPlatform,
   whereToWatchFaq,
-  qualifiesForWhereToWatch
+  qualifiesForWhereToWatch,
+  type Series
 } from "../../../../lib/series";
 import { formatDate, ottPageSlug } from "../../../../lib/data";
 import {
@@ -25,6 +26,7 @@ import {
   seasonFacts,
   titleNamesService
 } from "../../../../lib/availability";
+import { whereToWatchHeading, whereToWatchName, whereToWatchTitle } from "../../../../lib/availability-core.mjs";
 import { hasEnding } from "../../../../lib/endings";
 import { breadcrumbJsonLd, seriesJsonLd, seriesFaqJsonLd } from "../../../../lib/jsonld";
 import { pageSeo } from "../../../../lib/seo";
@@ -39,6 +41,10 @@ export function generateStaticParams() {
     .map((s) => ({ slug: s.slug }));
 }
 
+function pageName(series: Series): string {
+  return whereToWatchName(series, getAllSeries().filter(qualifiesForWhereToWatch));
+}
+
 export async function generateMetadata(props: { params: Promise<{ slug: string }> }) {
   const params = await props.params;
   const series = getSeries(params.slug);
@@ -46,9 +52,7 @@ export async function generateMetadata(props: { params: Promise<{ slug: string }
   const t = series.title.value;
   const page = indiaPage(params.slug);
   // A service is named only while a title page on that same service is on file.
-  const title = page && titleNamesService(series)
-    ? `Where to Watch ${t} in India - On ${page.service}, Seasons Not Confirmed`
-    : `Where to Watch ${t} in India - What Is Confirmed`;
+  const title = whereToWatchTitle(pageName(series), page, titleNamesService(series));
   const net = originalNetwork(series);
   const facts = seasonFacts(series);
   const description = (
@@ -60,7 +64,7 @@ export async function generateMetadata(props: { params: Promise<{ slug: string }
     .replace(/[^.]$/, (tail) => `${tail}...`)
     .replace(/\s+\S*\.{3}$/, "...");
   return {
-    title,
+    title: { absolute: title },
     description,
     ...pageSeo({ path: `/series/${params.slug}/where-to-watch/`, image: series.poster.src, type: "article" })
   };
@@ -126,7 +130,7 @@ export default async function WhereToWatchPage(props: { params: Promise<{ slug: 
         </div>
         <div className="film-hero__copy">
           <p className="eyebrow">{series.origin} · Streaming Guide</p>
-          <h1>Where to Watch {t} in India</h1>
+          <h1>{whereToWatchHeading(pageName(series))}</h1>
           <p className="answer-block">
             {page ? (
               <>

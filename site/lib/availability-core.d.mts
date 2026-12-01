@@ -29,6 +29,14 @@ export function titlePage(record: AvailabilityRecord | null | undefined, now?: n
 export function platformTokens(platform: string): string[];
 export function sameService(platform: string, service: string): boolean;
 export function titleMayNameService(platform: string, record: AvailabilityRecord | null | undefined, now?: number): boolean;
+export type NetworkRow = { qid: string; networks: string[]; seasons_total: number | null };
+type NamedSeries = { slug: string; origin: string; title: { value: string } };
+export const TITLE_MAX: number;
+export function whereToWatchName(series: NamedSeries, all: NamedSeries[]): string;
+export function whereToWatchHeading(name: string): string;
+export function whereToWatchTitle(name: string, page: TitlePage | null, named: boolean): string;
+export function networkLabel(row: NetworkRow | null | undefined): string;
+export function madeForLine(row: NetworkRow | null | undefined): string;
 export function watchLine(page: TitlePage | null, dateText: string): string;
 export function sourceClaims(json: unknown): Array<[string, string]>;
 export function indiaClaims(text: string, page?: TitlePage | null): string[];

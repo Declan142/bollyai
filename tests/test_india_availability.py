@@ -164,21 +164,43 @@ def test_same_moment_contradiction_voids_the_title_page():
 
 
 LINT = ROOT / "site" / "scripts" / "assert-india-availability.mjs"
-WTW = "<html><head><title>{title}</title>{head}</head><body><p>{body}</p></body></html>"
-NEUTRAL = {"title": "Where to Watch X in India - What Is Confirmed", "head": "", "body": "We have not confirmed where X streams in India."}
+WTW = (
+    '<html><head><title>{title}</title><meta property="og:title" content="{og}"/><meta name="twitter:title" content="{tw}"/>{head}</head>'
+    "<body><h1>{h1}</h1><p>{body}</p></body></html>"
+)
+NEUTRAL = {"title": "Where to Watch X in India? Not Confirmed Yet", "h1": "Where to Watch X in India", "head": "", "body": "We have not confirmed where X streams in India."}
+PAGE_BODY = 'A <a href="https://www.netflix.com/in/title/1">title page</a> exists on Netflix in India. Seasons are not confirmed.'
+NET = {"series": {"x": {"qid": "Q1", "networks": ["AMC"], "seasons_total": 1}}}
 
 
-def run_lint(tmp_path, rel="where-to-watch/index.html", html=None, record=None, known=None):
+def wtw(**over):
+    fields = {**NEUTRAL, **over}
+    fields.setdefault("og", fields["title"])
+    fields.setdefault("tw", fields["title"])
+    return WTW.format(**fields)
+
+
+def series_json(title="X", platform="Netflix", origin="United States"):
+    return json.dumps({"title": {"value": title}, "origin": origin, "platform": {"value": platform}})
+
+
+def run_lint(tmp_path, rel="where-to-watch/index.html", html=None, record=None, known=None, series=None, more=None, others=None):
     for d in ("data/series", "data/availability/in", "site"):
         (tmp_path / d).mkdir(parents=True)
-    (tmp_path / "data/series/x.json").write_text(json.dumps({"platform": {"value": "Netflix"}}))
+    (tmp_path / "data/availability/original-network.json").write_text(json.dumps(NET))
+    (tmp_path / "data/series/x.json").write_text(series or series_json())
+    for slug, text in (others or {}).items():
+        (tmp_path / f"data/series/{slug}.json").write_text(text)
+    for path, text in (more or {}).items():
+        (tmp_path / "site/out" / path).parent.mkdir(parents=True, exist_ok=True)
+        (tmp_path / "site/out" / path).write_text(text)
     if record:
         (tmp_path / "data/availability/in/x.json").write_text(json.dumps(record))
     if known:
         (tmp_path / "data/availability/known-claims.json").write_text(json.dumps({"pages": known}))
     page = tmp_path / "site/out/series/x" / rel
-    page.parent.mkdir(parents=True)
-    page.write_text(html or WTW.format(**NEUTRAL))
+    page.parent.mkdir(parents=True, exist_ok=True)
+    page.write_text(html or wtw())
     return subprocess.run(["node", str(LINT)], cwd=tmp_path / "site", capture_output=True, text=True)
 
 
@@ -191,7 +213,14 @@ def test_lint_passes_a_neutral_page(tmp_path):
     [
         ("where-to-watch/index.html", {"title": "Where to Watch X in India - Stream on Netflix"}),
         ("where-to-watch/index.html", {"title": "Where to Watch X in India - On Netflix, Seasons Not Confirmed"}),
-        ("where-to-watch/index.html", {"title": "Where to Watch X in India - Netflix"}),
+        ("where-to-watch/index.html", {"title": "Where to Watch X in India? Netflix, Seasons TBC"}),
+        ("where-to-watch/index.html", {"title": "Where to Watch X in India - What Is Confirmed"}),
+        ("where-to-watch/index.html", {"title": "Where to Watch X in India? Not Confirmed"}),
+        ("where-to-watch/index.html", {"title": "Where to Watch X in India? Not Confirmed Yet | BollyAI"}),
+        ("where-to-watch/index.html", {"og": "Where to Watch X in India"}),
+        ("where-to-watch/index.html", {"tw": "Where to Watch X in India"}),
+        ("where-to-watch/index.html", {"h1": "Where to Watch Y in India"}),
+        ("where-to-watch/index.html", {"h1": ""}),
         ("where-to-watch/index.html", {"body": "A page about X."}),
         ("where-to-watch/index.html", {"head": '<meta name="description" content="X streams on Netflix in India.">'}),
         ("where-to-watch/index.html", {"body": NEUTRAL["body"] + " A title page for X exists on Netflix in India."}),
@@ -205,19 +234,115 @@ def test_lint_passes_a_neutral_page(tmp_path):
     ],
 )
 def test_lint_fails_rendered_claims(tmp_path, rel, over):
-    done = run_lint(tmp_path, rel, WTW.format(**{**NEUTRAL, **over}))
-    assert done.returncode == 1, done.stdout
+    done = run_lint(tmp_path, rel, wtw(**over))
+    assert done.returncode == 1 and "problem(s)" in done.stderr, done.stdout + done.stderr
 
 
-@pytest.mark.parametrize("title, code", [("On Netflix, Seasons Not Confirmed", 0), ("On JioHotstar, Seasons Not Confirmed", 1), ("Stream on Netflix", 1)])
-def test_lint_title_with_a_title_page(tmp_path, title, code):
-    body = 'A <a href="https://www.netflix.com/in/title/1">title page</a> exists on Netflix in India. Seasons are not confirmed.'
-    html = WTW.format(title=f"Where to Watch X in India - {title}", head="", body=body)
-    assert run_lint(tmp_path, html=html, record=good()).returncode == code
+@pytest.mark.parametrize(
+    "platform, state, code",
+    [
+        ("Netflix", "Netflix, Seasons TBC", 0),
+        ("Netflix", "JioHotstar, Seasons TBC", 1),
+        ("Netflix", "Stream on Netflix", 1),
+        ("Netflix", "Not Confirmed Yet", 1),
+        ("Netflix", "Seasons Not Confirmed", 1),
+        ("ABC", "Seasons Not Confirmed", 0),
+        ("ABC", "Netflix, Seasons TBC", 1),
+        ("ABC", "Not Confirmed Yet", 1),
+    ],
+)
+def test_lint_title_with_a_title_page(tmp_path, platform, state, code):
+    html = wtw(title=f"Where to Watch X in India? {state}", body=PAGE_BODY)
+    done = run_lint(tmp_path, html=html, record=past(good()), series=series_json(platform=platform))
+    assert done.returncode == code, done.stderr
+    assert bool(code) == ("is not the title the record supports" in done.stderr)
+
+
+def test_expired_record_puts_the_title_back_to_not_confirmed(tmp_path):
+    assert run_lint(tmp_path / "a", record=STALE).returncode == 0
+    html = wtw(title="Where to Watch X in India? Netflix, Seasons TBC")
+    assert run_lint(tmp_path / "b", html=html, record=STALE).returncode == 1
+
+
+def title_for(name, page=None, named=False):
+    return node(f"c.whereToWatchTitle({json.dumps(name)}, {json.dumps(page)}, {json.dumps(named)})")
+
+
+@pytest.mark.parametrize(
+    "size, state",
+    [(1, "Not Confirmed Yet"), (16, "Not Confirmed Yet"), (17, "Not Confirmed"), (20, "Not Confirmed"), (21, "Unconfirmed"), (22, "Unconfirmed"), (40, "Unconfirmed")],
+)
+def test_title_keeps_its_state_and_stays_under_60_when_the_name_allows(size, state):
+    title = title_for("N" * size)
+    assert title == f"Where to Watch {'N' * size} in India? {state}"
+    assert len(title) < 60 or size > 22
+
+
+@pytest.mark.parametrize(
+    "named, size, state",
+    [(True, 11, "Netflix, Seasons TBC"), (True, 30, "Netflix, Seasons TBC"), (False, 12, "Seasons Not Confirmed"), (False, 13, "Seasons TBC"), (False, 30, "Seasons TBC")],
+)
+def test_title_of_a_show_with_a_title_page(named, size, state):
+    assert title_for("N" * size, {"service": "Netflix"}, named) == f"Where to Watch {'N' * size} in India? {state}"
+
+
+def test_shared_names_are_told_apart_by_country(tmp_path):
+    shows = [{"slug": s, "origin": o, "title": {"value": t}} for s, o, t in [("a", "United States", "Ghosts"), ("b", "United Kingdom", "Ghosts"), ("c", "Norway", "Ghosts"), ("d", "Norway", "Dag")]]
+    assert node(f"{json.dumps(shows)}.map((s, i, all) => c.whereToWatchName(s, all))") == ["Ghosts (US)", "Ghosts (UK)", "Ghosts (Norway)", "Dag"]
+    uk = {"y": series_json(origin="United Kingdom")}
+    page = {"series/y/where-to-watch/index.html": wtw(title="Where to Watch X (UK) in India? Not Confirmed Yet", h1="Where to Watch X (UK) in India")}
+    us = wtw(title="Where to Watch X (US) in India? Not Confirmed Yet", h1="Where to Watch X (US) in India")
+    ok = run_lint(tmp_path / "a", html=us, others=uk, more=page)
+    assert ok.returncode == 0, ok.stderr
+    assert run_lint(tmp_path / "b", others=uk, more={"series/y/where-to-watch/index.html": wtw()}).returncode == 1
+
+
+def test_where_to_watch_title_is_unique_across_the_site(tmp_path):
+    same = {"series/y/where-to-watch/index.html": wtw(title="Where to Watch X (US) in India? Not Confirmed Yet", h1="Where to Watch X (US) in India")}
+    us = wtw(title="Where to Watch X (US) in India? Not Confirmed Yet", h1="Where to Watch X (US) in India")
+    done = run_lint(tmp_path / "a", html=us, others={"y": series_json()}, more=same)
+    assert done.returncode == 1 and "duplicate title" in done.stderr
+    done = run_lint(tmp_path / "b", more={"films/x/index.html": wtw()})
+    assert done.returncode == 1 and "films/x/index.html" in done.stderr
+    other = "<html><head><title>Browse</title></head></html>"
+    assert run_lint(tmp_path / "c", more={"browse/index.html": other, "shows/index.html": other}).returncode == 0
+
+
+@pytest.mark.parametrize("rel", ["index.html", "where-to-watch/index.html"])
+@pytest.mark.parametrize("label, code", [("AMC", 0), ("HBO", 1), ("AMC and HBO", 1)])
+def test_series_pages_name_the_network_in_the_wikidata_file(tmp_path, rel, label, code):
+    html = wtw(body=NEUTRAL["body"] + f" It was made for {label}, per Wikidata.")
+    done = run_lint(tmp_path, rel, html)
+    assert done.returncode == code, done.stderr
+    assert bool(code) == ("does not match original-network.json" in done.stderr)
+
+
+def test_network_label_is_the_wikidata_row_in_readers_words():
+    row = {"networks": ["BBC One", "CBC Television", "American Broadcasting Company"]}
+    assert node(f"c.networkLabel({json.dumps(row)})") == "BBC One, CBC and ABC"
+    assert node("[c.networkLabel(null), c.madeForLine(undefined), c.madeForLine({networks: []})]") == ["", "", ""]
+    assert node('c.madeForLine({networks: ["AMC", "BBC"]})') == " Made for AMC and BBC, per Wikidata."
+
+
+SERVICES = ["Netflix", "Prime Video", "Amazon Prime Video", "JioHotstar", "Disney+ Hotstar", "Hotstar", "Apple TV", "Apple TV+", "SonyLIV", "ZEE5", "HBO Max", "Lionsgate Play", "MGM+", "MX Player"]
+
+
+@pytest.mark.parametrize("service", SERVICES)
+@pytest.mark.parametrize("text", ["X is on {} India.", "X plays, {} in India.", "X, now streaming on {}.", "X is available on {}.", "{} India offers X."])
+def test_every_service_is_caught_in_every_wording(service, text):
+    claims = node(f"c.indiaClaims({json.dumps(' ' + text.format(service) + ' ')})")
+    assert any(service in claim for claim in claims), claims
+
+
+@pytest.mark.parametrize("field", ["where", "platform", "streaming_on", "available_on"])
+@pytest.mark.parametrize("wrap", [lambda f: {f: "MUBI"}, lambda f: {"picks": [{f: {"value": "MUBI"}}]}])
+def test_every_bare_home_field_is_caught(field, wrap):
+    assert len(node(f"c.sourceClaims({json.dumps(wrap(field))})")) == 1
+    assert node(f"c.sourceClaims({json.dumps({field + 'x': 'MUBI'})})") == []
 
 
 def test_known_claim_is_one_exact_phrase_on_one_page(tmp_path):
-    html = WTW.format(**{**NEUTRAL, "body": "Now on JioHotstar India."})
+    html = wtw(body="Now on JioHotstar India.")
     known = {"x/s1/index.html": ["on JioHotstar India"]}
     assert run_lint(tmp_path / "a", "s1/index.html", html, known=known).returncode == 0
     assert run_lint(tmp_path / "b", "s2/index.html", html, known=known).returncode == 1
@@ -242,7 +367,6 @@ def test_templates_no_longer_assert_from_the_platform_field():
 
 
 # Watch lists and source files outside data/series.
-NET = {"series": {"x": {"qid": "Q1", "networks": ["AMC"], "seasons_total": 1}}}
 OPEN_LINE = "India streaming home not confirmed."
 PAGE_LINE = "A title page exists on Netflix in India (read on 1 December 2026). Seasons and plan not confirmed."
 
@@ -252,7 +376,7 @@ def card(line, slug="x", kind="Series"):
     return f'<li class="pick-card"><a href="/series/{slug}/">{inner}</a></li>' if slug else f'<li class="pick-card">{inner}</li>'
 
 
-def run_watch(tmp_path, cards, record=None, extra="", head="", picks=None, files=None, page=True, known=None):
+def run_watch(tmp_path, cards, record=None, extra="", head="", picks=None, files=None, page=True, known=None, net=False):
     lists = tmp_path / "data/recommendations"
     lists.mkdir(parents=True)
     (lists / "best.json").write_text(json.dumps({"slug": "best", "picks": picks if picks is not None else [{"title": "X"}] * len(cards)}))
@@ -264,9 +388,9 @@ def run_watch(tmp_path, cards, record=None, extra="", head="", picks=None, files
         out.parent.mkdir(parents=True)
         out.write_text(f"<html><head>{head}</head><body><ol>{''.join(cards)}</ol><p>{extra}</p></body></html>")
     (tmp_path / "data/availability/in").mkdir(parents=True)
-    (tmp_path / "data/availability/original-network.json").write_text(json.dumps(NET))
+    (tmp_path / "data/availability/original-network.json").write_text(json.dumps(NET if net else {"series": {}}))
     (tmp_path / "data/series").mkdir()
-    (tmp_path / "data/series/x.json").write_text(json.dumps({"platform": {"value": "Netflix"}}))
+    (tmp_path / "data/series/x.json").write_text(series_json())
     if record:
         (tmp_path / "data/availability/in/x.json").write_text(json.dumps(record))
     if known:
@@ -281,17 +405,17 @@ def past(rec):
 
 
 @pytest.mark.parametrize(
-    "line, record",
+    "line, record, net",
     [
-        (OPEN_LINE, None),
-        (OPEN_LINE + " Made for AMC, per Wikidata.", None),
-        (OPEN_LINE + " Made for AMC, per Wikidata. Read the verdict →", None),
-        (PAGE_LINE, past(good())),
-        (PAGE_LINE.replace("A title page", "A title<!-- --> page") + " Made for AMC, per Wikidata.", past(good())),
+        (OPEN_LINE, None, False),
+        (OPEN_LINE + " Made for AMC, per Wikidata.", None, True),
+        (OPEN_LINE + " Made for AMC, per Wikidata. Read the verdict →", None, True),
+        (PAGE_LINE, past(good()), False),
+        (PAGE_LINE.replace("A title page", "A title<!-- --> page") + " Made for AMC, per Wikidata.", past(good()), True),
     ],
 )
-def test_watch_cards_that_pass(tmp_path, line, record):
-    done = run_watch(tmp_path, [card(line)], record)
+def test_watch_cards_that_pass(tmp_path, line, record, net):
+    done = run_watch(tmp_path, [card(line)], record, net=net)
     assert done.returncode == 0, done.stderr
 
 
@@ -316,12 +440,20 @@ STALE["checks"][0]["fetched_at"] = "2026-01-01T10:00+05:30"
         (OPEN_LINE, "x", past(good())),
         (OPEN_LINE + " Made for BBC One, per Wikidata.", "y", None),
         (OPEN_LINE + " On Netflix.", "x", None),
+        (OPEN_LINE + " Made for AMC, per Wikidata.", "x", None),
     ],
 )
 def test_watch_cards_that_fail(tmp_path, line, slug, record):
     done = run_watch(tmp_path, [card(line, slug)], record)
     assert done.returncode == 1, done.stdout
     assert "problem(s)" in done.stderr and "card" in done.stderr
+
+
+@pytest.mark.parametrize("made", ["", " Made for HBO, per Wikidata.", " Made for AMC and HBO, per Wikidata.", " Made for AMCX, per Wikidata.", " Made for AMC, per Wikidata. Made for HBO, per Wikidata."])
+def test_watch_card_network_must_be_the_wikidata_row(tmp_path, made):
+    done = run_watch(tmp_path, [card(OPEN_LINE + made)], net=True)
+    assert done.returncode == 1 and "unsupported line" in done.stderr
+    assert run_watch(tmp_path / "other", [card(OPEN_LINE + " Made for AMC, per Wikidata.", "y")], net=True).returncode == 1
 
 
 @pytest.mark.parametrize(

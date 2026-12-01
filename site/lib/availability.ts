@@ -4,14 +4,15 @@ import {
   recordErrors,
   titlePage,
   titleMayNameService,
+  madeForLine,
+  networkLabel,
   watchLine,
   type AvailabilityRecord,
+  type NetworkRow,
   type TitlePage
 } from "./availability-core.mjs";
 import { formatDate } from "./data";
 import type { Series } from "./series";
-
-type NetworkRow = { qid: string; networks: string[]; seasons_total: number | null };
 
 const root = path.resolve(process.cwd(), "..", "data", "availability");
 let records: Map<string, AvailabilityRecord> | null = null;
@@ -57,11 +58,6 @@ export function titleNamesService(series: Series): boolean {
   return titleMayNameService(series.platform.value, indiaRecord(series.slug));
 }
 
-// Same network, the name readers use.
-const NETWORK_SHORT: Record<string, string> = { "American Broadcasting Company": "ABC", "CBC Television": "CBC" };
-
-const listNames = (names: string[]) => (names.length < 2 ? names.join("") : `${names.slice(0, -1).join(", ")} and ${names.at(-1)}`);
-
 export type OriginalNetwork = { label: string; sourced: boolean; url: string | null; fetchedOn: string };
 
 // The original network per Wikidata when we could match the entity. Otherwise the network or
@@ -69,7 +65,7 @@ export type OriginalNetwork = { label: string; sourced: boolean; url: string | n
 export function originalNetwork(series: Series): OriginalNetwork {
   const row = networkRow(series.slug);
   if (row?.networks.length) {
-    return { label: listNames(row.networks.map((n) => NETWORK_SHORT[n] ?? n)), sourced: true, url: `https://www.wikidata.org/wiki/${row.qid}`, fetchedOn: networkDate };
+    return { label: networkLabel(row), sourced: true, url: `https://www.wikidata.org/wiki/${row.qid}`, fetchedOn: networkDate };
   }
   return { label: series.platform.value, sourced: false, url: null, fetchedOn: "" };
 }
@@ -125,7 +121,6 @@ export function checkLine(check: AvailabilityRecord["checks"][number]): string {
 // The India line on a watch-list card. slug is null for a pick with no series page here.
 export function watchCardLine(slug: string | null): string {
   const page = slug ? indiaPage(slug) : null;
-  const row = slug ? networkRow(slug) : null;
-  const made = row?.networks.length ? ` Made for ${listNames(row.networks.map((n) => NETWORK_SHORT[n] ?? n))}, per Wikidata.` : "";
+  const made = slug ? madeForLine(networkRow(slug)) : "";
   return watchLine(page, page ? formatDate(page.checked_at) : "") + made;
 }

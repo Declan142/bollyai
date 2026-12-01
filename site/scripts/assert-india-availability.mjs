@@ -5,7 +5,19 @@
 // predictions; visible text, JSON-LD, the flight payload and meta tags.
 import fs from "node:fs";
 import path from "node:path";
-import { indiaClaims, recordErrors, sourceClaims, titleMayNameService, titlePage, watchLine } from "../lib/availability-core.mjs";
+import {
+  indiaClaims,
+  madeForLine,
+  networkLabel,
+  recordErrors,
+  sourceClaims,
+  titleMayNameService,
+  titlePage,
+  watchLine,
+  whereToWatchHeading,
+  whereToWatchName,
+  whereToWatchTitle
+} from "../lib/availability-core.mjs";
 
 const out = path.join(process.cwd(), "out", "series");
 const data = path.resolve(process.cwd(), "..", "data");
@@ -40,6 +52,17 @@ function* htmlFiles(dir) {
   }
 }
 
+const netFile = path.join(data, "availability", "original-network.json");
+const networks = fs.existsSync(netFile) ? readJson(netFile).series : {};
+
+// Every show with a where-to-watch page in this build: names are told apart within this set.
+const guides = fs
+  .readdirSync(out)
+  .filter((slug) => fs.existsSync(path.join(out, slug, "where-to-watch", "index.html")) && fs.existsSync(path.join(data, "series", `${slug}.json`)))
+  .map((slug) => ({ ...readJson(path.join(data, "series", `${slug}.json`)), slug }));
+const titleOf = (html) => decode(html.match(/<title>([^<]*)/)?.[1] ?? "");
+const metaOf = (html, key) => decode(html.match(new RegExp(`<meta (?:property|name)="${key}" content="([^"]*)"`))?.[1] ?? "");
+
 let pages = 0;
 const pending = [];
 function report(where, claims) {
@@ -59,13 +82,18 @@ for (const file of htmlFiles(out)) {
   const page = titlePage(record);
   const text = readable(html);
   report(rel, indiaClaims(text, page));
+  for (const [, label] of text.matchAll(/\b[Mm]ade for (.{1,120}?), per Wikidata\b/g))
+    if (label !== networkLabel(networks[slug])) problems.push(`${rel}: "Made for ${label}, per Wikidata" does not match original-network.json ("${networkLabel(networks[slug])}")`);
   if (rel === `${slug}/where-to-watch/index.html`) {
-    const title = decode(html.match(/<title>([^<]*)/)?.[1] ?? "");
-    const platform = readJson(jsonFile).platform.value;
-    const named = title.match(/ in India - On (.+), Seasons Not Confirmed/)?.[1];
-    if (/stream on/i.test(title) || (named && (!titleMayNameService(platform, record) || named !== page.service)))
-      problems.push(`${rel}: title claims a service the record does not support: "${title}"`);
-    if (!named && !/ in India - What Is Confirmed/.test(title)) problems.push(`${rel}: unexpected where-to-watch title: "${title}"`);
+    const series = guides.find((s) => s.slug === slug);
+    const name = whereToWatchName(series, guides);
+    const expected = whereToWatchTitle(name, page, titleMayNameService(series.platform.value, record));
+    const title = titleOf(html);
+    const h1 = strip(html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1] ?? "").trim();
+    if (title !== expected) problems.push(`${rel}: title "${title}" is not the title the record supports, "${expected}"`);
+    for (const key of ["og:title", "twitter:title"])
+      if (metaOf(html, key) !== title) problems.push(`${rel}: ${key} "${metaOf(html, key)}" differs from the title`);
+    if (h1 !== whereToWatchHeading(name)) problems.push(`${rel}: H1 "${h1}" is not "${whereToWatchHeading(name)}"`);
     if (page && (!html.includes(page.url) || !/Seasons are not confirmed/i.test(text))) problems.push(`${rel}: title-page record must link its source and say seasons are not confirmed`);
     if (!page && !/not confirmed where/i.test(text)) problems.push(`${rel}: page without a record must say the India home is not confirmed`);
   }
@@ -74,8 +102,6 @@ for (const file of htmlFiles(out)) {
 // Watch lists. Each card may say one of two things, decided by the card's own series record.
 const escape = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const lineFor = (page) => escape(watchLine(page, "@")).replace("@", "\\d{1,2} [A-Z][a-z]+ \\d{4}");
-const netFile = path.join(data, "availability", "original-network.json");
-const networks = fs.existsSync(netFile) ? readJson(netFile).series : {};
 const listDir = path.join(data, "recommendations");
 const lists = fs.existsSync(listDir) ? fs.readdirSync(listDir).filter((f) => f.endsWith(".json")) : [];
 const watchOut = path.join(process.cwd(), "out", "watch");
@@ -94,9 +120,8 @@ for (const file of lists) {
   for (const card of cards) {
     const own = card.match(/href="\/series\/([^/"]+)\/"/)?.[1] ?? "";
     const line = strip(card.match(/<p class="pick-card__where">([\s\S]*?)<\/p>/)?.[1] ?? "").trim();
-    const m = line.match(new RegExp(`^(?:Series|Film) ${lineFor(titlePage(records.get(own) ?? null))}( Made for .+, per Wikidata\\.)?(?: Read the verdict →)?$`));
-    if (!m) problems.push(`${rel}: card "${own || "no page"}" carries an unsupported line "${line}"`);
-    else if (m[1] && !networks[own]?.networks?.length) problems.push(`${rel}: card "${own}" names a network with no Wikidata row`);
+    const allowed = `^(?:Series|Film) ${lineFor(titlePage(records.get(own) ?? null))}${escape(madeForLine(networks[own]))}(?: Read the verdict →)?$`;
+    if (!new RegExp(allowed).test(line)) problems.push(`${rel}: card "${own || "no page"}" carries an unsupported line "${line}"`);
   }
 }
 // Whole text of every watch page, with only those checked sentences set aside.
@@ -111,6 +136,17 @@ for (const file of fs.existsSync(watchOut) ? htmlFiles(watchOut) : []) {
   }
   report(rel, indiaClaims(text));
 }
+
+// No where-to-watch title may repeat the title of any other page on the site.
+const root = path.dirname(out);
+const owners = new Map();
+for (const file of htmlFiles(root)) {
+  const title = titleOf(fs.readFileSync(file, "utf8"));
+  const rel = path.relative(root, file).split(path.sep).join("/");
+  owners.set(title, [...(owners.get(title) ?? []), rel]);
+}
+for (const [title, rels] of owners)
+  if (rels.length > 1 && rels.some((rel) => /^series\/[^/]+\/where-to-watch\/index\.html$/.test(rel))) problems.push(`duplicate title "${title}": ${rels.join(", ")}`);
 
 // Source files that reach titles, meta tags and JSON-LD without passing through data/series.
 let sources = 0;

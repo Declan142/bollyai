@@ -95,12 +95,50 @@ export function sameService(platform, service) {
   return tokens.length === 1 && tokens[0] === canonical(service.toLowerCase());
 }
 
-// A <title> may say "On <service>, Seasons Not Confirmed" only while a fresh title page is on file for exactly
-// that service. Otherwise it is neutral. "Stream on" is never allowed.
+// A <title> may name a service only while a fresh title page is on file for exactly that
+// service. Otherwise it is neutral. "Stream on" is never allowed.
 export function titleMayNameService(platform, record, now = Date.now()) {
   const page = titlePage(record, now);
   return Boolean(page) && sameService(platform, page.service);
 }
+
+// The where-to-watch <title> and H1, used by the template and checked by the build lint.
+// The H1 is the question and the title is the same question plus its honest state. The wording
+// with the most detail that keeps the title under 60 characters wins; a name too long for all
+// of them gets the shortest. No " | BollyAI" tail: it would push the state out of view.
+export const TITLE_MAX = 59;
+const COUNTRY_SHORT = { "United States": "US", "United Kingdom": "UK" };
+
+// Two shows with one name are told apart by country: "Shameless (US)", "Shameless (UK)".
+export function whereToWatchName(series, all) {
+  const name = series.title.value;
+  const shared = all.some((s) => s.slug !== series.slug && s.title.value === name);
+  return shared ? `${name} (${COUNTRY_SHORT[series.origin] ?? series.origin})` : name;
+}
+
+export const whereToWatchHeading = (name) => `Where to Watch ${name} in India`;
+
+// page is the fresh title page or null; named says the title may name its service.
+export function whereToWatchTitle(name, page, named) {
+  const states = !page
+    ? ["Not Confirmed Yet", "Not Confirmed", "Unconfirmed"]
+    : named
+      ? [`${page.service}, Seasons TBC`]
+      : ["Seasons Not Confirmed", "Seasons TBC"];
+  const titles = states.map((state) => `${whereToWatchHeading(name)}? ${state}`);
+  return titles.find((title) => title.length <= TITLE_MAX) ?? titles.at(-1);
+}
+
+// Same network, the name readers use.
+const NETWORK_SHORT = { "American Broadcasting Company": "ABC", "CBC Television": "CBC" };
+
+// "BBC One and HBO" from a data/availability/original-network.json row, "" without one.
+export function networkLabel(row) {
+  const names = (row?.networks ?? []).map((n) => NETWORK_SHORT[n] ?? n);
+  return names.length < 2 ? names.join("") : `${names.slice(0, -1).join(", ")} and ${names.at(-1)}`;
+}
+
+export const madeForLine = (row) => (networkLabel(row) ? ` Made for ${networkLabel(row)}, per Wikidata.` : "");
 
 // Availability wording no page may carry, in any template or prose field.
 const SERVICE = "(?:Amazon )?(?:Netflix|Prime Video|JioHotstar|Disney\\+ Hotstar|Hotstar|Apple TV\\+?|SonyLIV|ZEE5|HBO Max|Lionsgate Play|MGM\\+|MX Player)";
