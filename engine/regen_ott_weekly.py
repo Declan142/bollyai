@@ -163,6 +163,14 @@ def main(argv: list[str] | None = None) -> int:
     adjusted_start = current_monday - timedelta(days=past_weeks * 7)
     total_weeks = past_weeks + args.weeks
     start = adjusted_start
+    if not args.dry_run:
+        # Dry-run the history audit before ANY write (including the registry refresh below):
+        # if it would abort, nothing on disk has changed.
+        try:
+            audit_week_archives(data_dir, write=False)
+        except ArchiveAuditAbort as exc:
+            print(f"::error title=OTT archive audit aborted::{exc}", file=sys.stderr)
+            return 1
     registry_stats = {"fetched": 0, "added": 0, "updated": 0}
     if not (args.no_fetch or args.fixture_mode or args.dry_run):
         registry_stats = refresh_registry(data_dir, start, start + timedelta(days=total_weeks * 7))
@@ -186,14 +194,6 @@ def main(argv: list[str] | None = None) -> int:
         "at": utc_now(),
     }
     urls = changed_urls(calendar)
-
-    if not args.dry_run:
-        # Dry-run the history audit first: if it would abort, nothing has been written yet.
-        try:
-            audit_week_archives(data_dir, write=False)
-        except ArchiveAuditAbort as exc:
-            print(f"::error title=OTT archive audit aborted::{exc}", file=sys.stderr)
-            return 1
 
     wrote: list[str] = []
     if not args.dry_run:

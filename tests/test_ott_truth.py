@@ -144,3 +144,18 @@ def test_regen_exits_nonzero_and_writes_nothing_when_audit_aborts(tmp_path, monk
     code = regen.main(["--data-dir", str(tmp_path), "--no-fetch", "--today", "2026-12-01"])
     assert code == 1 and path.read_text() == before
     assert not (tmp_path / "ott" / "calendar.json").exists()
+
+
+def test_regen_with_fetch_on_aborts_before_the_registry_is_touched(tmp_path, monkeypatch):
+    sys.path.insert(0, str(REPO_ROOT / "engine"))
+    import regen_ott_weekly as regen
+    (tmp_path / "ott").mkdir(exist_ok=True)
+    registry = tmp_path / "ott" / "announcements.json"
+    registry.write_text("[]")
+    path = _write_archive(tmp_path, [_good()] + [_bad(i) for i in range(4)])
+    before = path.read_text()
+    called = []
+    monkeypatch.setattr(regen, "fetch_western_ott", lambda **kw: called.append(1) or [{"id": "new", "platform": "Netflix", "date": "2026-12-02", "title": "N", "origin": "fetched", "sources": []}])
+    code = regen.main(["--data-dir", str(tmp_path), "--today", "2026-12-01"])
+    assert code == 1 and not called
+    assert registry.read_text() == "[]" and path.read_text() == before
