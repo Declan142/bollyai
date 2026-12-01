@@ -1,0 +1,40 @@
+{
+  "slug": "breaking-bad",
+  "country": "IN",
+  "status": "title_page",
+  "service": "Netflix",
+  "season_scope": {
+    "confirmed": null,
+    "shown_on_page": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  "plan": {
+    "confirmed": null,
+    "page_cta": "Join now"
+  },
+  "languages_shown": {
+    "audio": [
+      "English",
+      "English audio description"
+    ],
+    "subtitles": [
+      "English (United Kingdom)",
+      "English (United States)"
+    ]
+  },
+  "checks": [
+    {
+      "service": "Netflix",
+      "url": "https://www.netflix.com/in/title/70143836",
+      "fetched_at": "2026-12-01T00:45:00+05:30",
+      "method": "logged-out page read",
+      "result": "title_page",
+      "page_says": "Season tabs 1 to 5; Join now; plan or add-on for this title not stated"
+    }
+  ]
+}

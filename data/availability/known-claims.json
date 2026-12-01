@@ -1,0 +1,14 @@
+{
+  "why": "Availability wording already on main that the current lane may not edit. One exact phrase per page, reported on every build. Paths starting with / are outside series/. Delete an entry when the file is fixed; never add one for new copy.",
+  "pages": {
+    "/watch/best-spanish-language-series/index.html": [
+      "Streaming in India"
+    ],
+    "/watch/index.html": [
+      "Streaming in India"
+    ],
+    "/data/recommendations/best-spanish-language-series.json": [
+      "Streaming in India"
+    ]
+  }
+}

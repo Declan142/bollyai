@@ -2,7 +2,8 @@ import fs from "node:fs";
 import path from "node:path";
 import type { DeskSlug } from "./desks";
 import type { Confidence, SourceValue } from "./data";
-import { isFreeInIndia, platformInfo } from "./platforms";
+import { indiaAnswer, indiaPage, seasonFacts } from "./availability";
+import { platformTokens } from "./availability-core.mjs";
 
 // OTT verdict ladder (Seat 05 series/OTT variant): 5 rungs, craft + word-of-mouth, not box office.
 export const OTT_RUNGS = ["DISASTER DROP", "SKIP", "ONE-TIME WATCH", "WORTH-IT", "MUST-WATCH"] as const;
@@ -232,15 +233,6 @@ export function totalEpisodes(series: Series): number {
   return series.seasons.reduce((sum, s) => sum + (s.episodes || 0), 0);
 }
 
-// Tokenise a platform string ("JTBC / Netflix" -> ["jtbc","netflix"]) so a show on a
-// combined platform still shares the "Netflix" cohort.
-function platformTokens(p: string): string[] {
-  return p
-    .split(/[/,&]|\band\b/i)
-    .map((x) => x.trim().toLowerCase())
-    .filter(Boolean);
-}
-
 // Other series sharing a streaming platform - powers the "more to watch on X" mesh and
 // the internal-link cluster. Ranks by shared-genre overlap, then recency. Excludes self.
 export function moreOnPlatform(series: Series, limit = 6): Series[] {
@@ -254,36 +246,44 @@ export function moreOnPlatform(series: Series, limit = 6): Series[] {
     .map((x) => x.s);
 }
 
-// Platform-specific FAQ for the where-to-watch page - deliberately does NOT repeat the
-// hub's "Quick Answers" (where can I watch / how many seasons / is it worth it). These
-// target the India access questions the hub never answers: free-or-paid, how-to-watch,
-// dub/subtitle. Built ONLY from real fields + the platform table. No fabricated availability.
+// FAQ for the where-to-watch page. Every India answer comes from the dated availability
+// record (lib/availability.ts). With no fresh record the answer is "not confirmed".
 export function whereToWatchFaq(series: Series): Array<{ q: string; a: string }> {
   const t = series.title.value;
-  const plat = series.platform.value;
-  const info = platformInfo(plat);
-  const free = isFreeInIndia(plat);
+  const page = indiaPage(series.slug);
   const lang = series.original_language.value;
-  const foreign = !["en", "hi"].includes(lang.toLowerCase());
   const faq: Array<{ q: string; a: string }> = [];
 
+  faq.push({ q: `Which service has ${t} in India?`, a: indiaAnswer(series) });
   faq.push({
     q: `Is ${t} free to watch in India?`,
-    a: free
-      ? `Yes - ${t} streams free with ads on ${plat} in India, no subscription needed.`
-      : `No - ${t} needs a ${plat} subscription in India. ${info.note}`
+    a: page
+      ? `Not confirmed. BollyAI read the ${page.service} page without signing in, and it does not show which plan or add-on ${t} needs.`
+      : `Not known. BollyAI has not confirmed any legal India listing for ${t}, free or paid.`
   });
+  faq.push({ q: `How many seasons of ${t} are there?`, a: seasonFacts(series).sentence });
   faq.push({
-    q: `How do I watch ${t} on ${plat} in India?`,
-    a: `${info.note} ${t} then plays in full on ${plat}; BollyAI tracks it on ${plat} only.`
-  });
-  faq.push({
-    q: foreign ? `Can I watch ${t} dubbed or subtitled in India?` : `What language is ${t} in?`,
-    a: foreign
-      ? `${t} is a ${lang.toUpperCase()} original; ${plat} carries subtitles and often a dub for popular titles.`
-      : `${t} is in ${lang.toUpperCase()} and streams as-is on ${plat}.`
+    q: `What language is ${t} in?`,
+    a: `${t} was made in ${languageName(lang)}. ${languageLine(page) || "BollyAI has not checked dubs or subtitles for India."}`
   });
   return faq;
+}
+
+// Languages exactly as the service's India page lists them.
+export function languageLine(page: ReturnType<typeof indiaPage>): string {
+  const l = page?.languages;
+  if (!page || !l) return "";
+  const parts = [l.audio && `audio ${l.audio.join(", ")}`, l.subtitles && `subtitles ${l.subtitles.join(", ")}`].filter(Boolean);
+  return `The ${page.service} India page lists ${parts.join("; ")}.`;
+}
+
+const languageNames = new Intl.DisplayNames(["en"], { type: "language" });
+export function languageName(code: string): string {
+  try {
+    return languageNames.of(code) ?? code.toUpperCase();
+  } catch {
+    return code.toUpperCase();
+  }
 }
 
 // Build a standalone streaming guide ONLY for multi-season titles. The IG gate showed a

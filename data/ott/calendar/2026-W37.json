@@ -3,102 +3,13 @@
     "source": "official_announcements",
     "verification_rule": "official source or two distinct trade sources"
   },
-  "entries": [
-    {
-      "_status": "verified",
-      "confidence": "verified",
-      "fetched_at": "2026-08-31T09:26:17Z",
-      "id": "film-call-my-agent-the-movie",
-      "industry": {
-        "confidence": "verified",
-        "fetched_at": "2026-08-31T09:26:17Z",
-        "sources": [
-          {
-            "name": "Wikidata",
-            "type": "press",
-            "url": "https://www.wikidata.org/wiki/Q140079697"
-          }
-        ],
-        "value": "streaming"
-      },
-      "language": {
-        "confidence": "verified",
-        "fetched_at": "2026-08-31T09:26:17Z",
-        "sources": [
-          {
-            "name": "Wikidata",
-            "type": "press",
-            "url": "https://www.wikidata.org/wiki/Q140079697"
-          }
-        ],
-        "value": "fr"
-      },
-      "platform": {
-        "confidence": "verified",
-        "fetched_at": "2026-08-31T09:26:17Z",
-        "sources": [
-          {
-            "name": "Wikidata",
-            "type": "press",
-            "url": "https://www.wikidata.org/wiki/Q140079697"
-          }
-        ],
-        "value": "Netflix"
-      },
-      "qid": "Q140079697",
-      "release_date": {
-        "confidence": "verified",
-        "fetched_at": "2026-08-31T09:26:17Z",
-        "sources": [
-          {
-            "name": "Wikidata",
-            "type": "press",
-            "url": "https://www.wikidata.org/wiki/Q140079697"
-          }
-        ],
-        "value": "2026-09-10"
-      },
-      "section": "this_week",
-      "slug": null,
-      "source_type": "press",
-      "source_url": "https://www.wikidata.org/wiki/Q140079697",
-      "sources": [
-        {
-          "name": "Wikidata",
-          "type": "press",
-          "url": "https://www.wikidata.org/wiki/Q140079697"
-        }
-      ],
-      "title": {
-        "confidence": "verified",
-        "fetched_at": "2026-08-31T09:26:17Z",
-        "sources": [
-          {
-            "name": "Wikidata",
-            "type": "press",
-            "url": "https://www.wikidata.org/wiki/Q140079697"
-          }
-        ],
-        "value": "Call My Agent! The Movie"
-      },
-      "type": "film",
-      "url": null,
-      "verdict_line": "FR-language film listed for Netflix on 2026-09-10.",
-      "verdict_line_basis": {
-        "kind": "calendar_facts",
-        "source_field": "calendar.platform_date_language",
-        "source_url": null
-      },
-      "verification": "official_source",
-      "week": "2026-W37"
-    }
-  ],
+  "entries": [],
   "generated_at": "2026-09-13T09:39:39Z",
   "schema": "ott-calendar-week/v1",
   "week": {
     "archive_url": "/ott/calendar/2026/wk-37/",
     "end": "2026-09-13",
-    "entry_count": 1,
+    "entry_count": 0,
     "iso_week": "2026-W37",
     "label": "This week",
     "start": "2026-09-07",

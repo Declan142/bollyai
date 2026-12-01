@@ -9,13 +9,24 @@ import {
   getSeries,
   peakSeason,
   latestSeason,
+  languageLine,
+  languageName,
   totalEpisodes,
   moreOnPlatform,
   whereToWatchFaq,
-  qualifiesForWhereToWatch
+  qualifiesForWhereToWatch,
+  type Series
 } from "../../../../lib/series";
-import { platformSlug, ottPageSlug } from "../../../../lib/data";
-import { platformInfo, isFreeInIndia } from "../../../../lib/platforms";
+import { formatDate, ottPageSlug } from "../../../../lib/data";
+import {
+  checkLine,
+  indiaPage,
+  indiaRecord,
+  originalNetwork,
+  seasonFacts,
+  titleNamesService
+} from "../../../../lib/availability";
+import { whereToWatchHeading, whereToWatchName, whereToWatchTitle } from "../../../../lib/availability-core.mjs";
 import { hasEnding } from "../../../../lib/endings";
 import { breadcrumbJsonLd, seriesJsonLd, seriesFaqJsonLd } from "../../../../lib/jsonld";
 import { pageSeo } from "../../../../lib/seo";
@@ -30,22 +41,30 @@ export function generateStaticParams() {
     .map((s) => ({ slug: s.slug }));
 }
 
+function pageName(series: Series): string {
+  return whereToWatchName(series, getAllSeries().filter(qualifiesForWhereToWatch));
+}
+
 export async function generateMetadata(props: { params: Promise<{ slug: string }> }) {
   const params = await props.params;
   const series = getSeries(params.slug);
   if (!series) return {};
   const t = series.title.value;
-  const plat = series.platform.value;
-  const n = series.seasons.length;
-  const free = isFreeInIndia(plat);
-  const title = `Where to Watch ${t} in India - ${free ? `Free on ${plat}` : `Stream on ${plat}`}`;
-  const description = `Watch ${t} on ${plat} in India - ${
-    free ? "free with ads" : "subscription needed"
-  }, ${n} season${n === 1 ? "" : "s"}, where to start, is it worth it, and what to stream next on ${plat}.`
+  const page = indiaPage(params.slug);
+  // A service is named only while a title page on that same service is on file.
+  const title = whereToWatchTitle(pageName(series), page, titleNamesService(series));
+  const net = originalNetwork(series);
+  const facts = seasonFacts(series);
+  const description = (
+    page
+      ? `A title page for ${t} exists on ${page.service} in India (${formatDate(page.checked_at)}). Seasons and plan not confirmed. Where to start, worth it or not.`
+      : `${t}: India streaming home not confirmed. ${net.sourced ? "Made for" : "On record"}: ${net.label}. BollyAI covers ${facts.range}.`
+  )
     .slice(0, 158)
-    .replace(/\s+\S*$/, "");
+    .replace(/[^.]$/, (tail) => `${tail}...`)
+    .replace(/\s+\S*\.{3}$/, "...");
   return {
-    title,
+    title: { absolute: title },
     description,
     ...pageSeo({ path: `/series/${params.slug}/where-to-watch/`, image: series.poster.src, type: "article" })
   };
@@ -58,20 +77,23 @@ export default async function WhereToWatchPage(props: { params: Promise<{ slug: 
 
   const t = series.title.value;
   const plat = series.platform.value;
-  const info = platformInfo(plat);
-  const free = isFreeInIndia(plat);
+  const page = indiaPage(series.slug);
+  const record = indiaRecord(series.slug);
+  const net = originalNetwork(series);
+  const facts = seasonFacts(series);
   const peak = peakSeason(series);
   const latest = latestSeason(series);
-  const n = series.seasons.length;
   const eps = totalEpisodes(series);
   const faq = whereToWatchFaq(series);
   const faqLd = seriesFaqJsonLd(faq);
   const cohort = moreOnPlatform(series, 6);
   const seasonsAsc = [...series.seasons].sort((a, b) => a.number - b.number);
   const worthIt = peak?.verdict === "MUST-WATCH" || peak?.verdict === "WORTH-IT";
-  const foreign = !["en", "hi"].includes(series.original_language.value.toLowerCase());
-  const ottSlug = ottPageSlug(plat);
-  const accessPhrase = free ? "free with ads" : `included with a ${plat} subscription`;
+  const modified =
+    page && Date.parse(page.checked_at) > Date.parse(series.date_modified) ? page.checked_at : series.date_modified;
+  const first = seasonsAsc[0];
+  const ottName = page ? page.service : plat;
+  const ottSlug = ottPageSlug(ottName);
   const renewalLine =
     series.renewal.state === "renewed"
       ? `Another season of ${t} has been confirmed.`
@@ -108,19 +130,27 @@ export default async function WhereToWatchPage(props: { params: Promise<{ slug: 
         </div>
         <div className="film-hero__copy">
           <p className="eyebrow">{series.origin} · Streaming Guide</p>
-          <h1>Where to Watch {t} in India</h1>
+          <h1>{whereToWatchHeading(pageName(series))}</h1>
           <p className="answer-block">
-            <strong>{t}</strong> streams on <strong>{plat}</strong> in India
-            {n
-              ? `, all ${n} season${n === 1 ? "" : "s"}${eps ? ` (${eps} episodes)` : ""} ${accessPhrase}`
-              : ` ${accessPhrase}`}
-            .
+            {page ? (
+              <>
+                A <a href={page.url}>title page</a> for <strong>{t}</strong> exists on{" "}
+                <strong>{page.service}</strong> in India (read {formatDate(page.checked_at)}). Seasons are not
+                confirmed, and neither is the plan or add-on it needs.
+              </>
+            ) : (
+              <>
+                <strong>We have not confirmed where {t} streams in India.</strong> BollyAI has no current listing from a
+                streaming service&apos;s own India page. {net.sourced ? "It was made for" : "Our record lists"}{" "}
+                <strong>{net.label}</strong>.
+              </>
+            )}
             {peak?.verdict
               ? ` BollyAI verdict: ${peak.verdict}${peak.bollymeter ? `, BollyMeter ${peak.bollymeter.score.toFixed(1)}/10` : ""}.`
               : " Verdict still tracking."}
           </p>
           {latest && <SeasonVerdict rung={latest.verdict} />}
-          <DateModified value={series.date_modified} />
+          <DateModified value={modified} />
         </div>
       </section>
 
@@ -129,33 +159,81 @@ export default async function WhereToWatchPage(props: { params: Promise<{ slug: 
           <h2>How to Watch {t} in India</h2>
           <dl className="watch-faq">
             <div>
-              <dt>Platform</dt>
-              <dd>{ottSlug ? <a href={`/ott/${ottSlug}/`}>{plat}</a> : plat} (India)</dd>
-            </div>
-            <div>
-              <dt>Cost</dt>
+              <dt>Watch in India on</dt>
               <dd>
-                {free ? "Free, ad-supported" : "Paid subscription"} - {info.note}
+                {page ? (
+                  <>
+                    Title page on {ottSlug ? <a href={`/ott/${ottSlug}/`}>{page.service}</a> : page.service},
+                    read {formatDate(page.checked_at)} without signing in. <a href={page.url}>Source page</a>
+                  </>
+                ) : (
+                  "Not confirmed yet."
+                )}
+              </dd>
+            </div>
+            {page && (
+              <div>
+                <dt>Plan</dt>
+                <dd>Not confirmed. The page does not say if the base plan is enough or a paid add-on is needed.</dd>
+              </div>
+            )}
+            <div>
+              <dt>{net.sourced ? "Made for" : "Listed in our record as"}</dt>
+              <dd>
+                {net.label}
+                {net.url ? (
+                  <>
+                    {" "}
+                    (<a href={net.url}>Wikidata</a>, read {formatDate(net.fetchedOn)})
+                  </>
+                ) : null}
+                . This is not an India listing.
               </dd>
             </div>
             <div>
               <dt>Seasons</dt>
               <dd>
-                {n} season{n === 1 ? "" : "s"}
-                {eps ? `, ${eps} episodes total` : ""}
+                {facts.sentence}
+                {eps ? ` Our record has ${eps} episodes.` : ""}
+                {page ? " Which of them play in India is not confirmed." : ""}
               </dd>
             </div>
-            <div>
-              <dt>Where to start</dt>
-              <dd>
-                Season 1{seasonsAsc[0]?.year ? ` (${seasonsAsc[0].year})` : ""} - {t} is best watched in order.
-              </dd>
-            </div>
+            {first?.number === 1 && (
+              <div>
+                <dt>Where to start</dt>
+                <dd>
+                  Season 1{first.year ? ` (${first.year})` : ""}. {t} is best watched in order.
+                </dd>
+              </div>
+            )}
             <div>
               <dt>Language</dt>
+              <dd>{languageName(series.original_language.value)} original. {languageLine(page) || "India dubs and subtitles not checked."}</dd>
+            </div>
+          </dl>
+        </section>
+
+        <section className="panel">
+          <h2>{record ? "What Is Still Unconfirmed" : "Before You Subscribe"}</h2>
+          <dl className="watch-faq">
+            {record && (
+              <div>
+                <dt>What we checked</dt>
+                <dd>
+                  {record.checks.map((c, i) => (
+                    <span key={c.url}>
+                      {i > 0 ? " " : ""}
+                      {checkLine(c)} <a href={c.url}>See the {c.service} page</a>
+                    </span>
+                  ))}
+                </dd>
+              </div>
+            )}
+            <div>
+              <dt>{record ? "Before you pay" : "Check the app first"}</dt>
               <dd>
-                {series.original_language.value.toUpperCase()} original
-                {foreign ? `, subtitled / often dubbed on ${plat}` : ""}
+                Search for {t} inside the app of any service you already have. Do not start a plan or add-on for it until
+                the app shows the season you want.
               </dd>
             </div>
           </dl>
@@ -163,14 +241,14 @@ export default async function WhereToWatchPage(props: { params: Promise<{ slug: 
 
         {seasonsAsc.length > 0 && (
           <section className="panel">
-            <h2>Every Season of {t}, in Order</h2>
+            <h2>{facts.complete ? `Every Season of ${t}, in Order` : `${t} Seasons BollyAI Covers`}</h2>
             <ol className="season-list">
               {seasonsAsc.map((s) => (
                 <li key={s.number} className="season-row">
                   <a href={`/series/${series.slug}/s${s.number}/`}>
                     <span className="season-row__n">Season {s.number}</span>
                     <span className="season-row__meta">
-                      {s.year} · {s.episodes} ep{s.episodes === 1 ? "" : "s"} · on {plat}
+                      {s.year} · {s.episodes} ep{s.episodes === 1 ? "" : "s"}
                     </span>
                     <span className="season-row__verdict">{s.verdict ?? "still dropping"}</span>
                   </a>
@@ -181,7 +259,7 @@ export default async function WhereToWatchPage(props: { params: Promise<{ slug: 
         )}
 
         <section className="panel">
-          <h2>Is {t} Worth {free ? "Your Time" : `the ${plat} Subscription`}?</h2>
+          <h2>Is {t} Worth Your Time?</h2>
           <p>
             {peak?.verdict
               ? `BollyAI's read: ${peak.verdict}${
@@ -207,8 +285,10 @@ export default async function WhereToWatchPage(props: { params: Promise<{ slug: 
         </section>
 
         {cohort.length > 0 && (
-          <section className="panel">
-            <h2>More to Watch on {plat}</h2>
+          // minWidth 0 lets the poster strip scroll inside its panel; without it the strip
+          // stretched every panel past a phone screen and cut the text off.
+          <section className="panel" style={{ minWidth: 0 }}>
+            <h2>More Shows to Explore</h2>
             <div className="poster-wall">
               {cohort.map((s) => {
                 const cp = peakSeason(s);
@@ -228,7 +308,7 @@ export default async function WhereToWatchPage(props: { params: Promise<{ slug: 
                     />
                     <span className="poster-card__plate">
                       <strong>{s.title.value}</strong>
-                      <span className="poster-card__money">{s.platform.value}</span>
+                      <span className="poster-card__money">{s.origin}</span>
                       {cp && <SeasonVerdict rung={cp.verdict} compact />}
                     </span>
                   </a>
@@ -251,13 +331,13 @@ export default async function WhereToWatchPage(props: { params: Promise<{ slug: 
         </section>
 
         <p className="standing-line">
-          BollyAI tracks {t} on {plat} in India and lists attributed availability only. BollyAI hasn&apos;t watched
-          this - BollyAI has read the room around it.
+          BollyAI names an India service only from that service&apos;s own page, with the date it was read. BollyAI
+          hasn&apos;t watched this - BollyAI has read the room around it.
         </p>
 
         <nav className="mesh-links" aria-label="Series links">
           <a href={`/series/${series.slug}/`}>Full {t} review</a>
-          {ottSlug && <a href={`/ott/${ottSlug}/`}>What&apos;s new on {plat}</a>}
+          {ottSlug && <a href={`/ott/${ottSlug}/`}>What&apos;s new on {ottName}</a>}
           <a href="/browse/">Browse all series</a>
         </nav>
       </section>

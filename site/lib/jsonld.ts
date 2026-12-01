@@ -1,3 +1,4 @@
+import { indiaAnswer, seasonFacts } from "./availability";
 import type { Film } from "./data";
 import { formatDate } from "./data";
 import type { Series, SeriesSeason, EpisodeReview } from "./series";
@@ -111,16 +112,11 @@ export function seriesFaq(series: Series, peak: SeriesSeason | undefined): Array
   // Where to watch.
   faq.push({
     q: `Where can I watch ${t} in India?`,
-    a: `${t} streams on ${series.platform.value}.`
+    a: indiaAnswer(series)
   });
 
-  // How many seasons.
-  faq.push({
-    q: `How many seasons of ${t} are there?`,
-    a: `${t} has ${series.seasons.length} season${series.seasons.length === 1 ? "" : "s"} so far${
-      series.renewal.state === "ended" ? " and has ended" : ""
-    }.`
-  });
+  // How many seasons. Only a complete season set may be stated as the length of the show.
+  faq.push({ q: `How many seasons of ${t} are there?`, a: seasonFacts(series).sentence });
 
   // Worth watching - peak verdict, honestly framed when unscored.
   faq.push({
@@ -155,7 +151,8 @@ export function seriesJsonLd(series: Series) {
     name: series.title.value,
     inLanguage: series.original_language.value,
     countryOfOrigin: series.origin,
-    numberOfSeasons: series.seasons.length,
+    // Partial coverage must not be published as the season count of the show.
+    ...(seasonFacts(series).complete ? { numberOfSeasons: series.seasons.length } : {}),
     ...(series.qid ? { sameAs: `https://www.wikidata.org/wiki/${series.qid.value}` } : {}),
     url: `${siteUrl}/series/${series.slug}/`
   };

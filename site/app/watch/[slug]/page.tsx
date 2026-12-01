@@ -3,7 +3,8 @@ import { DateModified } from "../../../components/DateModified";
 import { DeskTint } from "../../../components/DeskTint";
 import { JsonLd } from "../../../components/JsonLd";
 import { breadcrumbJsonLd, watchListJsonLd, watchListFaqJsonLd } from "../../../lib/jsonld";
-import { getAllWatchLists, getWatchList, pickHref } from "../../../lib/recommendations";
+import { getAllWatchLists, getWatchList, pickHref, pickSeriesSlug } from "../../../lib/recommendations";
+import { watchCardLine } from "../../../lib/availability";
 import { pageSeo } from "../../../lib/seo";
 
 export const dynamicParams = false;
@@ -63,7 +64,7 @@ export default async function WatchListPage(props: { params: Promise<{ slug: str
                 <p className="pick-card__line">{pick.one_line}</p>
                 <p className="pick-card__where">
                   <span className="pick-card__type">{pick.ref_type === "series" ? "Series" : "Film"}</span>
-                  <span>Streaming on {pick.where}</span>
+                  <span>{watchCardLine(pickSeriesSlug(pick))}</span>
                   {href && <span className="pick-card__go">Read the verdict →</span>}
                 </p>
               </>

@@ -35,7 +35,7 @@ export function VerdictMeter({
   return (
     <figure className={compact ? "verdict-meter verdict-meter--compact" : "verdict-meter"}>
       <svg viewBox="0 0 360 86" role="img" aria-label={`${label} verdict meter`}>
-        <title>{label} verdict meter</title>
+        <title>{`${label} verdict meter`}</title>
         <defs>
           <linearGradient id={id} x1="0%" x2="100%" y1="0%" y2="0%">
             {stops.map((color, stopIndex) => (

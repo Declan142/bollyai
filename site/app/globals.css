@@ -471,6 +471,8 @@ p {
 
 .content-sections {
   display: grid;
+  /* minmax(0): a wide child (poster strip, table) scrolls inside itself instead of widening the column. */
+  grid-template-columns: minmax(0, 1fr);
   gap: 30px;
   margin-top: 30px;
 }

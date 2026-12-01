@@ -30,10 +30,10 @@ export async function generateMetadata(props: { params: Promise<{ slug: string }
   const score = peak?.bollymeter ? `, BollyMeter ${peak.bollymeter.score.toFixed(1)}/10` : "";
   const title = peak?.verdict
     ? `${t} Review: ${peak.verdict}${score}`
-    : `${t} Review & Verdict - ${series.platform.value}`;
+    : `${t} Review & Verdict`;
   const lead = peak?.verdict
     ? `Is ${t} worth watching? BollyAI verdict: ${peak.verdict}${score}. `
-    : `${t} on ${series.platform.value}. `;
+    : "";
   const description = (lead + series.logline).slice(0, 158).replace(/\s+\S*$/, "");
   return { title, description, ...pageSeo({ path: `/series/${params.slug}/`, image: ogImage(series.slug) ?? series.poster.src, type: "article" }) };
 }
