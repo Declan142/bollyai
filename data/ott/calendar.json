@@ -1,310 +1,13 @@
 {
   "_provenance": {
-    "refresh": {
-      "added": 0,
-      "at": "2026-11-30T19:11:09Z",
-      "fetched": 0,
-      "mode": "no-fetch",
-      "updated": 0
+    "daily_source": {
+      "feed": "https://www.apple.com/tv-pr/news-feed.xml",
+      "scope": "Apple Originals streaming premieres checked against Apple TV India"
     },
     "source": "official_announcements",
     "verification_rule": "official source or two distinct trade sources"
   },
   "entries": [
-    {
-      "_status": "verified",
-      "confidence": "verified",
-      "fetched_at": "2026-11-23T19:19:27Z",
-      "id": "film-in-a-holidaze",
-      "industry": {
-        "confidence": "verified",
-        "fetched_at": "2026-11-23T19:19:27Z",
-        "sources": [
-          {
-            "name": "Netflix Tudum",
-            "type": "press",
-            "url": "https://www.netflix.com/tudum/articles/new-fall-movies-on-netflix"
-          }
-        ],
-        "value": "streaming"
-      },
-      "language": {
-        "confidence": "verified",
-        "fetched_at": "2026-11-23T19:19:27Z",
-        "sources": [
-          {
-            "name": "Netflix Tudum",
-            "type": "press",
-            "url": "https://www.netflix.com/tudum/articles/new-fall-movies-on-netflix"
-          }
-        ],
-        "value": "en"
-      },
-      "platform": {
-        "confidence": "verified",
-        "fetched_at": "2026-11-23T19:19:27Z",
-        "sources": [
-          {
-            "name": "Netflix Tudum",
-            "type": "press",
-            "url": "https://www.netflix.com/tudum/articles/new-fall-movies-on-netflix"
-          }
-        ],
-        "value": "Netflix"
-      },
-      "qid": "Q141967110",
-      "release_date": {
-        "confidence": "verified",
-        "fetched_at": "2026-11-23T19:19:27Z",
-        "sources": [
-          {
-            "name": "Netflix Tudum",
-            "type": "press",
-            "url": "https://www.netflix.com/tudum/articles/new-fall-movies-on-netflix"
-          }
-        ],
-        "value": "2026-12-02"
-      },
-      "section": "this_week",
-      "slug": null,
-      "source_type": "press",
-      "source_url": "https://www.netflix.com/tudum/articles/new-fall-movies-on-netflix",
-      "sources": [
-        {
-          "name": "Netflix Tudum",
-          "type": "press",
-          "url": "https://www.netflix.com/tudum/articles/new-fall-movies-on-netflix"
-        }
-      ],
-      "title": {
-        "confidence": "verified",
-        "fetched_at": "2026-11-23T19:19:27Z",
-        "sources": [
-          {
-            "name": "Netflix Tudum",
-            "type": "press",
-            "url": "https://www.netflix.com/tudum/articles/new-fall-movies-on-netflix"
-          }
-        ],
-        "value": "In a Holidaze"
-      },
-      "type": "film",
-      "url": null,
-      "verdict_line": "English-language film listed for Netflix on 2026-12-02.",
-      "verdict_line_basis": {
-        "kind": "calendar_facts",
-        "source_field": "calendar.platform_date_language",
-        "source_url": null
-      },
-      "verification": "official_source",
-      "week": "2026-W49"
-    },
-    {
-      "_status": "verified",
-      "confidence": "verified",
-      "fetched_at": "2026-11-23T21:04:19Z",
-      "id": "film-fraggle-rock-a-holiday-gift",
-      "industry": {
-        "confidence": "verified",
-        "fetched_at": "2026-11-23T21:04:19Z",
-        "sources": [
-          {
-            "name": "Apple TV India",
-            "type": "press",
-            "url": "https://tv.apple.com/in/movie/fraggle-rock-a-holiday-gift/umc.cmc.1w4haw75eryfelk71js2doeog"
-          },
-          {
-            "name": "Apple TV Press",
-            "type": "press",
-            "url": "https://www.apple.com/tv-pr/originals/fraggle-rock-a-holiday-gift/"
-          }
-        ],
-        "value": "streaming"
-      },
-      "language": {
-        "confidence": "verified",
-        "fetched_at": "2026-11-23T21:04:19Z",
-        "sources": [
-          {
-            "name": "Apple TV India",
-            "type": "press",
-            "url": "https://tv.apple.com/in/movie/fraggle-rock-a-holiday-gift/umc.cmc.1w4haw75eryfelk71js2doeog"
-          },
-          {
-            "name": "Apple TV Press",
-            "type": "press",
-            "url": "https://www.apple.com/tv-pr/originals/fraggle-rock-a-holiday-gift/"
-          }
-        ],
-        "value": "en"
-      },
-      "platform": {
-        "confidence": "verified",
-        "fetched_at": "2026-11-23T21:04:19Z",
-        "sources": [
-          {
-            "name": "Apple TV India",
-            "type": "press",
-            "url": "https://tv.apple.com/in/movie/fraggle-rock-a-holiday-gift/umc.cmc.1w4haw75eryfelk71js2doeog"
-          },
-          {
-            "name": "Apple TV Press",
-            "type": "press",
-            "url": "https://www.apple.com/tv-pr/originals/fraggle-rock-a-holiday-gift/"
-          }
-        ],
-        "value": "Apple TV+"
-      },
-      "qid": null,
-      "release_date": {
-        "confidence": "verified",
-        "fetched_at": "2026-11-23T21:04:19Z",
-        "sources": [
-          {
-            "name": "Apple TV India",
-            "type": "press",
-            "url": "https://tv.apple.com/in/movie/fraggle-rock-a-holiday-gift/umc.cmc.1w4haw75eryfelk71js2doeog"
-          },
-          {
-            "name": "Apple TV Press",
-            "type": "press",
-            "url": "https://www.apple.com/tv-pr/originals/fraggle-rock-a-holiday-gift/"
-          }
-        ],
-        "value": "2026-12-04"
-      },
-      "section": "this_week",
-      "slug": null,
-      "source_type": "press",
-      "source_url": "https://tv.apple.com/in/movie/fraggle-rock-a-holiday-gift/umc.cmc.1w4haw75eryfelk71js2doeog",
-      "sources": [
-        {
-          "name": "Apple TV India",
-          "type": "press",
-          "url": "https://tv.apple.com/in/movie/fraggle-rock-a-holiday-gift/umc.cmc.1w4haw75eryfelk71js2doeog"
-        },
-        {
-          "name": "Apple TV Press",
-          "type": "press",
-          "url": "https://www.apple.com/tv-pr/originals/fraggle-rock-a-holiday-gift/"
-        }
-      ],
-      "title": {
-        "confidence": "verified",
-        "fetched_at": "2026-11-23T21:04:19Z",
-        "sources": [
-          {
-            "name": "Apple TV India",
-            "type": "press",
-            "url": "https://tv.apple.com/in/movie/fraggle-rock-a-holiday-gift/umc.cmc.1w4haw75eryfelk71js2doeog"
-          },
-          {
-            "name": "Apple TV Press",
-            "type": "press",
-            "url": "https://www.apple.com/tv-pr/originals/fraggle-rock-a-holiday-gift/"
-          }
-        ],
-        "value": "Fraggle Rock: A Holiday Gift"
-      },
-      "type": "film",
-      "url": null,
-      "verdict_line": "English-language film listed for Apple TV+ on 2026-12-04.",
-      "verdict_line_basis": {
-        "kind": "calendar_facts",
-        "source_field": "calendar.platform_date_language",
-        "source_url": null
-      },
-      "verification": "official_source",
-      "week": "2026-W49"
-    },
-    {
-      "_status": "verified",
-      "confidence": "verified",
-      "fetched_at": "2026-12-01T09:00:00+05:30",
-      "id": "film-14th",
-      "industry": {
-        "confidence": "verified",
-        "fetched_at": "2026-12-01T09:00:00+05:30",
-        "sources": [
-          {
-            "name": "Netflix Tudum (not India-specific)",
-            "type": "press",
-            "url": "https://www.netflix.com/tudum/articles/14th-release-date-news"
-          }
-        ],
-        "value": "streaming"
-      },
-      "language": {
-        "confidence": "verified",
-        "fetched_at": "2026-12-01T09:00:00+05:30",
-        "sources": [
-          {
-            "name": "Netflix Tudum (not India-specific)",
-            "type": "press",
-            "url": "https://www.netflix.com/tudum/articles/14th-release-date-news"
-          }
-        ],
-        "value": "en"
-      },
-      "platform": {
-        "confidence": "verified",
-        "fetched_at": "2026-12-01T09:00:00+05:30",
-        "sources": [
-          {
-            "name": "Netflix Tudum (not India-specific)",
-            "type": "press",
-            "url": "https://www.netflix.com/tudum/articles/14th-release-date-news"
-          }
-        ],
-        "value": "Netflix"
-      },
-      "qid": "Q141182280",
-      "release_date": {
-        "confidence": "verified",
-        "fetched_at": "2026-12-01T09:00:00+05:30",
-        "sources": [
-          {
-            "name": "Netflix Tudum (not India-specific)",
-            "type": "press",
-            "url": "https://www.netflix.com/tudum/articles/14th-release-date-news"
-          }
-        ],
-        "value": "2026-12-04"
-      },
-      "section": "this_week",
-      "slug": null,
-      "source_type": "press",
-      "source_url": "https://www.netflix.com/tudum/articles/14th-release-date-news",
-      "sources": [
-        {
-          "name": "Netflix Tudum (not India-specific)",
-          "type": "press",
-          "url": "https://www.netflix.com/tudum/articles/14th-release-date-news"
-        }
-      ],
-      "title": {
-        "confidence": "verified",
-        "fetched_at": "2026-12-01T09:00:00+05:30",
-        "sources": [
-          {
-            "name": "Netflix Tudum (not India-specific)",
-            "type": "press",
-            "url": "https://www.netflix.com/tudum/articles/14th-release-date-news"
-          }
-        ],
-        "value": "14th"
-      },
-      "type": "film",
-      "url": null,
-      "verdict_line": "English-language film listed for Netflix on 2026-12-04.",
-      "verdict_line_basis": {
-        "kind": "calendar_facts",
-        "source_field": "calendar.platform_date_language",
-        "source_url": null
-      },
-      "verification": "official_source",
-      "week": "2026-W49"
-    },
     {
       "_status": "verified",
       "confidence": "verified",
@@ -379,7 +82,7 @@
         ],
         "value": "2026-12-11"
       },
-      "section": "coming",
+      "section": "this_week",
       "slug": null,
       "source_type": "press",
       "source_url": "https://tv.apple.com/in/show/timberlake/umc.cmc.4v3f5oodan8l5jvjcj6lo8j34",
@@ -424,10 +127,11 @@
       "week": "2026-W50"
     }
   ],
-  "generated_at": "2026-11-30T19:11:09Z",
+  "generated_at": "2026-12-07T02:52:43Z",
   "schema": "ott-calendar/v1",
   "tracking": {
     "missing_platforms": [
+      "Netflix",
       "Prime Video",
       "Disney+",
       "Max",
@@ -449,32 +153,32 @@
   },
   "weeks": [
     {
-      "archive_url": "/ott/calendar/2026/wk-49/",
-      "end": "2026-12-06",
-      "entry_count": 3,
-      "iso_week": "2026-W49",
-      "label": "This week",
-      "start": "2026-11-30",
-      "status": "current",
-      "week": 49,
-      "year": 2026
-    },
-    {
       "archive_url": "/ott/calendar/2026/wk-50/",
       "end": "2026-12-13",
       "entry_count": 1,
       "iso_week": "2026-W50",
-      "label": "Coming next week",
+      "label": "This week",
       "start": "2026-12-07",
-      "status": "coming",
+      "status": "current",
       "week": 50,
+      "year": 2026
+    },
+    {
+      "archive_url": "/ott/calendar/2026/wk-51/",
+      "end": "2026-12-20",
+      "entry_count": 0,
+      "iso_week": "2026-W51",
+      "label": "Coming next week",
+      "start": "2026-12-14",
+      "status": "coming",
+      "week": 51,
       "year": 2026
     }
   ],
   "window": {
     "basis": "official_announcements",
-    "end": "2026-12-13",
-    "start": "2026-11-30",
+    "end": "2026-12-20",
+    "start": "2026-12-07",
     "weeks": 2
   }
 }
