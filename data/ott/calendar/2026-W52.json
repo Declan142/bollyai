@@ -2,7 +2,7 @@
   "_provenance": {
     "refresh": {
       "added": 0,
-      "at": "2026-12-23T19:33:03Z",
+      "at": "2026-12-23T20:01:21Z",
       "fetched": 0,
       "mode": "no-fetch",
       "updated": 0
@@ -190,19 +190,24 @@
     {
       "_status": "verified",
       "confidence": "verified",
-      "fetched_at": "2026-12-24T01:00:00+05:30",
+      "fetched_at": "2026-12-24T01:32:00+05:30",
       "id": "series-harry-potter-s1",
       "industry": {
         "confidence": "verified",
-        "fetched_at": "2026-12-24T01:00:00+05:30",
+        "fetched_at": "2026-12-24T01:32:00+05:30",
         "sources": [
           {
-            "name": "Deadline",
+            "name": "JioStar (HBO Max in India is on JioHotstar)",
+            "type": "press",
+            "url": "https://www.jiostar.com/news/jiohotstar-and-warner-bros-discovery-expand-partnership-with-the-exclusive-launch-of-hbo-max-in-india/"
+          },
+          {
+            "name": "Deadline (reported global date)",
             "type": "trade",
             "url": "https://deadline.com/2026/12/harry-potter-and-the-philosophers-stone-series-premiere-1237236642/"
           },
           {
-            "name": "Variety",
+            "name": "Variety (reported US date)",
             "type": "trade",
             "url": "https://variety.com/2026/tv/global/harry-potter-hbo-release-dates-episodes-1236961724/"
           }
@@ -211,15 +216,20 @@
       },
       "language": {
         "confidence": "verified",
-        "fetched_at": "2026-12-24T01:00:00+05:30",
+        "fetched_at": "2026-12-24T01:32:00+05:30",
         "sources": [
           {
-            "name": "Deadline",
+            "name": "JioStar (HBO Max in India is on JioHotstar)",
+            "type": "press",
+            "url": "https://www.jiostar.com/news/jiohotstar-and-warner-bros-discovery-expand-partnership-with-the-exclusive-launch-of-hbo-max-in-india/"
+          },
+          {
+            "name": "Deadline (reported global date)",
             "type": "trade",
             "url": "https://deadline.com/2026/12/harry-potter-and-the-philosophers-stone-series-premiere-1237236642/"
           },
           {
-            "name": "Variety",
+            "name": "Variety (reported US date)",
             "type": "trade",
             "url": "https://variety.com/2026/tv/global/harry-potter-hbo-release-dates-episodes-1236961724/"
           }
@@ -228,15 +238,20 @@
       },
       "platform": {
         "confidence": "verified",
-        "fetched_at": "2026-12-24T01:00:00+05:30",
+        "fetched_at": "2026-12-24T01:32:00+05:30",
         "sources": [
           {
-            "name": "Deadline",
+            "name": "JioStar (HBO Max in India is on JioHotstar)",
+            "type": "press",
+            "url": "https://www.jiostar.com/news/jiohotstar-and-warner-bros-discovery-expand-partnership-with-the-exclusive-launch-of-hbo-max-in-india/"
+          },
+          {
+            "name": "Deadline (reported global date)",
             "type": "trade",
             "url": "https://deadline.com/2026/12/harry-potter-and-the-philosophers-stone-series-premiere-1237236642/"
           },
           {
-            "name": "Variety",
+            "name": "Variety (reported US date)",
             "type": "trade",
             "url": "https://variety.com/2026/tv/global/harry-potter-hbo-release-dates-episodes-1236961724/"
           }
@@ -246,15 +261,20 @@
       "qid": null,
       "release_date": {
         "confidence": "verified",
-        "fetched_at": "2026-12-24T01:00:00+05:30",
+        "fetched_at": "2026-12-24T01:32:00+05:30",
         "sources": [
           {
-            "name": "Deadline",
+            "name": "JioStar (HBO Max in India is on JioHotstar)",
+            "type": "press",
+            "url": "https://www.jiostar.com/news/jiohotstar-and-warner-bros-discovery-expand-partnership-with-the-exclusive-launch-of-hbo-max-in-india/"
+          },
+          {
+            "name": "Deadline (reported global date)",
             "type": "trade",
             "url": "https://deadline.com/2026/12/harry-potter-and-the-philosophers-stone-series-premiere-1237236642/"
           },
           {
-            "name": "Variety",
+            "name": "Variety (reported US date)",
             "type": "trade",
             "url": "https://variety.com/2026/tv/global/harry-potter-hbo-release-dates-episodes-1236961724/"
           }
@@ -263,31 +283,41 @@
       },
       "section": "this_week",
       "slug": null,
-      "source_type": "trade",
-      "source_url": "https://deadline.com/2026/12/harry-potter-and-the-philosophers-stone-series-premiere-1237236642/",
+      "source_type": "press",
+      "source_url": "https://www.jiostar.com/news/jiohotstar-and-warner-bros-discovery-expand-partnership-with-the-exclusive-launch-of-hbo-max-in-india/",
       "sources": [
         {
-          "name": "Deadline",
+          "name": "JioStar (HBO Max in India is on JioHotstar)",
+          "type": "press",
+          "url": "https://www.jiostar.com/news/jiohotstar-and-warner-bros-discovery-expand-partnership-with-the-exclusive-launch-of-hbo-max-in-india/"
+        },
+        {
+          "name": "Deadline (reported global date)",
           "type": "trade",
           "url": "https://deadline.com/2026/12/harry-potter-and-the-philosophers-stone-series-premiere-1237236642/"
         },
         {
-          "name": "Variety",
+          "name": "Variety (reported US date)",
           "type": "trade",
           "url": "https://variety.com/2026/tv/global/harry-potter-hbo-release-dates-episodes-1236961724/"
         }
       ],
       "title": {
         "confidence": "verified",
-        "fetched_at": "2026-12-24T01:00:00+05:30",
+        "fetched_at": "2026-12-24T01:32:00+05:30",
         "sources": [
           {
-            "name": "Deadline",
+            "name": "JioStar (HBO Max in India is on JioHotstar)",
+            "type": "press",
+            "url": "https://www.jiostar.com/news/jiohotstar-and-warner-bros-discovery-expand-partnership-with-the-exclusive-launch-of-hbo-max-in-india/"
+          },
+          {
+            "name": "Deadline (reported global date)",
             "type": "trade",
             "url": "https://deadline.com/2026/12/harry-potter-and-the-philosophers-stone-series-premiere-1237236642/"
           },
           {
-            "name": "Variety",
+            "name": "Variety (reported US date)",
             "type": "trade",
             "url": "https://variety.com/2026/tv/global/harry-potter-hbo-release-dates-episodes-1236961724/"
           }
@@ -302,17 +332,17 @@
         "source_field": "calendar.platform_date_language",
         "source_url": null
       },
-      "verification": "two_trade_sources",
+      "verification": "official_source",
       "week": "2026-W52"
     },
     {
       "_status": "verified",
       "confidence": "verified",
-      "fetched_at": "2026-12-24T01:30:00+05:30",
+      "fetched_at": "2026-12-24T01:02:00+05:30",
       "id": "series-the-are-murders-s2",
       "industry": {
         "confidence": "verified",
-        "fetched_at": "2026-12-24T01:30:00+05:30",
+        "fetched_at": "2026-12-24T01:02:00+05:30",
         "sources": [
           {
             "name": "Netflix",
@@ -324,7 +354,7 @@
       },
       "language": {
         "confidence": "verified",
-        "fetched_at": "2026-12-24T01:30:00+05:30",
+        "fetched_at": "2026-12-24T01:02:00+05:30",
         "sources": [
           {
             "name": "Netflix",
@@ -336,7 +366,7 @@
       },
       "platform": {
         "confidence": "verified",
-        "fetched_at": "2026-12-24T01:30:00+05:30",
+        "fetched_at": "2026-12-24T01:02:00+05:30",
         "sources": [
           {
             "name": "Netflix",
@@ -349,7 +379,7 @@
       "qid": null,
       "release_date": {
         "confidence": "verified",
-        "fetched_at": "2026-12-24T01:30:00+05:30",
+        "fetched_at": "2026-12-24T01:02:00+05:30",
         "sources": [
           {
             "name": "Netflix",
@@ -372,7 +402,7 @@
       ],
       "title": {
         "confidence": "verified",
-        "fetched_at": "2026-12-24T01:30:00+05:30",
+        "fetched_at": "2026-12-24T01:02:00+05:30",
         "sources": [
           {
             "name": "Netflix",
@@ -394,7 +424,7 @@
       "week": "2026-W52"
     }
   ],
-  "generated_at": "2026-12-23T19:33:03Z",
+  "generated_at": "2026-12-23T20:01:21Z",
   "schema": "ott-calendar-week/v1",
   "week": {
     "archive_url": "/ott/calendar/2026/wk-52/",

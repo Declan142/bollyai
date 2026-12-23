@@ -12,5 +12,6 @@ export type OttEdition = {
   entries: OttRelease[];
 };
 export const OTT_FEED_URL: string;
+export function canonicalPlatform(name: string): string;
 export function parseOttFeed(raw: unknown): OttEdition | null;
 export function newerOttEdition(raw: unknown, published: Pick<OttEdition, "generated_at" | "window">, now?: Date): OttEdition | null;

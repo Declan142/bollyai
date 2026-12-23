@@ -66,7 +66,7 @@ export default async function UpcomingPage(props: { params: Promise<{ desk: stri
           <h2>Where To Watch</h2>
           <p>
             {film.ott?.platform.value
-              ? `${film.title.value} is listed for ${film.ott.platform.value} from a ${film.ott.source_type ?? "verified"} announcement. Source: ${film.ott.source_url ?? film.ott.platform.source}.`
+              ? `${film.title.value} is listed for ${film.ott.platform.value} from a ${film.ott.source_type ?? "verified"} announcement. Source: ${film.ott.source_url ?? film.ott.platform.source} (not India-specific).`
               : "OTT availability is not confirmed yet."}
           </p>
         </section>

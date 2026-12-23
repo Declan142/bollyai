@@ -25,7 +25,7 @@
     "fetched_at": "2026-06-25T02:14:22.544725+05:30",
     "confidence": "verified"
   },
-  "status": "released",
+  "status": "ott",
   "logline": "2026 British film directed by Tom Harper",
   "budget": null,
   "box_office": {
@@ -74,8 +74,23 @@
     "tracking": false
   },
   "bollymeter": null,
-  "ott": null,
+  "ott": {
+    "platform": {
+      "value": "Netflix",
+      "source": "https://www.netflix.com/tudum/articles/peaky-blinders-the-immortal-man-release-date-photos-news",
+      "fetched_at": "2026-12-24T01:31:00+05:30",
+      "confidence": "verified"
+    },
+    "date": {
+      "value": "2026-03-20",
+      "source": "https://www.netflix.com/tudum/articles/peaky-blinders-the-immortal-man-release-date-photos-news",
+      "fetched_at": "2026-12-24T01:31:00+05:30",
+      "confidence": "verified"
+    },
+    "source_url": "https://www.netflix.com/tudum/articles/peaky-blinders-the-immortal-man-release-date-photos-news",
+    "source_type": "press"
+  },
   "poster": null,
   "_quarantine": [],
-  "date_modified": "2026-06-25T02:14:22.544725+05:30"
+  "date_modified": "2026-12-24T01:31:00+05:30"
 }

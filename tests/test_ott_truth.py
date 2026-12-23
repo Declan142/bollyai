@@ -159,3 +159,12 @@ def test_regen_with_fetch_on_aborts_before_the_registry_is_touched(tmp_path, mon
     code = regen.main(["--data-dir", str(tmp_path), "--today", "2026-12-01"])
     assert code == 1 and not called
     assert registry.read_text() == "[]" and path.read_text() == before
+
+
+def test_harry_potter_date_stands_without_the_india_home_source():
+    """JioStar's page shows where HBO Max is in India, not the premiere date, so two trades must carry the date alone."""
+    rows = {r["id"]: r for r in json.loads((DATA / "ott" / "announcements.json").read_text(encoding="utf8"))}
+    row = rows["series-harry-potter-s1"]
+    assert "JioHotstar" in row["sources"][0]["name"]
+    trades = [s for s in row["sources"] if s["type"] == "trade"]
+    assert len(oa.verified_receipts(ann(trades, platform=row["platform"], date=row["date"]))) == 2

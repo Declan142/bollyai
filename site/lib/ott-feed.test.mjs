@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { parseOttFeed, newerOttEdition } from "./ott-feed.mjs";
+import { canonicalPlatform, parseOttFeed, newerOttEdition } from "./ott-feed.mjs";
 
 const primary = { name: "Netflix Tudum", url: "https://www.netflix.com/tudum/articles/example", type: "press" };
 function fixture() {
@@ -78,4 +78,9 @@ test("two distinct trade publications are both shown; two articles from the same
   assert.equal(parseOttFeed(feed).entries[0].sources.length, 2);
   setSources([first, trade("Variety", "https://variety.com/release-b")]);
   assert.equal(parseOttFeed(feed), null);
+});
+
+test("HBO Max rows share the Max hub, so no page is made at the redirected address", () => {
+  assert.equal(canonicalPlatform("HBO Max"), "Max");
+  assert.equal(canonicalPlatform("Netflix"), "Netflix");
 });

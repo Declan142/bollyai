@@ -3,6 +3,8 @@ import publishers from "../../data/ott/publishers.json" with { type: "json" };
 export const OTT_FEED_URL = "https://raw.githubusercontent.com/Declan142/bollyai/main/data/ott/calendar.json";
 const dayMs = 86_400_000;
 const indiaDay = new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Kolkata" });
+// One service, one hub page: "HBO Max" rows belong on /ott/max/, where /ott/hbo-max/ redirects.
+export const canonicalPlatform = (name) => (Object.hasOwn(publishers.aliases, name) ? publishers.aliases[name] : name);
 const belongsTo = (host, domain) => host === domain || host.endsWith(`.${domain}`);
 
 function isoDay(value) {
@@ -40,7 +42,7 @@ function parseRelease(row, window) {
   const date = row.release_date.value;
   if (!isoDay(date) || date < window.start || date > window.end) return null;
   const platformName = row.platform.value;
-  const name = Object.hasOwn(publishers.aliases, platformName) ? publishers.aliases[platformName] : platformName;
+  const name = canonicalPlatform(platformName);
   const platform = Object.hasOwn(publishers.platforms, name) ? publishers.platforms[name] : { domains: [], accounts: [] };
   if (!["hollywood", "streaming"].includes(row.industry.value) || !Array.isArray(row.sources)) return null;
   const groups = new Set();

@@ -6,6 +6,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { loadBoxOfficeBoard } from "../lib/boxoffice-schema.mjs";
+import { canonicalPlatform } from "../lib/ott-feed.mjs";
 
 const siteRoot = process.cwd();
 const repoRoot = path.resolve(siteRoot, "..");
@@ -103,9 +104,9 @@ if (fs.existsSync(archiveDir)) {
   }
 }
 const trackedPlatforms = calendar.tracking?.platforms || [];
-const platforms = [...new Set([...trackedPlatforms, ...(calendar.entries || []).map((e) => val(e.platform)).filter(Boolean)])];
+const platforms = [...new Set([...trackedPlatforms, ...(calendar.entries || []).map((e) => val(e.platform)).filter(Boolean).map(canonicalPlatform)])];
 for (const plat of platforms) {
-  const lm = maxDay((calendar.entries || []).filter((e) => val(e.platform) === plat).map((e) => e.fetched_at));
+  const lm = maxDay((calendar.entries || []).filter((e) => canonicalPlatform(val(e.platform)) === plat).map((e) => e.fetched_at));
   pages.push({ loc: `${SITE}/ott/${platformSlug(plat)}/`, lastmod: lm });
 }
 

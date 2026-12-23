@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { AnswerBlock } from "../../../components/AnswerBlock";
 import { DateModified } from "../../../components/DateModified";
 import { JsonLd } from "../../../components/JsonLd";
+import { canonicalPlatform } from "../../../lib/ott-feed.mjs";
 import { formatDate, getOttCalendar, getOttPlatforms, platformSlug } from "../../../lib/data";
 import { pageSeo } from "../../../lib/seo";
 
@@ -30,7 +31,7 @@ export default async function OttPlatformPage(props: { params: Promise<{ platfor
     notFound();
   }
 
-  const entries = calendar.entries.filter((entry) => entry.platform === platform);
+  const entries = calendar.entries.filter((entry) => canonicalPlatform(entry.platform) === platform);
   const latest = entries.map((entry) => entry.fetched_at).sort().at(-1) ?? calendar.generated_at;
   const answer = `BollyAI is tracking ${entries.length} attributed ${platform} OTT announcement${
     entries.length === 1 ? "" : "s"
@@ -65,7 +66,13 @@ export default async function OttPlatformPage(props: { params: Promise<{ platfor
             <span className="pill">{entry.language.toUpperCase()}</span>
             <span className="pill">{entry.source_type}</span>
             <span className="source-line">
-              Source: <a href={entry.source_url}>{entry.source_url}</a>
+              {entry.sources.length > 1 ? "Sources: " : "Source: "}
+              {entry.sources.map((source, index) => (
+                <span key={source.url}>
+                  {index > 0 && ", "}
+                  <a href={source.url}>{source.name}</a>
+                </span>
+              ))}
             </span>
           </article>
         ))}

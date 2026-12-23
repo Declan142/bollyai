@@ -98,7 +98,7 @@ export default async function WhereToWatchPage(props: { params: Promise<{ slug: 
     series.renewal.state === "renewed"
       ? `Another season of ${t} has been confirmed.`
       : series.renewal.state === "ended" || series.renewal.state === "limited"
-        ? `${t} is complete - no further seasons are planned.`
+        ? `The original run of ${t} is complete.`
         : series.renewal.state === "final-season"
           ? `${t} is ending with its final season.`
           : `No further season of ${t} has been confirmed yet.`;
@@ -267,7 +267,7 @@ export default async function WhereToWatchPage(props: { params: Promise<{ slug: 
                 }${peak.number ? ` (Season ${peak.number}, its strongest)` : ""}. ${
                   worthIt ? `${t} earns the binge` : `Worth a look if the genre is your thing`
                 }.`
-              : `${t} is still being tracked - BollyAI opens a verdict once a season finishes.`}{" "}
+              : `BollyAI has not given ${t} a verdict yet.`}{" "}
             <a href={`/series/${series.slug}/`}>Read the full {t} review →</a>
           </p>
         </section>

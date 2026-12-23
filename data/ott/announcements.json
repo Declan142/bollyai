@@ -536,15 +536,20 @@
     "type": "series",
     "platform": "HBO Max",
     "date": "2026-12-25",
-    "fetched_at": "2026-12-24T01:00:00+05:30",
+    "fetched_at": "2026-12-24T01:32:00+05:30",
     "sources": [
       {
-        "name": "Deadline",
+        "name": "JioStar (HBO Max in India is on JioHotstar)",
+        "url": "https://www.jiostar.com/news/jiohotstar-and-warner-bros-discovery-expand-partnership-with-the-exclusive-launch-of-hbo-max-in-india/",
+        "type": "press"
+      },
+      {
+        "name": "Deadline (reported global date)",
         "url": "https://deadline.com/2026/12/harry-potter-and-the-philosophers-stone-series-premiere-1237236642/",
         "type": "trade"
       },
       {
-        "name": "Variety",
+        "name": "Variety (reported US date)",
         "url": "https://variety.com/2026/tv/global/harry-potter-hbo-release-dates-episodes-1236961724/",
         "type": "trade"
       }
@@ -560,7 +565,7 @@
     "type": "series",
     "platform": "Netflix",
     "date": "2026-12-30",
-    "fetched_at": "2026-12-24T01:00:00+05:30",
+    "fetched_at": "2026-12-24T00:50:00+05:30",
     "sources": [
       {
         "name": "Netflix",
@@ -579,7 +584,7 @@
     "type": "series",
     "platform": "Netflix",
     "date": "2027-01-01",
-    "fetched_at": "2026-12-24T01:00:00+05:30",
+    "fetched_at": "2026-12-24T00:50:00+05:30",
     "sources": [
       {
         "name": "Netflix Tudum (not India-specific)",
@@ -598,7 +603,7 @@
     "type": "series",
     "platform": "Netflix",
     "date": "2027-01-01",
-    "fetched_at": "2026-12-24T01:00:00+05:30",
+    "fetched_at": "2026-12-24T00:50:00+05:30",
     "sources": [
       {
         "name": "Netflix",
@@ -617,7 +622,7 @@
     "type": "series",
     "platform": "HBO Max",
     "date": "2027-01-07",
-    "fetched_at": "2026-12-24T01:00:00+05:30",
+    "fetched_at": "2026-12-24T00:50:00+05:30",
     "sources": [
       {
         "name": "Deadline (US date)",
@@ -641,7 +646,7 @@
     "type": "series",
     "platform": "Prime Video",
     "date": "2027-01-13",
-    "fetched_at": "2026-12-24T01:00:00+05:30",
+    "fetched_at": "2026-12-24T00:50:00+05:30",
     "sources": [
       {
         "name": "Amazon",
@@ -660,7 +665,7 @@
     "type": "series",
     "platform": "Netflix",
     "date": "2027-01-14",
-    "fetched_at": "2026-12-24T01:00:00+05:30",
+    "fetched_at": "2026-12-24T00:50:00+05:30",
     "sources": [
       {
         "name": "Netflix Tudum (not India-specific)",
@@ -679,7 +684,7 @@
     "type": "series",
     "platform": "Netflix",
     "date": "2027-01-14",
-    "fetched_at": "2026-12-24T01:00:00+05:30",
+    "fetched_at": "2026-12-24T00:50:00+05:30",
     "sources": [
       {
         "name": "Netflix Tudum (not India-specific)",
@@ -698,7 +703,7 @@
     "type": "film",
     "platform": "Netflix",
     "date": "2027-01-15",
-    "fetched_at": "2026-12-24T01:00:00+05:30",
+    "fetched_at": "2026-12-24T00:50:00+05:30",
     "sources": [
       {
         "name": "Netflix Tudum (not India-specific)",
@@ -717,7 +722,7 @@
     "type": "series",
     "platform": "Netflix",
     "date": "2027-01-21",
-    "fetched_at": "2026-12-24T01:00:00+05:30",
+    "fetched_at": "2026-12-24T00:50:00+05:30",
     "sources": [
       {
         "name": "Netflix Tudum (not India-specific)",
@@ -736,7 +741,7 @@
     "type": "series",
     "platform": "Prime Video",
     "date": "2026-12-28",
-    "fetched_at": "2026-12-24T01:00:00+05:30",
+    "fetched_at": "2026-12-24T00:50:00+05:30",
     "sources": [
       {
         "name": "Amazon (not India-specific)",
@@ -755,7 +760,7 @@
     "type": "series",
     "platform": "Netflix",
     "date": "2026-12-27",
-    "fetched_at": "2026-12-24T01:30:00+05:30",
+    "fetched_at": "2026-12-24T01:02:00+05:30",
     "sources": [
       {
         "name": "Netflix",

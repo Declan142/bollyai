@@ -87,7 +87,9 @@ export function trackerFaqJsonLd(film: Film) {
           "@type": "Answer",
           text: film.verdict.ladder_rung
             ? `${film.title.value} is currently marked ${film.verdict.ladder_rung}${film.verdict.tracking ? " while tracking continues" : ""}.`
-            : `${film.title.value} is still tracking. BollyAI never finalises a verdict mid-run.`
+            : film.status === "live"
+              ? `${film.title.value} is still tracking. BollyAI never finalises a verdict mid-run.`
+              : `BollyAI has not given ${film.title.value} a trade verdict yet.`
         }
       }
     ]
@@ -125,7 +127,7 @@ export function seriesFaq(series: Series, peak: SeriesSeason | undefined): Array
       ? `BollyAI rates ${t} a ${peak.verdict}${
           peak.bollymeter ? ` at BollyMeter ${peak.bollymeter.score.toFixed(1)}/10` : ""
         }${peak.number ? ` (Season ${peak.number}, its strongest)` : ""}.`
-      : `${t} is still being tracked - BollyAI opens a verdict once a season finishes.`
+      : `BollyAI has not given ${t} a verdict yet.`
   });
 
   return faq;
