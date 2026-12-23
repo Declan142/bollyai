@@ -1,4 +1,5 @@
 import React from "react";
+import { dropBoldMarks } from "../lib/blurb.mjs";
 
 // Minimal inline Markdown renderer: **bold**, *italic*, plain text.
 function parseInline(text: string): React.ReactNode[] {
@@ -10,7 +11,7 @@ function parseInline(text: string): React.ReactNode[] {
     if (part.startsWith("*") && part.endsWith("*")) {
       return <em key={i}>{part.slice(1, -1)}</em>;
     }
-    return part || null;
+    return dropBoldMarks(part) || null; // a mark with no partner is a typing slip, not text
   });
 }
 

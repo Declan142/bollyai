@@ -65,7 +65,7 @@
   background: radial-gradient(oklch(14% .006 285), oklch(10% .005 285));
   box-shadow: inset 0 1px 4px oklch(0% 0 0 / .6);
 }
-.bm-dial--hero .bm-dial__hole { width: 92px; height: 92px; }
+.bm-dial--hero .bm-dial__hole { align-content: center; gap: 6px; width: 92px; height: 92px; }
 .bm-dial--card .bm-dial__hole { width: 50px; height: 50px; }
 .bm-dial__score { font-family: var(--font-number); font-weight: 700; color: var(--text); line-height: 1; }
 .bm-dial--hero .bm-dial__score { font-size: 1.95rem; }

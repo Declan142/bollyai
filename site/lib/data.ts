@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import type { DeskSlug } from "./desks";
 import { compareFilms } from "./film-order.mjs";
-import { canonicalPlatform } from "./ott-feed.mjs";
+import { canonicalPlatform, serviceName } from "./ott-feed.mjs";
 
 export type Confidence = "verified" | "trade_estimate" | "editorial" | "unverified";
 
@@ -135,6 +135,11 @@ function resolveFilmPoster(film: Film): Film {
   return { ...film, poster: { src: FILM_POSTER_FALLBACK, alt: `${title} poster`, attribution: "" } };
 }
 
+// Short Wikidata descriptions come without a full stop; on the page they stand as a sentence.
+function closeLogline(film: Film): Film {
+  return film.logline && !/[.!?\u2026]["'\u201d\u2019)]*$/.test(film.logline) ? { ...film, logline: `${film.logline}.` } : film;
+}
+
 let _allFilms: Film[] | null = null;
 
 export function getAllFilms(): Film[] {
@@ -151,6 +156,7 @@ export function getAllFilms(): Film[] {
       const full = path.join(filmsDir, file);
       return resolveFilmPoster(JSON.parse(fs.readFileSync(full, "utf8")) as Film);
     })
+    .map(closeLogline)
     .sort(compareFilms);
   return _allFilms;
 }
@@ -572,6 +578,19 @@ export function formatCrore(range: MoneyRange | null): string {
     return `Rs ${range.low.toFixed(1)} cr`;
   }
   return `Rs ${range.low.toFixed(1)}-${range.high.toFixed(1)} cr`;
+}
+
+// The streaming home on record for a film, by the one name readers see. Not India-specific.
+export function filmHome(film: Film): string | null {
+  return film.ott?.platform.value ? serviceName(film.ott.platform.value) : null;
+}
+
+// One plain sentence on a film with no score: when it came out and where it streams.
+export function filmFactLine(film: Film): string {
+  const home = filmHome(film);
+  const date = formatDate(film.release_date.value);
+  const opening = new Date(film.release_date.value).getTime() > Date.now() ? "is set for release on" : "came out on";
+  return `${film.title.value} ${opening} ${date}${home ? ` and streams on ${home} (not India-specific)` : ""}.`;
 }
 
 export function budgetDisplay(film: Film): string {

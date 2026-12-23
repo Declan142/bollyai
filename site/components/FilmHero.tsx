@@ -1,7 +1,9 @@
 import type { Film } from "../lib/data";
-import { budgetDisplay, formatCrore, formatDate } from "../lib/data";
+import { budgetDisplay, filmHome, formatCrore, formatDate } from "../lib/data";
+import { languageName } from "../lib/series";
 import { BollyMeterDial } from "./BollyMeterDial";
 import { DateModified } from "./DateModified";
+import { isPosterless } from "./PosterImage";
 import { VerdictMeter } from "./VerdictMeter";
 import styles from "./FilmHero.module.css";
 
@@ -22,12 +24,16 @@ export function FilmHero({
 }) {
   const indiaNet = film.box_office.totals.india_net_inr_cr?.value ?? null;
   const hasBo = indiaNet != null;
-  const budget = budgetDisplay(film);
+  const budget = film.budget?.first_party === true ? budgetDisplay(film) : null;
+  const posterless = isPosterless(film.poster.src);
+  const home = filmHome(film);
+  // The ladder is drawn only when it can say something: a rung on file, or a run still open.
+  const showLadder = film.verdict.ladder_rung !== null || film.status === "live";
 
   return (
     <section className={styles.hero} data-desk={film.canonical_industry} aria-label={`${film.title.value} verdict`}>
       <div className={styles.ambient} aria-hidden="true">
-        <img src={film.poster.src} alt="" decoding="async" loading="eager" />
+        {!posterless && <img src={film.poster.src} alt="" decoding="async" loading="eager" />}
       </div>
       <div className={styles.scrim} aria-hidden="true" />
 
@@ -68,25 +74,58 @@ export function FilmHero({
             </div>
           ) : null}
 
-          <div className={styles.meterRow}>
-            <VerdictMeter rung={film.verdict.ladder_rung} tracking={film.verdict.tracking} compact />
-          </div>
+          {showLadder && (
+            <div className={styles.meterRow}>
+              <VerdictMeter rung={film.verdict.ladder_rung} tracking={film.verdict.tracking} compact />
+            </div>
+          )}
 
-          <div className={styles.facts}>
-            <span>{formatDate(film.release_date.value)}</span>
-            <span>{film.original_language.value.toUpperCase()}</span>
-            <span>Budget {budget}</span>
-          </div>
+          {!posterless && (
+            <div className={styles.facts}>
+              <span>{formatDate(film.release_date.value)}</span>
+              <span>{languageName(film.original_language.value)}</span>
+              {budget && <span>Budget {budget}</span>}
+            </div>
+          )}
 
           <ul className={styles.honesty} aria-label="Why you can trust this">
             <li>Disclosed AI critic</li>
-            <li>Cited box office</li>
+            {hasBo && <li>Cited box office</li>}
             <li>No fake ratings</li>
           </ul>
 
           <DateModified value={film.date_modified} />
         </div>
 
+        {posterless ? (
+          <dl className={styles.sheet}>
+            <div>
+              <dt>Release date</dt>
+              <dd>{formatDate(film.release_date.value)}</dd>
+            </div>
+            {home && (
+              <div>
+                <dt>Streams on</dt>
+                <dd>{home}</dd>
+                <dd className={styles.sheetNote}>Not India-specific</dd>
+              </div>
+            )}
+            <div>
+              <dt>BollyMeter</dt>
+              <dd>{film.bollymeter ? `${film.bollymeter.score.toFixed(1)}/10` : "No score yet"}</dd>
+            </div>
+            <div>
+              <dt>Language</dt>
+              <dd>{languageName(film.original_language.value)}</dd>
+            </div>
+            {budget && (
+              <div>
+                <dt>Budget</dt>
+                <dd>{budget}</dd>
+              </div>
+            )}
+          </dl>
+        ) : (
         <div className={styles.art}>
           <span className={styles.frame}>
             <img
@@ -105,6 +144,7 @@ export function FilmHero({
             </span>
           )}
         </div>
+        )}
       </div>
     </section>
   );

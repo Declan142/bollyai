@@ -208,10 +208,19 @@ def draft_episode(series_data: dict, slug: str, snum: int, ep_num: int,
         if 'Review' in stripped and len(stripped) < 60:
             continue
         if len(stripped) > 80:
-            ep_review['spoiler_free'] = stripped[:280]
+            ep_review['spoiler_free'] = _short_blurb(stripped)
             break
 
     return ep_review
+
+
+def _short_blurb(text: str, limit: int = 280) -> str:
+    """Plain-text blurb of at most `limit` characters that ends on a full sentence when it can."""
+    plain = text.replace('**', '')
+    if len(plain) <= limit:
+        return plain
+    ends = [m.end() for m in re.finditer(r'[.!?]["\'\u201d\u2019)]*(?=\s)', plain[:limit])]
+    return plain[:ends[-1]] if ends else plain[:limit]
 
 
 def process_series(slug: str) -> tuple[int, int]:

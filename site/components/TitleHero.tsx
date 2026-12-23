@@ -1,4 +1,4 @@
-import { PosterImage } from "./PosterImage";
+import { PosterImage, isPosterless } from "./PosterImage";
 import { ScoreStack } from "./ScoreStack";
 import { SaveToDiary } from "./SaveToDiary";
 import { SeasonVerdict } from "./SeasonVerdict";
@@ -36,7 +36,7 @@ export function TitleHero({
   return (
     <section className={styles.hero} data-desk={series.canonical_industry} aria-label={`${series.title.value} verdict`}>
       <div className={styles.ambient} aria-hidden="true">
-        <img src={series.poster.src} alt="" decoding="async" loading="eager" />
+        {!isPosterless(series.poster.src) && <img src={series.poster.src} alt="" decoding="async" loading="eager" />}
       </div>
       <div className={styles.scrim} aria-hidden="true" />
 
@@ -101,7 +101,7 @@ export function TitleHero({
         </div>
 
         <a
-          className={styles.art}
+          className={isPosterless(series.poster.src) ? `${styles.art} ${styles.artType}` : styles.art}
           href={ctaSeason ? `/series/${series.slug}/s${ctaSeason.number}/` : `/series/${series.slug}/`}
           aria-label={`Open ${series.title.value}`}
         >

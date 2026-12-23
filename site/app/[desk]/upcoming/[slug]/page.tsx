@@ -71,7 +71,7 @@ export default async function UpcomingPage(props: { params: Promise<{ desk: stri
           </p>
         </section>
         <nav className="mesh-links" aria-label="Film page links">
-          <a href={`/${film.canonical_industry}/reviews/${film.slug}/`}>Now reviewed</a>
+          <a href={`/${film.canonical_industry}/reviews/${film.slug}/`}>{film.bollymeter ? "Now reviewed" : "Film page"}</a>
           <a href={`/${film.canonical_industry}/box-office/${film.slug}/`}>Track box office</a>
           <a href="/box-office/">Latest verified weekly board</a>
           <a href={`/${film.canonical_industry}/`}>Back to {deskLabel}</a>

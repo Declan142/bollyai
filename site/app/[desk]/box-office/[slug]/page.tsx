@@ -45,7 +45,7 @@ export default async function BoxOfficePage(props: { params: Promise<{ desk: str
     notFound();
   }
 
-  const total = formatCrore(film.box_office.totals.india_net_inr_cr.value);
+  const net = film.box_office.totals.india_net_inr_cr.value;
   const deskLabel = getDesk(film.canonical_industry)?.label ?? film.canonical_industry;
 
   return (
@@ -55,7 +55,11 @@ export default async function BoxOfficePage(props: { params: Promise<{ desk: str
       <FilmHero
         film={film}
         eyebrow="Day-wise box-office tracker"
-        answer={`${film.title.value} is tracked at ${total} India nett as of ${film.box_office.totals.as_of}. Rows are sourced trade estimates, not fake-precise official numbers.`}
+        answer={
+          net
+            ? `${film.title.value} is tracked at ${formatCrore(net)} India nett as of ${film.box_office.totals.as_of}. Rows are sourced trade estimates, not fake-precise official numbers.`
+            : `BollyAI has no India nett figure for ${film.title.value}. A number appears only when independent sources agree on it.`
+        }
         showMeter={false}
       />
       <section className="content-sections">
@@ -75,7 +79,7 @@ export default async function BoxOfficePage(props: { params: Promise<{ desk: str
           </p>
         </section>
         <nav className="mesh-links" aria-label="Film page links">
-          <a href={`/${film.canonical_industry}/reviews/${film.slug}/`}>Read our verdict</a>
+          <a href={`/${film.canonical_industry}/reviews/${film.slug}/`}>{film.bollymeter ? "Read our verdict" : "Film page"}</a>
           <a href={`/${film.canonical_industry}/upcoming/${film.slug}/`}>Pre-release buildup</a>
           <a href="/box-office/">Latest verified weekly board</a>
           <a href={`/${film.canonical_industry}/`}>Back to {deskLabel}</a>

@@ -8,6 +8,8 @@
 import fs from "node:fs";
 import path from "node:path";
 import { titlePage } from "../lib/availability-core.mjs";
+import { BLANK_POSTERS } from "../lib/blank-posters.mjs";
+import { tidyBlurb } from "../lib/blurb.mjs";
 
 const siteRoot = process.cwd();
 const repoRoot = path.resolve(siteRoot, "..");
@@ -148,7 +150,7 @@ for (const f of listJson(path.join(dataDir, "series"))) {
   // gather a capped slice of grounded episode prose (names + plot beats) for recall
   const episodeProse = (head?.episode_reviews || [])
     .slice(0, 5)
-    .map((er) => [er.the_moment, er.spoiler_free].filter(Boolean).join(" "))
+    .map((er) => [er.the_moment, tidyBlurb(er.spoiler_free)].filter(Boolean).join(" "))
     .join(" ")
     .slice(0, 1200);
 
@@ -166,7 +168,7 @@ for (const f of listJson(path.join(dataDir, "series"))) {
     sn: clip(val(head?.review_body), 260),
     y: head?.year || null,
     e: endingSlugs.has(d.slug),
-    pp: hasRealPoster(d.poster?.src),
+    pp: hasRealPoster(d.poster?.src) && !BLANK_POSTERS.has(d.slug),
     wtw: `/series/${d.slug}/where-to-watch/`,
     ih: indiaHomeFor(d.slug),
     kw: buildKw({

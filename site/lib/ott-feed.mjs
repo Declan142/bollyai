@@ -5,6 +5,12 @@ const dayMs = 86_400_000;
 const indiaDay = new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Kolkata" });
 // One service, one hub page: "HBO Max" rows belong on /ott/max/, where /ott/hbo-max/ redirects.
 export const canonicalPlatform = (name) => (Object.hasOwn(publishers.aliases, name) ? publishers.aliases[name] : name);
+// The one name readers see for a service. The page address and file keys keep the canonical name.
+const VISIBLE_NAMES = { Max: "HBO Max" };
+export const serviceName = (name) => {
+  const canonical = canonicalPlatform(name);
+  return Object.hasOwn(VISIBLE_NAMES, canonical) ? VISIBLE_NAMES[canonical] : canonical;
+};
 const belongsTo = (host, domain) => host === domain || host.endsWith(`.${domain}`);
 
 function isoDay(value) {

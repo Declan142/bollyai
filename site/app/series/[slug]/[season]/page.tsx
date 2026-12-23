@@ -5,6 +5,7 @@ import { CriticConsensus } from "../../../../components/CriticConsensus";
 import { DateModified } from "../../../../components/DateModified";
 import { DeskTint } from "../../../../components/DeskTint";
 import { JsonLd } from "../../../../components/JsonLd";
+import { PosterImage } from "../../../../components/PosterImage";
 import { SeasonVerdict } from "../../../../components/SeasonVerdict";
 import { formatDate } from "../../../../lib/data";
 import { getDna, seasonDna } from "../../../../lib/dna";
@@ -69,7 +70,7 @@ export default async function SeasonPage(props: { params: Promise<{ slug: string
 
       <section className="film-hero" data-desk={series.canonical_industry}>
         <div className="poster-frame">
-          <img src={series.poster.src} alt={series.poster.alt} width="342" height="513" fetchPriority="high" loading="eager" />
+          <PosterImage src={series.poster.src} alt={series.poster.alt} width="342" height="513" fetchPriority="high" loading="eager" />
         </div>
         <div className="film-hero__copy">
           <p className="eyebrow">

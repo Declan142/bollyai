@@ -3,7 +3,7 @@ import { BollyMeter } from "../../../../components/BollyMeter";
 import { DeskTint } from "../../../../components/DeskTint";
 import { FilmHero } from "../../../../components/FilmHero";
 import { JsonLd } from "../../../../components/JsonLd";
-import { getAllFilms, getFilm } from "../../../../lib/data";
+import { filmFactLine, getAllFilms, getFilm } from "../../../../lib/data";
 import { getDesk } from "../../../../lib/desks";
 import { breadcrumbJsonLd, reviewJsonLd } from "../../../../lib/jsonld";
 import { pageSeo } from "../../../../lib/seo";
@@ -69,36 +69,48 @@ export default async function ReviewPage(props: { params: Promise<{ desk: string
         eyebrow="Review"
         answer={
           film.bollymeter
-            ? `${film.title.value} is a BollyAI ${film.bollymeter.score.toFixed(1)}/10 with a ${film.verdict.ladder_rung ?? "still-tracking"} trade verdict. The score is a craft number, not a box-office cheer chant.`
+            ? `${film.title.value} is a BollyAI ${film.bollymeter.score.toFixed(1)}/10${
+                film.verdict.ladder_rung ? ` with a ${film.verdict.ladder_rung} trade verdict` : film.status === "live" ? " with a still-tracking trade verdict" : ""
+              }. The score is a craft number, not a box-office cheer chant.`
             : film.status !== "live"
-            ? `BollyAI has not scored ${film.title.value} yet, and its trade verdict is open.`
+            ? `${filmFactLine(film)} BollyAI has not scored it.`
             : `${film.title.value} is still in its run. BollyAI is reading the room before scoring it, and the trade verdict stays open until the run ends.`
         }
       />
       <section className="content-sections">
-        <section className="panel">
-          <h2>What BollyAI Thinks</h2>
-          <p>
-            BollyAI hasn&apos;t watched this. BollyAI has read everyone who has, then weighed public reception,
-            critic consensus, and the trade run separately. The verdict says what the money did; the BollyMeter says
-            how the film plays as cinema.
-          </p>
-          {film.bollymeter ? (
-            <BollyMeter score={film.bollymeter.score} basis={film.bollymeter.basis} />
-          ) : (
-            <p className="answer-block">No BollyMeter score yet.</p>
-          )}
-        </section>
-        <section className="panel">
-          <h2>Source-Led Verdict</h2>
-          <p>{film.logline}</p>
-          <p>
-            Budget: <strong>undisclosed</strong>. BollyAI only renders budgets with a cited first-party source, so
-            speculative budget chatter stays off the page.
-          </p>
-        </section>
+        {film.bollymeter ? (
+          <>
+            <section className="panel">
+              <h2>What BollyAI Thinks</h2>
+              <p>
+                BollyAI hasn&apos;t watched this. BollyAI has read everyone who has, then weighed public reception,
+                critic consensus, and the trade run separately. The verdict says what the money did; the BollyMeter
+                says how the film plays as cinema.
+              </p>
+              <BollyMeter score={film.bollymeter.score} basis={film.bollymeter.basis} />
+            </section>
+            <section className="panel">
+              <h2>About the Film</h2>
+              <p>{film.logline}</p>
+            </section>
+          </>
+        ) : (
+          <>
+            <section className="panel">
+              <h2>About the Film</h2>
+              <p>{film.logline}</p>
+            </section>
+            <section className="panel">
+              <h2>Why There Is No Score</h2>
+              <p>
+                BollyAI prints a BollyMeter score only with a cited basis from published reviews. There is none on file
+                for {film.title.value}, so this page gives facts and no opinion.
+              </p>
+            </section>
+          </>
+        )}
         <nav className="mesh-links" aria-label="Film page links">
-          <a href={`/${film.canonical_industry}/box-office/${film.slug}/`}>Live box-office tracker</a>
+          <a href={`/${film.canonical_industry}/box-office/${film.slug}/`}>{film.status === "live" ? "Live box-office tracker" : "Box-office page"}</a>
           <a href={`/${film.canonical_industry}/upcoming/${film.slug}/`}>Pre-release buildup</a>
           <a href="/box-office/">Latest verified weekly board</a>
           <a href={`/${film.canonical_industry}/`}>Back to {deskLabel}</a>

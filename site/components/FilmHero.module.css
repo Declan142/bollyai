@@ -259,6 +259,48 @@
     inset 0 -40px 60px -30px var(--bg-deep);
 }
 
+/* No picture on file: the facts take the art column and are set as a one-sheet. */
+.sheet {
+  justify-self: end;
+  align-self: end;
+  width: 100%;
+  max-width: 19rem;
+  margin: 0;
+  padding: 0.4rem 1.4rem;
+  border: 1px solid var(--border-hair);
+  border-top: 3px solid var(--accent);
+  border-radius: 0 0 0.7rem 0.7rem;
+  background: linear-gradient(160deg, var(--surface-2), var(--bg-deep) 82%);
+  box-shadow: var(--shadow-poster);
+}
+
+.sheet > div {
+  padding: 0.95rem 0;
+}
+
+.sheet > div + div {
+  border-top: 1px solid var(--border-hair);
+}
+
+.sheet dt {
+  color: var(--text-dim);
+  font-size: 0.85rem;
+}
+
+.sheet dd {
+  margin: 0.15rem 0 0;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  line-height: 1.15;
+  color: var(--text);
+}
+
+.sheet .sheetNote {
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  color: var(--text-dim);
+}
+
 .stamp {
   position: absolute;
   bottom: -0.7rem;
@@ -273,6 +315,10 @@
   .art {
     order: -1;
     justify-self: start;
+  }
+  .sheet {
+    justify-self: stretch;
+    max-width: none;
   }
   .date {
     display: none;

@@ -1,4 +1,4 @@
-import type { OttRelease } from "../lib/ott-feed.mjs";
+import { serviceName, type OttRelease } from "../lib/ott-feed.mjs";
 import styles from "./OttCalendarBoard.module.css";
 
 function fmt(iso: string, options: Intl.DateTimeFormatOptions): string {
@@ -53,7 +53,7 @@ export function OttCalendarBoard({ entries, catalogueLinks }: { entries: OttRele
                     </div>
                   </div>
                   <div className={styles.tags}>
-                    <span className={`${styles.tag} ${styles.platform}`}>{row.platform}</span>
+                    <span className={`${styles.tag} ${styles.platform}`}>{serviceName(row.platform)}</span>
                     <span className={styles.tag}>{row.type === "film" ? "Film" : "Series"}</span>
                   </div>
                 </article>

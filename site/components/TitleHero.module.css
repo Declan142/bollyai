@@ -266,6 +266,10 @@
     order: -1;
     justify-self: start;
   }
+  /* The type poster only repeats the title, so a phone goes straight to the heading. */
+  .artType {
+    display: none;
+  }
   .date {
     display: none;
   }

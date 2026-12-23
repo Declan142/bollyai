@@ -6,6 +6,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { loadBoxOfficeBoard } from "../lib/boxoffice-schema.mjs";
+import { BLANK_POSTERS } from "../lib/blank-posters.mjs";
 import { canonicalPlatform } from "../lib/ott-feed.mjs";
 
 const siteRoot = process.cwd();
@@ -195,7 +196,7 @@ for (const f of films) {
   imgRows.push({ page: `${SITE}/${f.canonical_industry}/reviews/${f.slug}/`, img: `${SITE}${f.poster.src}`, title: val(f.title) });
 }
 for (const s of series) {
-  if (!usablePoster(s.poster?.src)) continue;
+  if (!usablePoster(s.poster?.src) || BLANK_POSTERS.has(s.slug)) continue;
   imgRows.push({ page: `${SITE}/series/${s.slug}/`, img: `${SITE}${s.poster.src}`, title: `${val(s.title)} poster` });
 }
 const imageXml =

@@ -8,7 +8,6 @@ import {
   getAllSeries,
   getSeries,
   peakSeason,
-  latestSeason,
   languageLine,
   languageName,
   totalEpisodes,
@@ -82,7 +81,6 @@ export default async function WhereToWatchPage(props: { params: Promise<{ slug: 
   const net = originalNetwork(series);
   const facts = seasonFacts(series);
   const peak = peakSeason(series);
-  const latest = latestSeason(series);
   const eps = totalEpisodes(series);
   const faq = whereToWatchFaq(series);
   const faqLd = seriesFaqJsonLd(faq);
@@ -146,10 +144,11 @@ export default async function WhereToWatchPage(props: { params: Promise<{ slug: 
               </>
             )}
             {peak?.verdict
-              ? ` BollyAI verdict: ${peak.verdict}${peak.bollymeter ? `, BollyMeter ${peak.bollymeter.score.toFixed(1)}/10` : ""}.`
+              ? ` BollyAI verdict: ${peak.verdict}${peak.bollymeter ? `, BollyMeter ${peak.bollymeter.score.toFixed(1)}/10` : ""}${peak.bollymeter && series.seasons.length > 1 ? `, from Season ${peak.number}, its top-scored season` : ""}.`
               : " Verdict still tracking."}
           </p>
-          {latest && <SeasonVerdict rung={latest.verdict} />}
+          {/* Same season as the answer above, so the page never gives two verdicts. */}
+          {peak && <SeasonVerdict rung={peak.verdict} />}
           <DateModified value={modified} />
         </div>
       </section>

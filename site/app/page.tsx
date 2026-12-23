@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { DateModified } from "../components/DateModified";
 import { JsonLd } from "../components/JsonLd";
+import { serviceName } from "../lib/ott-feed.mjs";
 import { PosterImage } from "../components/PosterImage";
 import {
   catalogueStats,
@@ -115,7 +116,7 @@ function ReleaseCard({ item }: { item: OttCalItem }) {
   const label = `${day} ${month} ${year}`;
 
   return (
-    <a className={styles.releaseCard} href={href} aria-label={`${item.title}, ${item.platform}, release date announced for ${label}`}>
+    <a className={styles.releaseCard} href={href} aria-label={`${item.title}, ${serviceName(item.platform)}, release date announced for ${label}`}>
       <span className={styles.releaseVisual}>
         {item.poster ? (
           <PosterImage
@@ -139,7 +140,7 @@ function ReleaseCard({ item }: { item: OttCalItem }) {
       <span className={styles.releaseBody}>
         <span className={styles.releaseMeta}>{label} · {item.kind}</span>
         <strong>{item.title}</strong>
-        <span className={styles.releasePlatform}>{item.platform}</span>
+        <span className={styles.releasePlatform}>{serviceName(item.platform)}</span>
       </span>
       <span className={styles.releaseArrow} aria-hidden="true">→</span>
     </a>

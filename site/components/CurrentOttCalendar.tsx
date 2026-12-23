@@ -1,12 +1,13 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { newerOttEdition, OTT_FEED_URL, type OttEdition } from "../lib/ott-feed.mjs";
+import { newerOttEdition, OTT_FEED_URL, serviceName, type OttEdition } from "../lib/ott-feed.mjs";
 import { SectionHero } from "./SectionHero";
 import { JsonLd } from "./JsonLd";
 import { OttCalendarBoard } from "./OttCalendarBoard";
 
 const compactDate = new Intl.DateTimeFormat("en-GB", { month: "short", day: "numeric", year: "numeric", timeZone: "Asia/Kolkata" });
+const statDate = new Intl.DateTimeFormat("en-GB", { month: "short", day: "numeric", timeZone: "Asia/Kolkata" });
 const editionDate = new Intl.DateTimeFormat("en-GB", { month: "long", day: "numeric", year: "numeric", timeZone: "Asia/Kolkata" });
 
 export function CurrentOttCalendar({ published, catalogueLinks }: {
@@ -42,8 +43,11 @@ export function CurrentOttCalendar({ published, catalogueLinks }: {
     };
   }, [published]);
 
-  const range = compactDate.formatRange(new Date(calendar.window.start), new Date(calendar.window.end)).replace(/\s*[\u2013\u2014]\s*/g, " to ");
-  const platforms = new Set(calendar.entries.map((row) => row.platform)).size;
+  const [start, end] = [new Date(calendar.window.start), new Date(calendar.window.end)];
+  const range = compactDate.formatRange(start, end).replace(/\s*[\u2013\u2014]\s*/g, " to ");
+  // formatRange adds both years across New Year, which breaks the stat row; the month headings carry the year.
+  const shortRange = `${statDate.format(start)} to ${statDate.format(end)}`;
+  const platforms = new Set(calendar.entries.map((row) => serviceName(row.platform))).size;
   return (
     <>
       <JsonLd data={{
@@ -61,7 +65,7 @@ export function CurrentOttCalendar({ published, catalogueLinks }: {
         stats={[
           { value: String(calendar.entries.length), label: calendar.entries.length === 1 ? "Verified release" : "Verified releases" },
           { value: String(platforms), label: platforms === 1 ? "Platform" : "Platforms" },
-          { value: range, label: "Calendar window" }
+          { value: shortRange, label: "Calendar window" }
         ]}
       >
         <p className="date-modified">

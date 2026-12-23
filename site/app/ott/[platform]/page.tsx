@@ -2,8 +2,9 @@ import { notFound } from "next/navigation";
 import { AnswerBlock } from "../../../components/AnswerBlock";
 import { DateModified } from "../../../components/DateModified";
 import { JsonLd } from "../../../components/JsonLd";
-import { canonicalPlatform } from "../../../lib/ott-feed.mjs";
+import { canonicalPlatform, serviceName } from "../../../lib/ott-feed.mjs";
 import { formatDate, getOttCalendar, getOttPlatforms, platformSlug } from "../../../lib/data";
+import { languageName } from "../../../lib/series";
 import { pageSeo } from "../../../lib/seo";
 
 export const dynamicParams = false;
@@ -33,9 +34,10 @@ export default async function OttPlatformPage(props: { params: Promise<{ platfor
 
   const entries = calendar.entries.filter((entry) => canonicalPlatform(entry.platform) === platform);
   const latest = entries.map((entry) => entry.fetched_at).sort().at(-1) ?? calendar.generated_at;
-  const answer = `BollyAI is tracking ${entries.length} attributed ${platform} OTT announcement${
-    entries.length === 1 ? "" : "s"
-  } in the next-four-weeks calendar.`;
+  const service = serviceName(platform);
+  const answer = entries.length
+    ? `${entries.length} ${service} release${entries.length === 1 ? "" : "s"} on the BollyAI calendar. Open the announcement to check the release region.`
+    : `No dated ${service} release is on the BollyAI calendar right now. A date appears once the platform announces it or two trade publications report it.`;
 
   return (
     <main className="page-shell" data-desk="streaming">
@@ -43,7 +45,7 @@ export default async function OttPlatformPage(props: { params: Promise<{ platfor
         data={{
           "@context": "https://schema.org",
           "@type": "CollectionPage",
-          name: `${platform} OTT releases on BollyAI`,
+          name: `${service} OTT releases on BollyAI`,
           mainEntity: entries.map((entry) => ({
             "@type": entry.type === "film" ? "Movie" : "TVSeries",
             name: entry.title,
@@ -53,7 +55,7 @@ export default async function OttPlatformPage(props: { params: Promise<{ platfor
       />
       <section className="section-head">
         <p className="eyebrow">Streaming desk</p>
-        <h1>{platform}</h1>
+        <h1>{service}</h1>
         <AnswerBlock>{answer}</AnswerBlock>
         <DateModified value={latest} />
       </section>
@@ -63,8 +65,8 @@ export default async function OttPlatformPage(props: { params: Promise<{ platfor
           <article className="calendar-row" data-desk={entry.industry} key={`${entry.qid}-${entry.release_date}`}>
             <time dateTime={entry.release_date}>{formatDate(entry.release_date)}</time>
             <strong>{entry.title}</strong>
-            <span className="pill">{entry.language.toUpperCase()}</span>
-            <span className="pill">{entry.source_type}</span>
+            <span className="pill">{languageName(entry.language)}</span>
+            <span className="pill">{entry.type === "film" ? "Film" : "Series"}</span>
             <span className="source-line">
               {entry.sources.length > 1 ? "Sources: " : "Source: "}
               {entry.sources.map((source, index) => (
@@ -77,6 +79,9 @@ export default async function OttPlatformPage(props: { params: Promise<{ platfor
           </article>
         ))}
       </section>
+      <nav className="mesh-links" aria-label="More release dates">
+        <a href="/ott/calendar/">Full streaming calendar</a>
+      </nav>
     </main>
   );
 }

@@ -10,6 +10,7 @@ import {
   getOttCalendarWeek
 } from "../../../../../lib/data";
 import type { OttCalendarEntry, SourceRef } from "../../../../../lib/data";
+import { serviceName } from "../../../../../lib/ott-feed.mjs";
 import { pageSeo } from "../../../../../lib/seo";
 
 const siteUrl = "https://bollyai.in";
@@ -85,7 +86,7 @@ export default async function OttCalendarArchivePage(props: { params: Promise<{ 
         {page.entries.length > 0 ? (
           <div className="calendar-list">
             {page.entries.map((entry) => (
-              <CalendarRow entry={entry} key={`${entry.id}-${entry.platform}-${entry.release_date}`} />
+              <CalendarRow entry={entry} key={`${entry.id}-${serviceName(entry.platform)}-${entry.release_date}`} />
             ))}
           </div>
         ) : (
@@ -115,7 +116,7 @@ function CalendarRow({ entry }: { entry: OttCalendarEntry }) {
       <div className="calendar-row__main">
         <strong>{title}</strong>
         <span>
-          {entry.type === "film" ? "Film" : "Series"} on {entry.platform}
+          {entry.type === "film" ? "Film" : "Series"} on {serviceName(entry.platform)}
         </span>
         <p className="calendar-row__verdict">{entry.verdict_line}</p>
       </div>

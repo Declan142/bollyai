@@ -17,9 +17,11 @@ test("an unscored film never leads over a scored one", () => {
   assert.equal(lead(film("big", null, { box_office: gross }), scored), "scored");
 });
 
-test("between scored films a live run leads, then the newest edit", () => {
+test("between scored films a live run leads, then the newest release, then the newest edit", () => {
   assert.equal(lead(film("old", 8), film("live", 5, { status: "live" })), "live");
   assert.equal(lead(film("old", 8), film("new", 5, { date_modified: "2026-12-24T00:00:00+05:30" })), "new");
+  const out = (value) => ({ release_date: { value } });
+  assert.equal(lead(film("edited", 8, { ...out("2024-07-26"), date_modified: "2026-12-24T00:00:00+05:30" }), film("released", 5, out("2026-05-22"))), "released");
 });
 
 test("the committed catalogue leads with a scored film", () => {

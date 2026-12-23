@@ -4,6 +4,8 @@ import type { DeskSlug } from "./desks";
 import type { Confidence, SourceValue } from "./data";
 import { indiaAnswer, indiaPage, seasonFacts } from "./availability";
 import { platformTokens } from "./availability-core.mjs";
+import { BLANK_POSTERS } from "./blank-posters.mjs";
+import { stripMarks, tidyBlurb } from "./blurb.mjs";
 
 // OTT verdict ladder (Seat 05 series/OTT variant): 5 rungs, craft + word-of-mouth, not box office.
 export const OTT_RUNGS = ["DISASTER DROP", "SKIP", "ONE-TIME WATCH", "WORTH-IT", "MUST-WATCH"] as const;
@@ -143,13 +145,32 @@ function resolvePoster(series: Series): Series {
   const src = series.poster?.src;
   // poster is null/missing (not yet harvested) - hand back a FULL fallback object so
   // downstream consumers that read poster.src unguarded never hit a null.
-  if (!src) {
+  if (!src || BLANK_POSTERS.has(series.slug)) {
     return { ...series, poster: { src: SERIES_POSTER_FALLBACK, alt: `${series.title.value} poster`, attribution: "" } };
   }
   if (!src.startsWith("/")) return series;
   const onDisk = path.join(publicDir, src.replace(/^\//, ""));
   if (fs.existsSync(onDisk)) return attachPosterVariants(series);
   return { ...series, poster: { ...series.poster, src: SERIES_POSTER_FALLBACK } };
+}
+
+// Blurbs show on the show, season, episode and home pages, and in the page data for search engines,
+// so they are tidied once here (lib/blurb.mjs) and not in each page.
+function tidyEpisodes(series: Series): Series {
+  return {
+    ...series,
+    seasons: series.seasons.map((season) =>
+      season.episode_reviews
+        ? { ...season, episode_reviews: season.episode_reviews.map((ep) => ({
+              ...ep,
+              spoiler_free: tidyBlurb(ep.spoiler_free),
+              the_moment: ep.the_moment && tidyBlurb(ep.the_moment),
+              verdict: ep.verdict && { ...ep.verdict, one_liner: stripMarks(ep.verdict.one_liner) }
+            }))
+          }
+        : season
+    )
+  };
 }
 
 // Module-level memo: in a static export this is read once per build process
@@ -166,6 +187,7 @@ export function getAllSeries(): Series[] {
     .filter((f) => f.endsWith(".json"))
     .map((f) => JSON.parse(fs.readFileSync(path.join(seriesDir, f), "utf8")) as Series)
     .map(resolvePoster)
+    .map(tidyEpisodes)
     .sort((a, b) => b.date_modified.localeCompare(a.date_modified));
   return _allSeries;
 }

@@ -1,10 +1,12 @@
 import { notFound } from "next/navigation";
 import { AnswerBlock } from "../../components/AnswerBlock";
+import { BollyMeterDial } from "../../components/BollyMeterDial";
 import { DateModified } from "../../components/DateModified";
 import { DeskTint } from "../../components/DeskTint";
 import { FilmCard } from "../../components/FilmCard";
+import { isPosterless } from "../../components/PosterImage";
 import { DESK_SLUGS, getDesk } from "../../lib/desks";
-import { getFilmsByDesk, getLatestModified } from "../../lib/data";
+import { filmHome, formatDate, getFilmsByDesk, getLatestModified } from "../../lib/data";
 import { pageSeo } from "../../lib/seo";
 
 export const dynamicParams = false;
@@ -31,7 +33,7 @@ export default async function DeskHub(props: { params: Promise<{ desk: string }>
   }
 
   const films = getFilmsByDesk(params.desk);
-  const lead = films[0];
+  const [lead, ...rest] = films;
 
   return (
     <DeskTint desk={desk.slug} className="page-shell">
@@ -43,24 +45,48 @@ export default async function DeskHub(props: { params: Promise<{ desk: string }>
       </section>
 
       {lead ? (
-        <section className="hub-layout">
-          <a className="marquee-panel" href={`/${lead.canonical_industry}/reviews/${lead.slug}/`}>
-            <img src={lead.poster.src} alt={lead.poster.alt} width="342" height="513" fetchPriority="high" loading="eager" />
+        <>
+          <a
+            className={isPosterless(lead.poster.src) ? "marquee-panel marquee-panel--type" : "marquee-panel"}
+            href={`/${lead.canonical_industry}/reviews/${lead.slug}/`}
+          >
+            {!isPosterless(lead.poster.src) && (
+              <img src={lead.poster.src} alt={lead.poster.alt} width="342" height="513" fetchPriority="high" loading="eager" />
+            )}
             <span className="marquee-panel__copy">
-              <span className="eyebrow">Lead verdict</span>
               <h2>{lead.title.value}</h2>
-              <span className="answer-block">
-                {lead.verdict.ladder_rung ? `${lead.verdict.ladder_rung} trade verdict` : "Tracking, verdict open"}
-                {lead.bollymeter ? `, BollyMeter ${lead.bollymeter.score.toFixed(1)}/10.` : ". Review reading the room."}
+              <span className="film-card__meta">
+                {formatDate(lead.release_date.value)}
+                {filmHome(lead) ? `, streams on ${filmHome(lead)}` : ""}
               </span>
+              <span className="marquee-panel__line">{lead.logline}</span>
+              {lead.verdict.ladder_rung && <span className="pill">{lead.verdict.ladder_rung}</span>}
             </span>
+            {lead.bollymeter && (
+              <span className="marquee-panel__score">
+                <BollyMeterDial score={lead.bollymeter.score} size="hero" />
+              </span>
+            )}
           </a>
-          <div className="rail">
-            {films.map((film) => (
-              <FilmCard key={film.slug} film={film} type="box-office" />
-            ))}
-          </div>
-        </section>
+          {[
+            { heading: "Scored films", list: rest.filter((film) => film.bollymeter) },
+            { heading: "No score yet", list: rest.filter((film) => !film.bollymeter) }
+          ].map(({ heading, list }) =>
+            list.length > 0 ? (
+              <section className="desk-films" key={heading}>
+                <h2>{heading}</h2>
+                <div className="film-grid">
+                  {list.map((film) => (
+                    <FilmCard key={film.slug} film={film} type="box-office" />
+                  ))}
+                </div>
+              </section>
+            ) : null
+          )}
+          {films.some((film) => filmHome(film)) && (
+            <p className="desk-films__note">Streaming services listed here are not India-specific.</p>
+          )}
+        </>
       ) : (
         <section className="panel">
           <h2>Desk warming up</h2>
