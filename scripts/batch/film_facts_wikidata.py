@@ -27,6 +27,12 @@ CAST_SHOWN = 6
 CONTESTED = {
     "Q40083273": "A Minecraft Movie: Wikidata 5 April 2025, Wikipedia 4 April 2025",
     "Q122741016": "Hamnet: Wikidata 27 November 2025, Wikipedia 26 November 2025",
+    "Q124393045": "Frankenstein: Wikidata 7 November 2025 (Netflix), Wikipedia 17 October 2025 (cinemas)",
+}
+# The studio's own page beats Wikidata, which has a later US day for both (pages read 24 Dec 2026).
+STUDIO = {
+    "Q125975336": ("2026-02-06", "https://a24films.com/films/pillion", "2026-12-24T04:12:00+05:30"),
+    "Q125971387": ("2025-10-24", "https://www.focusfeatures.com/bugonia", "2026-12-24T04:12:00+05:30"),
 }
 
 
@@ -95,9 +101,12 @@ def main() -> None:
         qid = film["qid"]["value"]
         entity, at = raw["films"][qid], raw["fetched_at"]
         value, place = (None, None) if qid in CONTESTED else release(entity)
+        source, read_at = f"https://www.wikidata.org/wiki/{qid}#P577", at
+        if qid in STUDIO:
+            (value, source, read_at), place = STUDIO[qid], "US"
         before = film["release_date"].get("value")
-        film["release_date"] = {"value": value, "place": place, "source": f"https://www.wikidata.org/wiki/{qid}#P577",
-                                "fetched_at": at, "confidence": "verified" if value else "unverified"}
+        film["release_date"] = {"value": value, "place": place, "source": source, "fetched_at": read_at,
+                                "confidence": "verified" if value else "unverified"}
         film["credits"] = {
             "source": "wikidata", "source_url": f"https://www.wikidata.org/wiki/{qid}", "fetched_at": at,
             "director": [n for n in map(name, ids(entity, "P57")) if n],
