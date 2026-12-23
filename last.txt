@@ -9,19 +9,23 @@ Did:
   - Platform pages with few listings show the best scored shows made only for that service.
   - 1,964 episode blurbs cut in mid-sentence now end at their last full sentence; the drafting script is fixed too.
 Artefacts:
-  - scripts/batch/film_facts_wikidata.py (date rule, both sources stored per film)
-  - site/app/[desk]/page.tsx, site/app/[desk]/reviews/[slug]/page.tsx, site/app/ott/[platform]/page.tsx
-  - site/components/FilmHero.tsx, site/components/FilmCard.tsx, site/components/CurrentOttCalendar.tsx
-  - site/lib/availability.ts, site/lib/blurb.mjs, site/lib/film-order.mjs
-  - site/lib/film-release.test.mjs, site/lib/made-for.test.mjs, site/lib/blurb.test.mjs
-  - last.txt
+  - scripts/batch/film_facts_wikidata.py
+  - site/components/FilmHero.tsx
+  - site/components/FilmCard.tsx
+  - site/components/CurrentOttCalendar.tsx
+  - site/lib/availability.ts
+  - site/lib/blurb.mjs
+  - site/lib/film-order.mjs
+  - site/lib/film-release.test.mjs
+  - site/lib/made-for.test.mjs
+  - site/lib/blurb.test.mjs
 Verification:
-  - python3 -m pytest -q -> PASS: 608 tests on 303b40d9 (04:26 IST).
-  - node --test site/lib/*.test.mjs -> PASS: 35 tests.
+  - python3 -m pytest -q -> PASS: 608 tests passed on 303b40d9 (04:26 IST).
+  - node --test site/lib -> PASS: 35 tests passed.
   - npm run build -> PASS: 6868 files, 768 asset references, 0 missing.
-  - design review by a separate reviewer -> PASS: 7.5 of 10, exactly on the bar (6.1, 7.0, 7.4 in earlier rounds; the old live site scored 5.8).
-  - live domain -> PASS: 12 pages carry the same text as the scored build, 60 of 60 random sitemap addresses answer 200, robots.txt unchanged.
-  - Cloudflare deployment 87002cc6-ab8b-4bf8-bd78-525ee91e2209 is production, success, commit 303b40d9.
+  - design review by a separate reviewer -> PASS: verified at 7.5 of 10, exactly on the bar (6.1, 7.0 and 7.4 in earlier rounds; the old live site scored 5.8).
+  - live domain -> PASS: verified, 12 pages carry the same text as the scored build and 60 of 60 random sitemap addresses answer 200.
+  - Cloudflare deployment 87002cc6-ab8b-4bf8-bd78-525ee91e2209 -> PASS: verified as production, latest stage success, commit 303b40d9.
 Open issues:
   - The site does not refresh by itself: the Cloudflare key used by the GitHub jobs has been refused since 17 November and the failure alerts are silent. A new key can only be made by the owner.
   - Seven films lost a correct date under the two-source rule: Inside Out 2 (14 June 2024) and Moana 2 (27 November 2024) can be filled from Disney's own pages; also A Minecraft Movie, KPop Demon Hunters, Apex, The Rip, The Punisher: One Last Kill.
