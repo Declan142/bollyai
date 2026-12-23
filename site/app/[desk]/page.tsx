@@ -57,7 +57,7 @@ export default async function DeskHub(props: { params: Promise<{ desk: string }>
               <h2>{lead.title.value}</h2>
               <span className="film-card__meta">
                 {formatDate(lead.release_date.value)}
-                {filmHome(lead) ? `, streams on ${filmHome(lead)}` : ""}
+                {filmHome(lead) ? `, streams on ${filmHome(lead)} (not India-specific)` : ""}
               </span>
               <span className="marquee-panel__line">{lead.logline}</span>
               {lead.verdict.ladder_rung && <span className="pill">{lead.verdict.ladder_rung}</span>}
@@ -75,6 +75,9 @@ export default async function DeskHub(props: { params: Promise<{ desk: string }>
             list.length > 0 ? (
               <section className="desk-films" key={heading}>
                 <h2>{heading}</h2>
+                {list.some((film) => filmHome(film)) && (
+                  <p className="desk-films__note">Streaming names are the global services and can differ in India.</p>
+                )}
                 <div className="film-grid">
                   {list.map((film) => (
                     <FilmCard key={film.slug} film={film} type="box-office" />
@@ -82,9 +85,6 @@ export default async function DeskHub(props: { params: Promise<{ desk: string }>
                 </div>
               </section>
             ) : null
-          )}
-          {films.some((film) => filmHome(film)) && (
-            <p className="desk-films__note">Streaming services listed here are not India-specific.</p>
           )}
         </>
       ) : (

@@ -1,5 +1,5 @@
 import { getDesk, type DeskSlug } from "./desks";
-import { formatCrore, getAllFilms, getFilm, getOttCalendar, type Film, type VerdictRung } from "./data";
+import { filmHome, formatCrore, getAllFilms, getFilm, getOttCalendar, type Film, type VerdictRung } from "./data";
 import {
   getAllSeries,
   getSeries,
@@ -40,7 +40,7 @@ function filmFigure(film: Film): string {
   if (net) return `${formatCrore(net)} India`;
   if (film.status === "live") return "In cinemas now";
   if (film.status === "upcoming") return "Releasing soon";
-  if (film.status === "ott") return film.ott?.platform?.value ?? "Now streaming";
+  if (film.status === "ott") return filmHome(film) ? `${filmHome(film)} (not India-specific)` : "Now streaming";
   return "Figures under verification";
 }
 

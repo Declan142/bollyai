@@ -360,7 +360,7 @@ p {
 }
 
 .desk-films__note {
-  margin: 28px 0 0;
+  margin: -8px 0 16px;
   color: var(--text-dim);
 }
 

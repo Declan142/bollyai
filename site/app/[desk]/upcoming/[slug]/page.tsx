@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import { DeskTint } from "../../../../components/DeskTint";
 import { FilmHero } from "../../../../components/FilmHero";
 import { JsonLd } from "../../../../components/JsonLd";
-import { formatDate, getAllFilms, getFilm } from "../../../../lib/data";
+import { filmHome, formatDate, getAllFilms, getFilm } from "../../../../lib/data";
 import { getDesk } from "../../../../lib/desks";
 import { breadcrumbJsonLd } from "../../../../lib/jsonld";
 import { pageSeo } from "../../../../lib/seo";
@@ -22,8 +22,8 @@ export async function generateMetadata(props: { params: Promise<{ desk: string; 
   if (!film) return {};
   const filmTitle = film.title.value;
   const title = `${filmTitle} Release Date, OTT & Pre-release Buzz`;
-  const ottPart = film.ott?.platform.value
-    ? `OTT: ${film.ott.platform.value}.`
+  const ottPart = filmHome(film)
+    ? `OTT: ${filmHome(film)} (not India-specific).`
     : "OTT date not confirmed yet.";
   const raw = `${filmTitle} release date, pre-release buildup, and ${ottPart} ${film.logline}`;
   const description = raw.slice(0, 158).replace(/\s+\S*$/, "");
@@ -66,7 +66,7 @@ export default async function UpcomingPage(props: { params: Promise<{ desk: stri
           <h2>Where To Watch</h2>
           <p>
             {film.ott?.platform.value
-              ? `${film.title.value} is listed for ${film.ott.platform.value} from a ${film.ott.source_type ?? "verified"} announcement. Source: ${film.ott.source_url ?? film.ott.platform.source} (not India-specific).`
+              ? `${film.title.value} is listed for ${filmHome(film)} from a ${film.ott.source_type ?? "verified"} announcement. Source: ${film.ott.source_url ?? film.ott.platform.source} (not India-specific).`
               : "OTT availability is not confirmed yet."}
           </p>
         </section>
