@@ -32,6 +32,39 @@ STUDIO = {
     "Q125975336": ("2026-02-06", "https://a24films.com/films/pillion", "2026-12-24T04:12:00+05:30"),
     "Q125971387": ("2025-10-24", "https://www.focusfeatures.com/bugonia", "2026-12-24T04:12:00+05:30"),
     "Q118996994": ("2026-07-10", "https://movies.disney.com/moana-2026", "2026-12-24T04:19:00+05:30"),
+    # Inside Out 2
+    "Q113877606": ("2024-06-14", "https://movies.disney.com/inside-out-2",
+                   "2026-12-24T05:04:00+05:30"),
+    # Moana 2
+    "Q124457266": ("2024-11-27", "https://movies.disney.com/moana-2",
+                   "2026-12-24T05:04:00+05:30"),
+    # Tron: Ares
+    "Q120237363": ("2025-10-10", "https://movies.disney.com/tron-ares",
+                   "2026-12-24T05:04:00+05:30"),
+    # Eternity
+    "Q126203157": ("2025-11-26", "https://a24films.com/films/eternity",
+                   "2026-12-24T05:04:00+05:30"),
+    # Hamnet
+    "Q122741016": ("2025-11-26", "https://www.focusfeatures.com/hamnet",
+                   "2026-12-24T05:04:00+05:30"),
+    # A Minecraft Movie
+    "Q40083273": ("2025-04-04", "https://www.warnerbros.com/movies/minecraft-movie",
+                   "2026-12-24T05:04:00+05:30"),
+    # Frankenstein, select theaters; on Netflix from 7 November
+    "Q124393045": ("2025-10-17", "https://www.netflix.com/tudum/features/new-fall-movies-on-netflix-2025",
+                   "2026-12-24T05:04:00+05:30"),
+    # KPop Demon Hunters
+    "Q130268157": ("2025-06-20", "https://www.netflix.com/tudum/articles/kpop-demon-hunters-release-date-cast-news",
+                   "2026-12-24T05:04:00+05:30"),
+    # The Rip
+    "Q131189949": ("2026-01-16", "https://www.netflix.com/tudum/articles/the-rip-first-look-photos-teaser",
+                   "2026-12-24T05:04:00+05:30"),
+    # Apex
+    "Q132672651": ("2026-04-24", "https://www.netflix.com/tudum/articles/apex-charlize-theron-stunts",
+                   "2026-12-24T05:04:00+05:30"),
+    # The Punisher: One Last Kill
+    "Q135411818": ("2026-05-12", "https://www.marvel.com/articles/tv-shows/a-marvel-television-special-presentation-the-punisher-one-last-kill-may-12-teaser-poster",
+                   "2026-12-24T05:04:00+05:30"),
 }
 
 

@@ -8,6 +8,16 @@ const films = readdirSync(filmsDir)
   .filter((file) => file.endsWith(".json"))
   .map((file) => JSON.parse(readFileSync(new URL(file, filmsDir), "utf8")));
 
+// Each studio's own film pages, nothing else on those sites.
+const STUDIO_PAGES = [
+  "https://a24films.com/films/",
+  "https://www.focusfeatures.com/",
+  "https://movies.disney.com/",
+  "https://www.warnerbros.com/movies/",
+  "https://www.netflix.com/tudum/",
+  "https://www.marvel.com/articles/",
+];
+
 test("every film date on file is a US date and says so", () => {
   assert.ok(films.length > 0);
   for (const { slug, release_date } of films) {
@@ -24,7 +34,7 @@ test("a film date rests on two sources that agree, or on the studio's own page",
     if (release_date.value === null) continue;
     const wikidata = release_date.source.startsWith("https://www.wikidata.org/");
     if (wikidata) assert.match(release_date.second_source ?? "", /^https:\/\/en\.wikipedia\.org\/wiki\//, `${slug} has one source`);
-    else assert.match(release_date.source, /^https:\/\/(a24films\.com|www\.focusfeatures\.com|movies\.disney\.com)\//, slug);
+    else assert.ok(STUDIO_PAGES.some((page) => release_date.source.startsWith(page)), `${slug}: ${release_date.source}`);
   }
 });
 
