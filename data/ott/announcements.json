@@ -502,5 +502,266 @@
         "type": "press"
       }
     ]
+  },
+  {
+    "id": "series-the-wanted-man",
+    "title": "The Wanted Man",
+    "platform": "Apple TV+",
+    "date": "2027-01-06",
+    "language": "en",
+    "type": "series",
+    "industry": "streaming",
+    "origin": "apple-tv-press",
+    "sources": [
+      {
+        "name": "Apple TV India",
+        "url": "https://tv.apple.com/in/show/the-wanted-man/umc.cmc.4zu5puz6y7th7shv3kypuzhhm",
+        "type": "press"
+      },
+      {
+        "name": "Apple TV Press",
+        "url": "https://www.apple.com/tv-pr/originals/the-wanted-man/",
+        "type": "press"
+      }
+    ],
+    "fetched_at": "2026-12-23T19:01:16Z"
+  },
+  {
+    "id": "series-harry-potter-s1",
+    "qid": null,
+    "title": "Harry Potter and the Philosopher's Stone",
+    "slug": null,
+    "industry": "streaming",
+    "language": "en",
+    "type": "series",
+    "platform": "HBO Max",
+    "date": "2026-12-25",
+    "fetched_at": "2026-12-24T01:00:00+05:30",
+    "sources": [
+      {
+        "name": "Deadline",
+        "url": "https://deadline.com/2026/12/harry-potter-and-the-philosophers-stone-series-premiere-1237236642/",
+        "type": "trade"
+      },
+      {
+        "name": "Variety",
+        "url": "https://variety.com/2026/tv/global/harry-potter-hbo-release-dates-episodes-1236961724/",
+        "type": "trade"
+      }
+    ]
+  },
+  {
+    "id": "series-the-later-daters-s2",
+    "qid": null,
+    "title": "The Later Daters Season 2",
+    "slug": null,
+    "industry": "streaming",
+    "language": "en",
+    "type": "series",
+    "platform": "Netflix",
+    "date": "2026-12-30",
+    "fetched_at": "2026-12-24T01:00:00+05:30",
+    "sources": [
+      {
+        "name": "Netflix",
+        "url": "https://about.netflix.com/en/news/dead-week-what-to-watch-and-play",
+        "type": "press"
+      }
+    ]
+  },
+  {
+    "id": "series-the-twin",
+    "qid": null,
+    "title": "The Twin",
+    "slug": null,
+    "industry": "streaming",
+    "language": "en",
+    "type": "series",
+    "platform": "Netflix",
+    "date": "2027-01-01",
+    "fetched_at": "2026-12-24T01:00:00+05:30",
+    "sources": [
+      {
+        "name": "Netflix Tudum (not India-specific)",
+        "url": "https://www.netflix.com/tudum/articles/the-twin-release-date-cast-news",
+        "type": "press"
+      }
+    ]
+  },
+  {
+    "id": "series-mark-robers-schooled",
+    "qid": null,
+    "title": "Mark Rober's Schooled!",
+    "slug": null,
+    "industry": "streaming",
+    "language": "en",
+    "type": "series",
+    "platform": "Netflix",
+    "date": "2027-01-01",
+    "fetched_at": "2026-12-24T01:00:00+05:30",
+    "sources": [
+      {
+        "name": "Netflix",
+        "url": "https://about.netflix.com/en/news/dead-week-what-to-watch-and-play",
+        "type": "press"
+      }
+    ]
+  },
+  {
+    "id": "series-the-pitt-s3",
+    "qid": null,
+    "title": "The Pitt Season 3",
+    "slug": "the-pitt",
+    "industry": "streaming",
+    "language": "en",
+    "type": "series",
+    "platform": "HBO Max",
+    "date": "2027-01-07",
+    "fetched_at": "2026-12-24T01:00:00+05:30",
+    "sources": [
+      {
+        "name": "Deadline (US date)",
+        "url": "https://deadline.com/2026/11/the-pitt-season-3-premiere-date-1237233493/",
+        "type": "trade"
+      },
+      {
+        "name": "Variety (US date)",
+        "url": "https://au.variety.com/2026/tv/news/the-pitt-season-3-release-date-hbo-max-42924/",
+        "type": "trade"
+      }
+    ]
+  },
+  {
+    "id": "series-fallout-shelter-the-experiment",
+    "qid": null,
+    "title": "Fallout Shelter: The Experiment",
+    "slug": null,
+    "industry": "streaming",
+    "language": "en",
+    "type": "series",
+    "platform": "Prime Video",
+    "date": "2027-01-13",
+    "fetched_at": "2026-12-24T01:00:00+05:30",
+    "sources": [
+      {
+        "name": "Amazon",
+        "url": "https://www.aboutamazon.com/news/entertainment/fallout-shelter-competition-series-prime-video",
+        "type": "press"
+      }
+    ]
+  },
+  {
+    "id": "series-3-body-problem-s2",
+    "qid": null,
+    "title": "3 Body Problem Season 2",
+    "slug": "3-body-problem",
+    "industry": "streaming",
+    "language": "en",
+    "type": "series",
+    "platform": "Netflix",
+    "date": "2027-01-14",
+    "fetched_at": "2026-12-24T01:00:00+05:30",
+    "sources": [
+      {
+        "name": "Netflix Tudum (not India-specific)",
+        "url": "https://www.netflix.com/tudum/articles/3-body-problem-renewed",
+        "type": "press"
+      }
+    ]
+  },
+  {
+    "id": "series-grown-ups",
+    "qid": null,
+    "title": "Grown Ups",
+    "slug": null,
+    "industry": "streaming",
+    "language": "en",
+    "type": "series",
+    "platform": "Netflix",
+    "date": "2027-01-14",
+    "fetched_at": "2026-12-24T01:00:00+05:30",
+    "sources": [
+      {
+        "name": "Netflix Tudum (not India-specific)",
+        "url": "https://www.netflix.com/tudum/articles/grown-ups-series-release-date-cast-photos-news",
+        "type": "press"
+      }
+    ]
+  },
+  {
+    "id": "film-the-take",
+    "qid": null,
+    "title": "The Take",
+    "slug": null,
+    "industry": "streaming",
+    "language": "en",
+    "type": "film",
+    "platform": "Netflix",
+    "date": "2027-01-15",
+    "fetched_at": "2026-12-24T01:00:00+05:30",
+    "sources": [
+      {
+        "name": "Netflix Tudum (not India-specific)",
+        "url": "https://www.netflix.com/tudum/articles/the-take-release-date-cast-news",
+        "type": "press"
+      }
+    ]
+  },
+  {
+    "id": "series-ginny-and-georgia-s4",
+    "qid": null,
+    "title": "Ginny & Georgia Season 4",
+    "slug": null,
+    "industry": "streaming",
+    "language": "en",
+    "type": "series",
+    "platform": "Netflix",
+    "date": "2027-01-21",
+    "fetched_at": "2026-12-24T01:00:00+05:30",
+    "sources": [
+      {
+        "name": "Netflix Tudum (not India-specific)",
+        "url": "https://www.netflix.com/tudum/articles/ginny-and-georgia-season-4",
+        "type": "press"
+      }
+    ]
+  },
+  {
+    "id": "series-one-night-in-idaho-catching-a-killer",
+    "qid": null,
+    "title": "One Night in Idaho: Catching a Killer",
+    "slug": null,
+    "industry": "streaming",
+    "language": "en",
+    "type": "series",
+    "platform": "Prime Video",
+    "date": "2026-12-28",
+    "fetched_at": "2026-12-24T01:00:00+05:30",
+    "sources": [
+      {
+        "name": "Amazon (not India-specific)",
+        "url": "https://www.aboutamazon.com/news/entertainment/prime-video-december-films-shows-sports-2026",
+        "type": "press"
+      }
+    ]
+  },
+  {
+    "id": "series-the-are-murders-s2",
+    "qid": null,
+    "title": "The Åre Murders Season 2",
+    "slug": null,
+    "industry": "streaming",
+    "language": "sv",
+    "type": "series",
+    "platform": "Netflix",
+    "date": "2026-12-27",
+    "fetched_at": "2026-12-24T01:30:00+05:30",
+    "sources": [
+      {
+        "name": "Netflix",
+        "url": "https://about.netflix.com/en/news/netflix-reveals-premiere-date-for-season-2-of-swedish-crime-hit-the-are-murders",
+        "type": "press"
+      }
+    ]
   }
 ]

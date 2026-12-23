@@ -665,6 +665,8 @@ def select_series_season(series_doc: dict[str, Any], entry_title: str) -> dict[s
         for season in seasons:
             if season.get("number") == requested:
                 return season
+        # A new season with no page yet must not borrow the previous season's reception.
+        return None
     return sorted(seasons, key=lambda season: int(season.get("number") or 0), reverse=True)[0]
 
 
@@ -712,9 +714,16 @@ def neutral_calendar_line(*, content_type: str, language: str, platform: str, re
 def language_name(code: str) -> str:
     return {
         "bn": "Bengali",
+        "da": "Danish",
+        "de": "German",
         "en": "English",
+        "es": "Spanish",
+        "fr": "French",
         "hi": "Hindi",
+        "it": "Italian",
         "ml": "Malayalam",
+        "no": "Norwegian",
+        "sv": "Swedish",
         "ta": "Tamil",
         "te": "Telugu",
     }.get(code.lower(), code.upper())

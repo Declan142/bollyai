@@ -1,0 +1,410 @@
+{
+  "_provenance": {
+    "refresh": {
+      "added": 0,
+      "at": "2026-12-23T19:33:03Z",
+      "fetched": 0,
+      "mode": "no-fetch",
+      "updated": 0
+    },
+    "source": "official_announcements",
+    "verification_rule": "official source or two distinct trade sources"
+  },
+  "entries": [
+    {
+      "_status": "verified",
+      "confidence": "verified",
+      "fetched_at": "2026-12-01T09:00:00+05:30",
+      "id": "film-the-further-mis-adventures-of-cliff-booth",
+      "industry": {
+        "confidence": "verified",
+        "fetched_at": "2026-12-01T09:00:00+05:30",
+        "sources": [
+          {
+            "name": "Netflix Tudum (not India-specific)",
+            "type": "press",
+            "url": "https://www.netflix.com/tudum/articles/david-fincher-new-film-release-date"
+          }
+        ],
+        "value": "streaming"
+      },
+      "language": {
+        "confidence": "verified",
+        "fetched_at": "2026-12-01T09:00:00+05:30",
+        "sources": [
+          {
+            "name": "Netflix Tudum (not India-specific)",
+            "type": "press",
+            "url": "https://www.netflix.com/tudum/articles/david-fincher-new-film-release-date"
+          }
+        ],
+        "value": "en"
+      },
+      "platform": {
+        "confidence": "verified",
+        "fetched_at": "2026-12-01T09:00:00+05:30",
+        "sources": [
+          {
+            "name": "Netflix Tudum (not India-specific)",
+            "type": "press",
+            "url": "https://www.netflix.com/tudum/articles/david-fincher-new-film-release-date"
+          }
+        ],
+        "value": "Netflix"
+      },
+      "qid": "Q134236545",
+      "release_date": {
+        "confidence": "verified",
+        "fetched_at": "2026-12-01T09:00:00+05:30",
+        "sources": [
+          {
+            "name": "Netflix Tudum (not India-specific)",
+            "type": "press",
+            "url": "https://www.netflix.com/tudum/articles/david-fincher-new-film-release-date"
+          }
+        ],
+        "value": "2026-12-23"
+      },
+      "section": "this_week",
+      "slug": null,
+      "source_type": "press",
+      "source_url": "https://www.netflix.com/tudum/articles/david-fincher-new-film-release-date",
+      "sources": [
+        {
+          "name": "Netflix Tudum (not India-specific)",
+          "type": "press",
+          "url": "https://www.netflix.com/tudum/articles/david-fincher-new-film-release-date"
+        }
+      ],
+      "title": {
+        "confidence": "verified",
+        "fetched_at": "2026-12-01T09:00:00+05:30",
+        "sources": [
+          {
+            "name": "Netflix Tudum (not India-specific)",
+            "type": "press",
+            "url": "https://www.netflix.com/tudum/articles/david-fincher-new-film-release-date"
+          }
+        ],
+        "value": "The Further Mis-Adventures of Cliff Booth"
+      },
+      "type": "film",
+      "url": null,
+      "verdict_line": "English-language film listed for Netflix on 2026-12-23.",
+      "verdict_line_basis": {
+        "kind": "calendar_facts",
+        "source_field": "calendar.platform_date_language",
+        "source_url": null
+      },
+      "verification": "official_source",
+      "week": "2026-W52"
+    },
+    {
+      "_status": "verified",
+      "confidence": "verified",
+      "fetched_at": "2026-12-01T09:00:00+05:30",
+      "id": "series-emily-in-paris-s6",
+      "industry": {
+        "confidence": "verified",
+        "fetched_at": "2026-12-01T09:00:00+05:30",
+        "sources": [
+          {
+            "name": "Netflix Tudum (not India-specific)",
+            "type": "press",
+            "url": "https://www.netflix.com/tudum/articles/emily-in-paris-season-6-plot-release-date-news"
+          }
+        ],
+        "value": "streaming"
+      },
+      "language": {
+        "confidence": "verified",
+        "fetched_at": "2026-12-01T09:00:00+05:30",
+        "sources": [
+          {
+            "name": "Netflix Tudum (not India-specific)",
+            "type": "press",
+            "url": "https://www.netflix.com/tudum/articles/emily-in-paris-season-6-plot-release-date-news"
+          }
+        ],
+        "value": "en"
+      },
+      "platform": {
+        "confidence": "verified",
+        "fetched_at": "2026-12-01T09:00:00+05:30",
+        "sources": [
+          {
+            "name": "Netflix Tudum (not India-specific)",
+            "type": "press",
+            "url": "https://www.netflix.com/tudum/articles/emily-in-paris-season-6-plot-release-date-news"
+          }
+        ],
+        "value": "Netflix"
+      },
+      "qid": null,
+      "release_date": {
+        "confidence": "verified",
+        "fetched_at": "2026-12-01T09:00:00+05:30",
+        "sources": [
+          {
+            "name": "Netflix Tudum (not India-specific)",
+            "type": "press",
+            "url": "https://www.netflix.com/tudum/articles/emily-in-paris-season-6-plot-release-date-news"
+          }
+        ],
+        "value": "2026-12-24"
+      },
+      "section": "this_week",
+      "slug": "emily-in-paris",
+      "source_type": "press",
+      "source_url": "https://www.netflix.com/tudum/articles/emily-in-paris-season-6-plot-release-date-news",
+      "sources": [
+        {
+          "name": "Netflix Tudum (not India-specific)",
+          "type": "press",
+          "url": "https://www.netflix.com/tudum/articles/emily-in-paris-season-6-plot-release-date-news"
+        }
+      ],
+      "title": {
+        "confidence": "verified",
+        "fetched_at": "2026-12-01T09:00:00+05:30",
+        "sources": [
+          {
+            "name": "Netflix Tudum (not India-specific)",
+            "type": "press",
+            "url": "https://www.netflix.com/tudum/articles/emily-in-paris-season-6-plot-release-date-news"
+          }
+        ],
+        "value": "Emily in Paris Season 6"
+      },
+      "type": "series",
+      "url": "/series/emily-in-paris/",
+      "verdict_line": "English-language series listed for Netflix on 2026-12-24.",
+      "verdict_line_basis": {
+        "kind": "calendar_facts",
+        "source_field": "calendar.platform_date_language",
+        "source_url": null
+      },
+      "verification": "official_source",
+      "week": "2026-W52"
+    },
+    {
+      "_status": "verified",
+      "confidence": "verified",
+      "fetched_at": "2026-12-24T01:00:00+05:30",
+      "id": "series-harry-potter-s1",
+      "industry": {
+        "confidence": "verified",
+        "fetched_at": "2026-12-24T01:00:00+05:30",
+        "sources": [
+          {
+            "name": "Deadline",
+            "type": "trade",
+            "url": "https://deadline.com/2026/12/harry-potter-and-the-philosophers-stone-series-premiere-1237236642/"
+          },
+          {
+            "name": "Variety",
+            "type": "trade",
+            "url": "https://variety.com/2026/tv/global/harry-potter-hbo-release-dates-episodes-1236961724/"
+          }
+        ],
+        "value": "streaming"
+      },
+      "language": {
+        "confidence": "verified",
+        "fetched_at": "2026-12-24T01:00:00+05:30",
+        "sources": [
+          {
+            "name": "Deadline",
+            "type": "trade",
+            "url": "https://deadline.com/2026/12/harry-potter-and-the-philosophers-stone-series-premiere-1237236642/"
+          },
+          {
+            "name": "Variety",
+            "type": "trade",
+            "url": "https://variety.com/2026/tv/global/harry-potter-hbo-release-dates-episodes-1236961724/"
+          }
+        ],
+        "value": "en"
+      },
+      "platform": {
+        "confidence": "verified",
+        "fetched_at": "2026-12-24T01:00:00+05:30",
+        "sources": [
+          {
+            "name": "Deadline",
+            "type": "trade",
+            "url": "https://deadline.com/2026/12/harry-potter-and-the-philosophers-stone-series-premiere-1237236642/"
+          },
+          {
+            "name": "Variety",
+            "type": "trade",
+            "url": "https://variety.com/2026/tv/global/harry-potter-hbo-release-dates-episodes-1236961724/"
+          }
+        ],
+        "value": "HBO Max"
+      },
+      "qid": null,
+      "release_date": {
+        "confidence": "verified",
+        "fetched_at": "2026-12-24T01:00:00+05:30",
+        "sources": [
+          {
+            "name": "Deadline",
+            "type": "trade",
+            "url": "https://deadline.com/2026/12/harry-potter-and-the-philosophers-stone-series-premiere-1237236642/"
+          },
+          {
+            "name": "Variety",
+            "type": "trade",
+            "url": "https://variety.com/2026/tv/global/harry-potter-hbo-release-dates-episodes-1236961724/"
+          }
+        ],
+        "value": "2026-12-25"
+      },
+      "section": "this_week",
+      "slug": null,
+      "source_type": "trade",
+      "source_url": "https://deadline.com/2026/12/harry-potter-and-the-philosophers-stone-series-premiere-1237236642/",
+      "sources": [
+        {
+          "name": "Deadline",
+          "type": "trade",
+          "url": "https://deadline.com/2026/12/harry-potter-and-the-philosophers-stone-series-premiere-1237236642/"
+        },
+        {
+          "name": "Variety",
+          "type": "trade",
+          "url": "https://variety.com/2026/tv/global/harry-potter-hbo-release-dates-episodes-1236961724/"
+        }
+      ],
+      "title": {
+        "confidence": "verified",
+        "fetched_at": "2026-12-24T01:00:00+05:30",
+        "sources": [
+          {
+            "name": "Deadline",
+            "type": "trade",
+            "url": "https://deadline.com/2026/12/harry-potter-and-the-philosophers-stone-series-premiere-1237236642/"
+          },
+          {
+            "name": "Variety",
+            "type": "trade",
+            "url": "https://variety.com/2026/tv/global/harry-potter-hbo-release-dates-episodes-1236961724/"
+          }
+        ],
+        "value": "Harry Potter and the Philosopher's Stone"
+      },
+      "type": "series",
+      "url": null,
+      "verdict_line": "English-language series listed for HBO Max on 2026-12-25.",
+      "verdict_line_basis": {
+        "kind": "calendar_facts",
+        "source_field": "calendar.platform_date_language",
+        "source_url": null
+      },
+      "verification": "two_trade_sources",
+      "week": "2026-W52"
+    },
+    {
+      "_status": "verified",
+      "confidence": "verified",
+      "fetched_at": "2026-12-24T01:30:00+05:30",
+      "id": "series-the-are-murders-s2",
+      "industry": {
+        "confidence": "verified",
+        "fetched_at": "2026-12-24T01:30:00+05:30",
+        "sources": [
+          {
+            "name": "Netflix",
+            "type": "press",
+            "url": "https://about.netflix.com/en/news/netflix-reveals-premiere-date-for-season-2-of-swedish-crime-hit-the-are-murders"
+          }
+        ],
+        "value": "streaming"
+      },
+      "language": {
+        "confidence": "verified",
+        "fetched_at": "2026-12-24T01:30:00+05:30",
+        "sources": [
+          {
+            "name": "Netflix",
+            "type": "press",
+            "url": "https://about.netflix.com/en/news/netflix-reveals-premiere-date-for-season-2-of-swedish-crime-hit-the-are-murders"
+          }
+        ],
+        "value": "sv"
+      },
+      "platform": {
+        "confidence": "verified",
+        "fetched_at": "2026-12-24T01:30:00+05:30",
+        "sources": [
+          {
+            "name": "Netflix",
+            "type": "press",
+            "url": "https://about.netflix.com/en/news/netflix-reveals-premiere-date-for-season-2-of-swedish-crime-hit-the-are-murders"
+          }
+        ],
+        "value": "Netflix"
+      },
+      "qid": null,
+      "release_date": {
+        "confidence": "verified",
+        "fetched_at": "2026-12-24T01:30:00+05:30",
+        "sources": [
+          {
+            "name": "Netflix",
+            "type": "press",
+            "url": "https://about.netflix.com/en/news/netflix-reveals-premiere-date-for-season-2-of-swedish-crime-hit-the-are-murders"
+          }
+        ],
+        "value": "2026-12-27"
+      },
+      "section": "this_week",
+      "slug": null,
+      "source_type": "press",
+      "source_url": "https://about.netflix.com/en/news/netflix-reveals-premiere-date-for-season-2-of-swedish-crime-hit-the-are-murders",
+      "sources": [
+        {
+          "name": "Netflix",
+          "type": "press",
+          "url": "https://about.netflix.com/en/news/netflix-reveals-premiere-date-for-season-2-of-swedish-crime-hit-the-are-murders"
+        }
+      ],
+      "title": {
+        "confidence": "verified",
+        "fetched_at": "2026-12-24T01:30:00+05:30",
+        "sources": [
+          {
+            "name": "Netflix",
+            "type": "press",
+            "url": "https://about.netflix.com/en/news/netflix-reveals-premiere-date-for-season-2-of-swedish-crime-hit-the-are-murders"
+          }
+        ],
+        "value": "The \u00c5re Murders Season 2"
+      },
+      "type": "series",
+      "url": null,
+      "verdict_line": "Swedish-language series listed for Netflix on 2026-12-27.",
+      "verdict_line_basis": {
+        "kind": "calendar_facts",
+        "source_field": "calendar.platform_date_language",
+        "source_url": null
+      },
+      "verification": "official_source",
+      "week": "2026-W52"
+    }
+  ],
+  "generated_at": "2026-12-23T19:33:03Z",
+  "schema": "ott-calendar-week/v1",
+  "week": {
+    "archive_url": "/ott/calendar/2026/wk-52/",
+    "end": "2026-12-27",
+    "entry_count": 4,
+    "iso_week": "2026-W52",
+    "label": "This week",
+    "start": "2026-12-21",
+    "status": "current",
+    "week": 52,
+    "year": 2026
+  }
+}

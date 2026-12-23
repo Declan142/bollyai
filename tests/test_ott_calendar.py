@@ -130,6 +130,19 @@ def test_calendar_verdict_line_uses_catalogue_season_basis():
     }
 
 
+def test_new_season_without_a_page_never_borrows_an_older_season_verdict():
+    entry = {
+        "id": "new-season", "title": "Example Show Season 3", "slug": "example-show", "platform": "Netflix",
+        "date": "2026-06-19", "industry": "streaming", "language": "en", "type": "series",
+        "sources": [{"name": "Platform", "url": "https://www.netflix.com/tudum/example-show", "type": "press"}],
+    }
+    series = [{"slug": "example-show", "title": {"value": "Example Show"},
+               "seasons": [{"number": 2, "bollymeter": {"score": 8.0, "basis": "Season 2 basis."}}]}]
+    row = build_calendar([entry], series=series, start=date(2026, 6, 15), weeks=1)["entries"][0]
+    assert row["verdict_line"] == "English-language series listed for Netflix on 2026-06-19."
+    assert row["url"] == "/series/example-show/"
+
+
 def test_generated_calendar_has_source_envelopes():
     calendar = json.loads((REPO_ROOT / "data" / "ott" / "calendar.json").read_text(encoding="utf-8"))
     announcements = json.loads((REPO_ROOT / "data" / "ott" / "announcements.json").read_text(encoding="utf-8"))

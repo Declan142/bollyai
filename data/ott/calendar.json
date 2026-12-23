@@ -1,8 +1,11 @@
 {
   "_provenance": {
-    "daily_source": {
-      "feed": "https://www.apple.com/tv-pr/news-feed.xml",
-      "scope": "Apple Originals streaming premieres checked against Apple TV India"
+    "refresh": {
+      "added": 0,
+      "at": "2026-12-23T19:33:03Z",
+      "fetched": 0,
+      "mode": "no-fetch",
+      "updated": 0
     },
     "source": "official_announcements",
     "verification_rule": "official source or two distinct trade sources"
@@ -11,130 +14,745 @@
     {
       "_status": "verified",
       "confidence": "verified",
-      "fetched_at": "2026-11-26T03:46:12Z",
-      "id": "series-timberlake",
+      "fetched_at": "2026-12-01T09:00:00+05:30",
+      "id": "film-the-further-mis-adventures-of-cliff-booth",
       "industry": {
         "confidence": "verified",
-        "fetched_at": "2026-11-26T03:46:12Z",
+        "fetched_at": "2026-12-01T09:00:00+05:30",
         "sources": [
           {
-            "name": "Apple TV India",
+            "name": "Netflix Tudum (not India-specific)",
             "type": "press",
-            "url": "https://tv.apple.com/in/show/timberlake/umc.cmc.4v3f5oodan8l5jvjcj6lo8j34"
-          },
-          {
-            "name": "Apple TV Press",
-            "type": "press",
-            "url": "https://www.apple.com/tv-pr/originals/timberlake/"
+            "url": "https://www.netflix.com/tudum/articles/david-fincher-new-film-release-date"
           }
         ],
         "value": "streaming"
       },
       "language": {
         "confidence": "verified",
-        "fetched_at": "2026-11-26T03:46:12Z",
+        "fetched_at": "2026-12-01T09:00:00+05:30",
         "sources": [
           {
-            "name": "Apple TV India",
+            "name": "Netflix Tudum (not India-specific)",
             "type": "press",
-            "url": "https://tv.apple.com/in/show/timberlake/umc.cmc.4v3f5oodan8l5jvjcj6lo8j34"
-          },
-          {
-            "name": "Apple TV Press",
-            "type": "press",
-            "url": "https://www.apple.com/tv-pr/originals/timberlake/"
+            "url": "https://www.netflix.com/tudum/articles/david-fincher-new-film-release-date"
           }
         ],
         "value": "en"
       },
       "platform": {
         "confidence": "verified",
-        "fetched_at": "2026-11-26T03:46:12Z",
+        "fetched_at": "2026-12-01T09:00:00+05:30",
         "sources": [
           {
-            "name": "Apple TV India",
+            "name": "Netflix Tudum (not India-specific)",
             "type": "press",
-            "url": "https://tv.apple.com/in/show/timberlake/umc.cmc.4v3f5oodan8l5jvjcj6lo8j34"
-          },
-          {
-            "name": "Apple TV Press",
-            "type": "press",
-            "url": "https://www.apple.com/tv-pr/originals/timberlake/"
+            "url": "https://www.netflix.com/tudum/articles/david-fincher-new-film-release-date"
           }
         ],
-        "value": "Apple TV+"
+        "value": "Netflix"
       },
-      "qid": null,
+      "qid": "Q134236545",
       "release_date": {
         "confidence": "verified",
-        "fetched_at": "2026-11-26T03:46:12Z",
+        "fetched_at": "2026-12-01T09:00:00+05:30",
         "sources": [
           {
-            "name": "Apple TV India",
+            "name": "Netflix Tudum (not India-specific)",
             "type": "press",
-            "url": "https://tv.apple.com/in/show/timberlake/umc.cmc.4v3f5oodan8l5jvjcj6lo8j34"
-          },
-          {
-            "name": "Apple TV Press",
-            "type": "press",
-            "url": "https://www.apple.com/tv-pr/originals/timberlake/"
+            "url": "https://www.netflix.com/tudum/articles/david-fincher-new-film-release-date"
           }
         ],
-        "value": "2026-12-11"
+        "value": "2026-12-23"
       },
       "section": "this_week",
       "slug": null,
       "source_type": "press",
-      "source_url": "https://tv.apple.com/in/show/timberlake/umc.cmc.4v3f5oodan8l5jvjcj6lo8j34",
+      "source_url": "https://www.netflix.com/tudum/articles/david-fincher-new-film-release-date",
       "sources": [
         {
-          "name": "Apple TV India",
+          "name": "Netflix Tudum (not India-specific)",
           "type": "press",
-          "url": "https://tv.apple.com/in/show/timberlake/umc.cmc.4v3f5oodan8l5jvjcj6lo8j34"
-        },
-        {
-          "name": "Apple TV Press",
-          "type": "press",
-          "url": "https://www.apple.com/tv-pr/originals/timberlake/"
+          "url": "https://www.netflix.com/tudum/articles/david-fincher-new-film-release-date"
         }
       ],
       "title": {
         "confidence": "verified",
-        "fetched_at": "2026-11-26T03:46:12Z",
+        "fetched_at": "2026-12-01T09:00:00+05:30",
         "sources": [
           {
-            "name": "Apple TV India",
+            "name": "Netflix Tudum (not India-specific)",
             "type": "press",
-            "url": "https://tv.apple.com/in/show/timberlake/umc.cmc.4v3f5oodan8l5jvjcj6lo8j34"
-          },
-          {
-            "name": "Apple TV Press",
-            "type": "press",
-            "url": "https://www.apple.com/tv-pr/originals/timberlake/"
+            "url": "https://www.netflix.com/tudum/articles/david-fincher-new-film-release-date"
           }
         ],
-        "value": "TIMBERLAKE"
+        "value": "The Further Mis-Adventures of Cliff Booth"
       },
-      "type": "series",
+      "type": "film",
       "url": null,
-      "verdict_line": "English-language series listed for Apple TV+ on 2026-12-11.",
+      "verdict_line": "English-language film listed for Netflix on 2026-12-23.",
       "verdict_line_basis": {
         "kind": "calendar_facts",
         "source_field": "calendar.platform_date_language",
         "source_url": null
       },
       "verification": "official_source",
-      "week": "2026-W50"
+      "week": "2026-W52"
+    },
+    {
+      "_status": "verified",
+      "confidence": "verified",
+      "fetched_at": "2026-12-01T09:00:00+05:30",
+      "id": "series-emily-in-paris-s6",
+      "industry": {
+        "confidence": "verified",
+        "fetched_at": "2026-12-01T09:00:00+05:30",
+        "sources": [
+          {
+            "name": "Netflix Tudum (not India-specific)",
+            "type": "press",
+            "url": "https://www.netflix.com/tudum/articles/emily-in-paris-season-6-plot-release-date-news"
+          }
+        ],
+        "value": "streaming"
+      },
+      "language": {
+        "confidence": "verified",
+        "fetched_at": "2026-12-01T09:00:00+05:30",
+        "sources": [
+          {
+            "name": "Netflix Tudum (not India-specific)",
+            "type": "press",
+            "url": "https://www.netflix.com/tudum/articles/emily-in-paris-season-6-plot-release-date-news"
+          }
+        ],
+        "value": "en"
+      },
+      "platform": {
+        "confidence": "verified",
+        "fetched_at": "2026-12-01T09:00:00+05:30",
+        "sources": [
+          {
+            "name": "Netflix Tudum (not India-specific)",
+            "type": "press",
+            "url": "https://www.netflix.com/tudum/articles/emily-in-paris-season-6-plot-release-date-news"
+          }
+        ],
+        "value": "Netflix"
+      },
+      "qid": null,
+      "release_date": {
+        "confidence": "verified",
+        "fetched_at": "2026-12-01T09:00:00+05:30",
+        "sources": [
+          {
+            "name": "Netflix Tudum (not India-specific)",
+            "type": "press",
+            "url": "https://www.netflix.com/tudum/articles/emily-in-paris-season-6-plot-release-date-news"
+          }
+        ],
+        "value": "2026-12-24"
+      },
+      "section": "this_week",
+      "slug": "emily-in-paris",
+      "source_type": "press",
+      "source_url": "https://www.netflix.com/tudum/articles/emily-in-paris-season-6-plot-release-date-news",
+      "sources": [
+        {
+          "name": "Netflix Tudum (not India-specific)",
+          "type": "press",
+          "url": "https://www.netflix.com/tudum/articles/emily-in-paris-season-6-plot-release-date-news"
+        }
+      ],
+      "title": {
+        "confidence": "verified",
+        "fetched_at": "2026-12-01T09:00:00+05:30",
+        "sources": [
+          {
+            "name": "Netflix Tudum (not India-specific)",
+            "type": "press",
+            "url": "https://www.netflix.com/tudum/articles/emily-in-paris-season-6-plot-release-date-news"
+          }
+        ],
+        "value": "Emily in Paris Season 6"
+      },
+      "type": "series",
+      "url": "/series/emily-in-paris/",
+      "verdict_line": "English-language series listed for Netflix on 2026-12-24.",
+      "verdict_line_basis": {
+        "kind": "calendar_facts",
+        "source_field": "calendar.platform_date_language",
+        "source_url": null
+      },
+      "verification": "official_source",
+      "week": "2026-W52"
+    },
+    {
+      "_status": "verified",
+      "confidence": "verified",
+      "fetched_at": "2026-12-24T01:00:00+05:30",
+      "id": "series-harry-potter-s1",
+      "industry": {
+        "confidence": "verified",
+        "fetched_at": "2026-12-24T01:00:00+05:30",
+        "sources": [
+          {
+            "name": "Deadline",
+            "type": "trade",
+            "url": "https://deadline.com/2026/12/harry-potter-and-the-philosophers-stone-series-premiere-1237236642/"
+          },
+          {
+            "name": "Variety",
+            "type": "trade",
+            "url": "https://variety.com/2026/tv/global/harry-potter-hbo-release-dates-episodes-1236961724/"
+          }
+        ],
+        "value": "streaming"
+      },
+      "language": {
+        "confidence": "verified",
+        "fetched_at": "2026-12-24T01:00:00+05:30",
+        "sources": [
+          {
+            "name": "Deadline",
+            "type": "trade",
+            "url": "https://deadline.com/2026/12/harry-potter-and-the-philosophers-stone-series-premiere-1237236642/"
+          },
+          {
+            "name": "Variety",
+            "type": "trade",
+            "url": "https://variety.com/2026/tv/global/harry-potter-hbo-release-dates-episodes-1236961724/"
+          }
+        ],
+        "value": "en"
+      },
+      "platform": {
+        "confidence": "verified",
+        "fetched_at": "2026-12-24T01:00:00+05:30",
+        "sources": [
+          {
+            "name": "Deadline",
+            "type": "trade",
+            "url": "https://deadline.com/2026/12/harry-potter-and-the-philosophers-stone-series-premiere-1237236642/"
+          },
+          {
+            "name": "Variety",
+            "type": "trade",
+            "url": "https://variety.com/2026/tv/global/harry-potter-hbo-release-dates-episodes-1236961724/"
+          }
+        ],
+        "value": "HBO Max"
+      },
+      "qid": null,
+      "release_date": {
+        "confidence": "verified",
+        "fetched_at": "2026-12-24T01:00:00+05:30",
+        "sources": [
+          {
+            "name": "Deadline",
+            "type": "trade",
+            "url": "https://deadline.com/2026/12/harry-potter-and-the-philosophers-stone-series-premiere-1237236642/"
+          },
+          {
+            "name": "Variety",
+            "type": "trade",
+            "url": "https://variety.com/2026/tv/global/harry-potter-hbo-release-dates-episodes-1236961724/"
+          }
+        ],
+        "value": "2026-12-25"
+      },
+      "section": "this_week",
+      "slug": null,
+      "source_type": "trade",
+      "source_url": "https://deadline.com/2026/12/harry-potter-and-the-philosophers-stone-series-premiere-1237236642/",
+      "sources": [
+        {
+          "name": "Deadline",
+          "type": "trade",
+          "url": "https://deadline.com/2026/12/harry-potter-and-the-philosophers-stone-series-premiere-1237236642/"
+        },
+        {
+          "name": "Variety",
+          "type": "trade",
+          "url": "https://variety.com/2026/tv/global/harry-potter-hbo-release-dates-episodes-1236961724/"
+        }
+      ],
+      "title": {
+        "confidence": "verified",
+        "fetched_at": "2026-12-24T01:00:00+05:30",
+        "sources": [
+          {
+            "name": "Deadline",
+            "type": "trade",
+            "url": "https://deadline.com/2026/12/harry-potter-and-the-philosophers-stone-series-premiere-1237236642/"
+          },
+          {
+            "name": "Variety",
+            "type": "trade",
+            "url": "https://variety.com/2026/tv/global/harry-potter-hbo-release-dates-episodes-1236961724/"
+          }
+        ],
+        "value": "Harry Potter and the Philosopher's Stone"
+      },
+      "type": "series",
+      "url": null,
+      "verdict_line": "English-language series listed for HBO Max on 2026-12-25.",
+      "verdict_line_basis": {
+        "kind": "calendar_facts",
+        "source_field": "calendar.platform_date_language",
+        "source_url": null
+      },
+      "verification": "two_trade_sources",
+      "week": "2026-W52"
+    },
+    {
+      "_status": "verified",
+      "confidence": "verified",
+      "fetched_at": "2026-12-24T01:30:00+05:30",
+      "id": "series-the-are-murders-s2",
+      "industry": {
+        "confidence": "verified",
+        "fetched_at": "2026-12-24T01:30:00+05:30",
+        "sources": [
+          {
+            "name": "Netflix",
+            "type": "press",
+            "url": "https://about.netflix.com/en/news/netflix-reveals-premiere-date-for-season-2-of-swedish-crime-hit-the-are-murders"
+          }
+        ],
+        "value": "streaming"
+      },
+      "language": {
+        "confidence": "verified",
+        "fetched_at": "2026-12-24T01:30:00+05:30",
+        "sources": [
+          {
+            "name": "Netflix",
+            "type": "press",
+            "url": "https://about.netflix.com/en/news/netflix-reveals-premiere-date-for-season-2-of-swedish-crime-hit-the-are-murders"
+          }
+        ],
+        "value": "sv"
+      },
+      "platform": {
+        "confidence": "verified",
+        "fetched_at": "2026-12-24T01:30:00+05:30",
+        "sources": [
+          {
+            "name": "Netflix",
+            "type": "press",
+            "url": "https://about.netflix.com/en/news/netflix-reveals-premiere-date-for-season-2-of-swedish-crime-hit-the-are-murders"
+          }
+        ],
+        "value": "Netflix"
+      },
+      "qid": null,
+      "release_date": {
+        "confidence": "verified",
+        "fetched_at": "2026-12-24T01:30:00+05:30",
+        "sources": [
+          {
+            "name": "Netflix",
+            "type": "press",
+            "url": "https://about.netflix.com/en/news/netflix-reveals-premiere-date-for-season-2-of-swedish-crime-hit-the-are-murders"
+          }
+        ],
+        "value": "2026-12-27"
+      },
+      "section": "this_week",
+      "slug": null,
+      "source_type": "press",
+      "source_url": "https://about.netflix.com/en/news/netflix-reveals-premiere-date-for-season-2-of-swedish-crime-hit-the-are-murders",
+      "sources": [
+        {
+          "name": "Netflix",
+          "type": "press",
+          "url": "https://about.netflix.com/en/news/netflix-reveals-premiere-date-for-season-2-of-swedish-crime-hit-the-are-murders"
+        }
+      ],
+      "title": {
+        "confidence": "verified",
+        "fetched_at": "2026-12-24T01:30:00+05:30",
+        "sources": [
+          {
+            "name": "Netflix",
+            "type": "press",
+            "url": "https://about.netflix.com/en/news/netflix-reveals-premiere-date-for-season-2-of-swedish-crime-hit-the-are-murders"
+          }
+        ],
+        "value": "The \u00c5re Murders Season 2"
+      },
+      "type": "series",
+      "url": null,
+      "verdict_line": "Swedish-language series listed for Netflix on 2026-12-27.",
+      "verdict_line_basis": {
+        "kind": "calendar_facts",
+        "source_field": "calendar.platform_date_language",
+        "source_url": null
+      },
+      "verification": "official_source",
+      "week": "2026-W52"
+    },
+    {
+      "_status": "verified",
+      "confidence": "verified",
+      "fetched_at": "2026-12-24T01:00:00+05:30",
+      "id": "series-one-night-in-idaho-catching-a-killer",
+      "industry": {
+        "confidence": "verified",
+        "fetched_at": "2026-12-24T01:00:00+05:30",
+        "sources": [
+          {
+            "name": "Amazon (not India-specific)",
+            "type": "press",
+            "url": "https://www.aboutamazon.com/news/entertainment/prime-video-december-films-shows-sports-2026"
+          }
+        ],
+        "value": "streaming"
+      },
+      "language": {
+        "confidence": "verified",
+        "fetched_at": "2026-12-24T01:00:00+05:30",
+        "sources": [
+          {
+            "name": "Amazon (not India-specific)",
+            "type": "press",
+            "url": "https://www.aboutamazon.com/news/entertainment/prime-video-december-films-shows-sports-2026"
+          }
+        ],
+        "value": "en"
+      },
+      "platform": {
+        "confidence": "verified",
+        "fetched_at": "2026-12-24T01:00:00+05:30",
+        "sources": [
+          {
+            "name": "Amazon (not India-specific)",
+            "type": "press",
+            "url": "https://www.aboutamazon.com/news/entertainment/prime-video-december-films-shows-sports-2026"
+          }
+        ],
+        "value": "Prime Video"
+      },
+      "qid": null,
+      "release_date": {
+        "confidence": "verified",
+        "fetched_at": "2026-12-24T01:00:00+05:30",
+        "sources": [
+          {
+            "name": "Amazon (not India-specific)",
+            "type": "press",
+            "url": "https://www.aboutamazon.com/news/entertainment/prime-video-december-films-shows-sports-2026"
+          }
+        ],
+        "value": "2026-12-28"
+      },
+      "section": "coming",
+      "slug": null,
+      "source_type": "press",
+      "source_url": "https://www.aboutamazon.com/news/entertainment/prime-video-december-films-shows-sports-2026",
+      "sources": [
+        {
+          "name": "Amazon (not India-specific)",
+          "type": "press",
+          "url": "https://www.aboutamazon.com/news/entertainment/prime-video-december-films-shows-sports-2026"
+        }
+      ],
+      "title": {
+        "confidence": "verified",
+        "fetched_at": "2026-12-24T01:00:00+05:30",
+        "sources": [
+          {
+            "name": "Amazon (not India-specific)",
+            "type": "press",
+            "url": "https://www.aboutamazon.com/news/entertainment/prime-video-december-films-shows-sports-2026"
+          }
+        ],
+        "value": "One Night in Idaho: Catching a Killer"
+      },
+      "type": "series",
+      "url": null,
+      "verdict_line": "English-language series listed for Prime Video on 2026-12-28.",
+      "verdict_line_basis": {
+        "kind": "calendar_facts",
+        "source_field": "calendar.platform_date_language",
+        "source_url": null
+      },
+      "verification": "official_source",
+      "week": "2026-W53"
+    },
+    {
+      "_status": "verified",
+      "confidence": "verified",
+      "fetched_at": "2026-12-24T01:00:00+05:30",
+      "id": "series-the-later-daters-s2",
+      "industry": {
+        "confidence": "verified",
+        "fetched_at": "2026-12-24T01:00:00+05:30",
+        "sources": [
+          {
+            "name": "Netflix",
+            "type": "press",
+            "url": "https://about.netflix.com/en/news/dead-week-what-to-watch-and-play"
+          }
+        ],
+        "value": "streaming"
+      },
+      "language": {
+        "confidence": "verified",
+        "fetched_at": "2026-12-24T01:00:00+05:30",
+        "sources": [
+          {
+            "name": "Netflix",
+            "type": "press",
+            "url": "https://about.netflix.com/en/news/dead-week-what-to-watch-and-play"
+          }
+        ],
+        "value": "en"
+      },
+      "platform": {
+        "confidence": "verified",
+        "fetched_at": "2026-12-24T01:00:00+05:30",
+        "sources": [
+          {
+            "name": "Netflix",
+            "type": "press",
+            "url": "https://about.netflix.com/en/news/dead-week-what-to-watch-and-play"
+          }
+        ],
+        "value": "Netflix"
+      },
+      "qid": null,
+      "release_date": {
+        "confidence": "verified",
+        "fetched_at": "2026-12-24T01:00:00+05:30",
+        "sources": [
+          {
+            "name": "Netflix",
+            "type": "press",
+            "url": "https://about.netflix.com/en/news/dead-week-what-to-watch-and-play"
+          }
+        ],
+        "value": "2026-12-30"
+      },
+      "section": "coming",
+      "slug": null,
+      "source_type": "press",
+      "source_url": "https://about.netflix.com/en/news/dead-week-what-to-watch-and-play",
+      "sources": [
+        {
+          "name": "Netflix",
+          "type": "press",
+          "url": "https://about.netflix.com/en/news/dead-week-what-to-watch-and-play"
+        }
+      ],
+      "title": {
+        "confidence": "verified",
+        "fetched_at": "2026-12-24T01:00:00+05:30",
+        "sources": [
+          {
+            "name": "Netflix",
+            "type": "press",
+            "url": "https://about.netflix.com/en/news/dead-week-what-to-watch-and-play"
+          }
+        ],
+        "value": "The Later Daters Season 2"
+      },
+      "type": "series",
+      "url": null,
+      "verdict_line": "English-language series listed for Netflix on 2026-12-30.",
+      "verdict_line_basis": {
+        "kind": "calendar_facts",
+        "source_field": "calendar.platform_date_language",
+        "source_url": null
+      },
+      "verification": "official_source",
+      "week": "2026-W53"
+    },
+    {
+      "_status": "verified",
+      "confidence": "verified",
+      "fetched_at": "2026-12-24T01:00:00+05:30",
+      "id": "series-mark-robers-schooled",
+      "industry": {
+        "confidence": "verified",
+        "fetched_at": "2026-12-24T01:00:00+05:30",
+        "sources": [
+          {
+            "name": "Netflix",
+            "type": "press",
+            "url": "https://about.netflix.com/en/news/dead-week-what-to-watch-and-play"
+          }
+        ],
+        "value": "streaming"
+      },
+      "language": {
+        "confidence": "verified",
+        "fetched_at": "2026-12-24T01:00:00+05:30",
+        "sources": [
+          {
+            "name": "Netflix",
+            "type": "press",
+            "url": "https://about.netflix.com/en/news/dead-week-what-to-watch-and-play"
+          }
+        ],
+        "value": "en"
+      },
+      "platform": {
+        "confidence": "verified",
+        "fetched_at": "2026-12-24T01:00:00+05:30",
+        "sources": [
+          {
+            "name": "Netflix",
+            "type": "press",
+            "url": "https://about.netflix.com/en/news/dead-week-what-to-watch-and-play"
+          }
+        ],
+        "value": "Netflix"
+      },
+      "qid": null,
+      "release_date": {
+        "confidence": "verified",
+        "fetched_at": "2026-12-24T01:00:00+05:30",
+        "sources": [
+          {
+            "name": "Netflix",
+            "type": "press",
+            "url": "https://about.netflix.com/en/news/dead-week-what-to-watch-and-play"
+          }
+        ],
+        "value": "2027-01-01"
+      },
+      "section": "coming",
+      "slug": null,
+      "source_type": "press",
+      "source_url": "https://about.netflix.com/en/news/dead-week-what-to-watch-and-play",
+      "sources": [
+        {
+          "name": "Netflix",
+          "type": "press",
+          "url": "https://about.netflix.com/en/news/dead-week-what-to-watch-and-play"
+        }
+      ],
+      "title": {
+        "confidence": "verified",
+        "fetched_at": "2026-12-24T01:00:00+05:30",
+        "sources": [
+          {
+            "name": "Netflix",
+            "type": "press",
+            "url": "https://about.netflix.com/en/news/dead-week-what-to-watch-and-play"
+          }
+        ],
+        "value": "Mark Rober's Schooled!"
+      },
+      "type": "series",
+      "url": null,
+      "verdict_line": "English-language series listed for Netflix on 2027-01-01.",
+      "verdict_line_basis": {
+        "kind": "calendar_facts",
+        "source_field": "calendar.platform_date_language",
+        "source_url": null
+      },
+      "verification": "official_source",
+      "week": "2026-W53"
+    },
+    {
+      "_status": "verified",
+      "confidence": "verified",
+      "fetched_at": "2026-12-24T01:00:00+05:30",
+      "id": "series-the-twin",
+      "industry": {
+        "confidence": "verified",
+        "fetched_at": "2026-12-24T01:00:00+05:30",
+        "sources": [
+          {
+            "name": "Netflix Tudum (not India-specific)",
+            "type": "press",
+            "url": "https://www.netflix.com/tudum/articles/the-twin-release-date-cast-news"
+          }
+        ],
+        "value": "streaming"
+      },
+      "language": {
+        "confidence": "verified",
+        "fetched_at": "2026-12-24T01:00:00+05:30",
+        "sources": [
+          {
+            "name": "Netflix Tudum (not India-specific)",
+            "type": "press",
+            "url": "https://www.netflix.com/tudum/articles/the-twin-release-date-cast-news"
+          }
+        ],
+        "value": "en"
+      },
+      "platform": {
+        "confidence": "verified",
+        "fetched_at": "2026-12-24T01:00:00+05:30",
+        "sources": [
+          {
+            "name": "Netflix Tudum (not India-specific)",
+            "type": "press",
+            "url": "https://www.netflix.com/tudum/articles/the-twin-release-date-cast-news"
+          }
+        ],
+        "value": "Netflix"
+      },
+      "qid": null,
+      "release_date": {
+        "confidence": "verified",
+        "fetched_at": "2026-12-24T01:00:00+05:30",
+        "sources": [
+          {
+            "name": "Netflix Tudum (not India-specific)",
+            "type": "press",
+            "url": "https://www.netflix.com/tudum/articles/the-twin-release-date-cast-news"
+          }
+        ],
+        "value": "2027-01-01"
+      },
+      "section": "coming",
+      "slug": null,
+      "source_type": "press",
+      "source_url": "https://www.netflix.com/tudum/articles/the-twin-release-date-cast-news",
+      "sources": [
+        {
+          "name": "Netflix Tudum (not India-specific)",
+          "type": "press",
+          "url": "https://www.netflix.com/tudum/articles/the-twin-release-date-cast-news"
+        }
+      ],
+      "title": {
+        "confidence": "verified",
+        "fetched_at": "2026-12-24T01:00:00+05:30",
+        "sources": [
+          {
+            "name": "Netflix Tudum (not India-specific)",
+            "type": "press",
+            "url": "https://www.netflix.com/tudum/articles/the-twin-release-date-cast-news"
+          }
+        ],
+        "value": "The Twin"
+      },
+      "type": "series",
+      "url": null,
+      "verdict_line": "English-language series listed for Netflix on 2027-01-01.",
+      "verdict_line_basis": {
+        "kind": "calendar_facts",
+        "source_field": "calendar.platform_date_language",
+        "source_url": null
+      },
+      "verification": "official_source",
+      "week": "2026-W53"
     }
   ],
-  "generated_at": "2026-12-07T02:52:43Z",
+  "generated_at": "2026-12-23T19:33:03Z",
   "schema": "ott-calendar/v1",
   "tracking": {
     "missing_platforms": [
-      "Netflix",
-      "Prime Video",
       "Disney+",
       "Max",
+      "Apple TV+",
       "Hulu",
       "Paramount+",
       "Peacock"
@@ -153,32 +771,32 @@
   },
   "weeks": [
     {
-      "archive_url": "/ott/calendar/2026/wk-50/",
-      "end": "2026-12-13",
-      "entry_count": 1,
-      "iso_week": "2026-W50",
+      "archive_url": "/ott/calendar/2026/wk-52/",
+      "end": "2026-12-27",
+      "entry_count": 4,
+      "iso_week": "2026-W52",
       "label": "This week",
-      "start": "2026-12-07",
+      "start": "2026-12-21",
       "status": "current",
-      "week": 50,
+      "week": 52,
       "year": 2026
     },
     {
-      "archive_url": "/ott/calendar/2026/wk-51/",
-      "end": "2026-12-20",
-      "entry_count": 0,
-      "iso_week": "2026-W51",
+      "archive_url": "/ott/calendar/2026/wk-53/",
+      "end": "2027-01-03",
+      "entry_count": 4,
+      "iso_week": "2026-W53",
       "label": "Coming next week",
-      "start": "2026-12-14",
+      "start": "2026-12-28",
       "status": "coming",
-      "week": 51,
+      "week": 53,
       "year": 2026
     }
   ],
   "window": {
     "basis": "official_announcements",
-    "end": "2026-12-20",
-    "start": "2026-12-07",
+    "end": "2027-01-03",
+    "start": "2026-12-21",
     "weeks": 2
   }
 }

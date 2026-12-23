@@ -1,0 +1,380 @@
+{
+  "_provenance": {
+    "refresh": {
+      "added": 0,
+      "at": "2026-12-23T19:33:03Z",
+      "fetched": 0,
+      "mode": "no-fetch",
+      "updated": 0
+    },
+    "source": "official_announcements",
+    "verification_rule": "official source or two distinct trade sources"
+  },
+  "entries": [
+    {
+      "_status": "verified",
+      "confidence": "verified",
+      "fetched_at": "2026-12-24T01:00:00+05:30",
+      "id": "series-one-night-in-idaho-catching-a-killer",
+      "industry": {
+        "confidence": "verified",
+        "fetched_at": "2026-12-24T01:00:00+05:30",
+        "sources": [
+          {
+            "name": "Amazon (not India-specific)",
+            "type": "press",
+            "url": "https://www.aboutamazon.com/news/entertainment/prime-video-december-films-shows-sports-2026"
+          }
+        ],
+        "value": "streaming"
+      },
+      "language": {
+        "confidence": "verified",
+        "fetched_at": "2026-12-24T01:00:00+05:30",
+        "sources": [
+          {
+            "name": "Amazon (not India-specific)",
+            "type": "press",
+            "url": "https://www.aboutamazon.com/news/entertainment/prime-video-december-films-shows-sports-2026"
+          }
+        ],
+        "value": "en"
+      },
+      "platform": {
+        "confidence": "verified",
+        "fetched_at": "2026-12-24T01:00:00+05:30",
+        "sources": [
+          {
+            "name": "Amazon (not India-specific)",
+            "type": "press",
+            "url": "https://www.aboutamazon.com/news/entertainment/prime-video-december-films-shows-sports-2026"
+          }
+        ],
+        "value": "Prime Video"
+      },
+      "qid": null,
+      "release_date": {
+        "confidence": "verified",
+        "fetched_at": "2026-12-24T01:00:00+05:30",
+        "sources": [
+          {
+            "name": "Amazon (not India-specific)",
+            "type": "press",
+            "url": "https://www.aboutamazon.com/news/entertainment/prime-video-december-films-shows-sports-2026"
+          }
+        ],
+        "value": "2026-12-28"
+      },
+      "section": "coming",
+      "slug": null,
+      "source_type": "press",
+      "source_url": "https://www.aboutamazon.com/news/entertainment/prime-video-december-films-shows-sports-2026",
+      "sources": [
+        {
+          "name": "Amazon (not India-specific)",
+          "type": "press",
+          "url": "https://www.aboutamazon.com/news/entertainment/prime-video-december-films-shows-sports-2026"
+        }
+      ],
+      "title": {
+        "confidence": "verified",
+        "fetched_at": "2026-12-24T01:00:00+05:30",
+        "sources": [
+          {
+            "name": "Amazon (not India-specific)",
+            "type": "press",
+            "url": "https://www.aboutamazon.com/news/entertainment/prime-video-december-films-shows-sports-2026"
+          }
+        ],
+        "value": "One Night in Idaho: Catching a Killer"
+      },
+      "type": "series",
+      "url": null,
+      "verdict_line": "English-language series listed for Prime Video on 2026-12-28.",
+      "verdict_line_basis": {
+        "kind": "calendar_facts",
+        "source_field": "calendar.platform_date_language",
+        "source_url": null
+      },
+      "verification": "official_source",
+      "week": "2026-W53"
+    },
+    {
+      "_status": "verified",
+      "confidence": "verified",
+      "fetched_at": "2026-12-24T01:00:00+05:30",
+      "id": "series-the-later-daters-s2",
+      "industry": {
+        "confidence": "verified",
+        "fetched_at": "2026-12-24T01:00:00+05:30",
+        "sources": [
+          {
+            "name": "Netflix",
+            "type": "press",
+            "url": "https://about.netflix.com/en/news/dead-week-what-to-watch-and-play"
+          }
+        ],
+        "value": "streaming"
+      },
+      "language": {
+        "confidence": "verified",
+        "fetched_at": "2026-12-24T01:00:00+05:30",
+        "sources": [
+          {
+            "name": "Netflix",
+            "type": "press",
+            "url": "https://about.netflix.com/en/news/dead-week-what-to-watch-and-play"
+          }
+        ],
+        "value": "en"
+      },
+      "platform": {
+        "confidence": "verified",
+        "fetched_at": "2026-12-24T01:00:00+05:30",
+        "sources": [
+          {
+            "name": "Netflix",
+            "type": "press",
+            "url": "https://about.netflix.com/en/news/dead-week-what-to-watch-and-play"
+          }
+        ],
+        "value": "Netflix"
+      },
+      "qid": null,
+      "release_date": {
+        "confidence": "verified",
+        "fetched_at": "2026-12-24T01:00:00+05:30",
+        "sources": [
+          {
+            "name": "Netflix",
+            "type": "press",
+            "url": "https://about.netflix.com/en/news/dead-week-what-to-watch-and-play"
+          }
+        ],
+        "value": "2026-12-30"
+      },
+      "section": "coming",
+      "slug": null,
+      "source_type": "press",
+      "source_url": "https://about.netflix.com/en/news/dead-week-what-to-watch-and-play",
+      "sources": [
+        {
+          "name": "Netflix",
+          "type": "press",
+          "url": "https://about.netflix.com/en/news/dead-week-what-to-watch-and-play"
+        }
+      ],
+      "title": {
+        "confidence": "verified",
+        "fetched_at": "2026-12-24T01:00:00+05:30",
+        "sources": [
+          {
+            "name": "Netflix",
+            "type": "press",
+            "url": "https://about.netflix.com/en/news/dead-week-what-to-watch-and-play"
+          }
+        ],
+        "value": "The Later Daters Season 2"
+      },
+      "type": "series",
+      "url": null,
+      "verdict_line": "English-language series listed for Netflix on 2026-12-30.",
+      "verdict_line_basis": {
+        "kind": "calendar_facts",
+        "source_field": "calendar.platform_date_language",
+        "source_url": null
+      },
+      "verification": "official_source",
+      "week": "2026-W53"
+    },
+    {
+      "_status": "verified",
+      "confidence": "verified",
+      "fetched_at": "2026-12-24T01:00:00+05:30",
+      "id": "series-mark-robers-schooled",
+      "industry": {
+        "confidence": "verified",
+        "fetched_at": "2026-12-24T01:00:00+05:30",
+        "sources": [
+          {
+            "name": "Netflix",
+            "type": "press",
+            "url": "https://about.netflix.com/en/news/dead-week-what-to-watch-and-play"
+          }
+        ],
+        "value": "streaming"
+      },
+      "language": {
+        "confidence": "verified",
+        "fetched_at": "2026-12-24T01:00:00+05:30",
+        "sources": [
+          {
+            "name": "Netflix",
+            "type": "press",
+            "url": "https://about.netflix.com/en/news/dead-week-what-to-watch-and-play"
+          }
+        ],
+        "value": "en"
+      },
+      "platform": {
+        "confidence": "verified",
+        "fetched_at": "2026-12-24T01:00:00+05:30",
+        "sources": [
+          {
+            "name": "Netflix",
+            "type": "press",
+            "url": "https://about.netflix.com/en/news/dead-week-what-to-watch-and-play"
+          }
+        ],
+        "value": "Netflix"
+      },
+      "qid": null,
+      "release_date": {
+        "confidence": "verified",
+        "fetched_at": "2026-12-24T01:00:00+05:30",
+        "sources": [
+          {
+            "name": "Netflix",
+            "type": "press",
+            "url": "https://about.netflix.com/en/news/dead-week-what-to-watch-and-play"
+          }
+        ],
+        "value": "2027-01-01"
+      },
+      "section": "coming",
+      "slug": null,
+      "source_type": "press",
+      "source_url": "https://about.netflix.com/en/news/dead-week-what-to-watch-and-play",
+      "sources": [
+        {
+          "name": "Netflix",
+          "type": "press",
+          "url": "https://about.netflix.com/en/news/dead-week-what-to-watch-and-play"
+        }
+      ],
+      "title": {
+        "confidence": "verified",
+        "fetched_at": "2026-12-24T01:00:00+05:30",
+        "sources": [
+          {
+            "name": "Netflix",
+            "type": "press",
+            "url": "https://about.netflix.com/en/news/dead-week-what-to-watch-and-play"
+          }
+        ],
+        "value": "Mark Rober's Schooled!"
+      },
+      "type": "series",
+      "url": null,
+      "verdict_line": "English-language series listed for Netflix on 2027-01-01.",
+      "verdict_line_basis": {
+        "kind": "calendar_facts",
+        "source_field": "calendar.platform_date_language",
+        "source_url": null
+      },
+      "verification": "official_source",
+      "week": "2026-W53"
+    },
+    {
+      "_status": "verified",
+      "confidence": "verified",
+      "fetched_at": "2026-12-24T01:00:00+05:30",
+      "id": "series-the-twin",
+      "industry": {
+        "confidence": "verified",
+        "fetched_at": "2026-12-24T01:00:00+05:30",
+        "sources": [
+          {
+            "name": "Netflix Tudum (not India-specific)",
+            "type": "press",
+            "url": "https://www.netflix.com/tudum/articles/the-twin-release-date-cast-news"
+          }
+        ],
+        "value": "streaming"
+      },
+      "language": {
+        "confidence": "verified",
+        "fetched_at": "2026-12-24T01:00:00+05:30",
+        "sources": [
+          {
+            "name": "Netflix Tudum (not India-specific)",
+            "type": "press",
+            "url": "https://www.netflix.com/tudum/articles/the-twin-release-date-cast-news"
+          }
+        ],
+        "value": "en"
+      },
+      "platform": {
+        "confidence": "verified",
+        "fetched_at": "2026-12-24T01:00:00+05:30",
+        "sources": [
+          {
+            "name": "Netflix Tudum (not India-specific)",
+            "type": "press",
+            "url": "https://www.netflix.com/tudum/articles/the-twin-release-date-cast-news"
+          }
+        ],
+        "value": "Netflix"
+      },
+      "qid": null,
+      "release_date": {
+        "confidence": "verified",
+        "fetched_at": "2026-12-24T01:00:00+05:30",
+        "sources": [
+          {
+            "name": "Netflix Tudum (not India-specific)",
+            "type": "press",
+            "url": "https://www.netflix.com/tudum/articles/the-twin-release-date-cast-news"
+          }
+        ],
+        "value": "2027-01-01"
+      },
+      "section": "coming",
+      "slug": null,
+      "source_type": "press",
+      "source_url": "https://www.netflix.com/tudum/articles/the-twin-release-date-cast-news",
+      "sources": [
+        {
+          "name": "Netflix Tudum (not India-specific)",
+          "type": "press",
+          "url": "https://www.netflix.com/tudum/articles/the-twin-release-date-cast-news"
+        }
+      ],
+      "title": {
+        "confidence": "verified",
+        "fetched_at": "2026-12-24T01:00:00+05:30",
+        "sources": [
+          {
+            "name": "Netflix Tudum (not India-specific)",
+            "type": "press",
+            "url": "https://www.netflix.com/tudum/articles/the-twin-release-date-cast-news"
+          }
+        ],
+        "value": "The Twin"
+      },
+      "type": "series",
+      "url": null,
+      "verdict_line": "English-language series listed for Netflix on 2027-01-01.",
+      "verdict_line_basis": {
+        "kind": "calendar_facts",
+        "source_field": "calendar.platform_date_language",
+        "source_url": null
+      },
+      "verification": "official_source",
+      "week": "2026-W53"
+    }
+  ],
+  "generated_at": "2026-12-23T19:33:03Z",
+  "schema": "ott-calendar-week/v1",
+  "week": {
+    "archive_url": "/ott/calendar/2026/wk-53/",
+    "end": "2027-01-03",
+    "entry_count": 4,
+    "iso_week": "2026-W53",
+    "label": "Coming next week",
+    "start": "2026-12-28",
+    "status": "coming",
+    "week": 53,
+    "year": 2026
+  }
+}
