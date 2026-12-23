@@ -37,6 +37,7 @@ export function whereToWatchHeading(name: string): string;
 export function whereToWatchTitle(name: string, page: TitlePage | null, named: boolean): string;
 export function networkLabel(row: NetworkRow | null | undefined): string;
 export function madeForLine(row: NetworkRow | null | undefined): string;
+export function madeOnlyFor(row: NetworkRow | null | undefined, names: string[]): boolean;
 export function watchLine(page: TitlePage | null, dateText: string): string;
 export function sourceClaims(json: unknown): Array<[string, string]>;
 export function indiaClaims(text: string, page?: TitlePage | null): string[];

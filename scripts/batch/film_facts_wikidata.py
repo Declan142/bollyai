@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Fill release date with its country, director, cast and running time for every film, from Wikidata.
 
-Date rule: the earliest US date that Wikidata has not withdrawn, else no date. India rows are not used:
-most only repeat the US day (Zootopia 2 says 26 November 2025, but it opened in India on the 28th).
+Date rule: two sources or no date. Wikidata's earliest US date (not withdrawn) must equal the first
+"United States" date in the film box of the English Wikipedia article. If they differ, or the box names
+no US date, no date is kept. A studio page listed in STUDIO beats both. India rows are not used: most only
+repeat the US day (Zootopia 2 says 26 November 2025, but it opened in India on the 28th).
 A date tied to a city, a state or a cinema does not count, because that is usually a premiere. The country is stored beside
 the date (`release_date.place`), and pages never show a date without it.
 
@@ -12,6 +14,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import time
 import urllib.parse
 import urllib.request
@@ -21,18 +24,14 @@ from zoneinfo import ZoneInfo
 
 FILMS = Path(__file__).resolve().parents[2] / "data" / "films"
 API = "https://www.wikidata.org/w/api.php?"
+WIKIPEDIA = "https://en.wikipedia.org/w/api.php?"
 US, MINUTE, ENGLISH = "Q30", "Q7727", "Q1860"
 CAST_SHOWN = 6
-# Wikidata and Wikipedia give different US days for these (checked 24 Dec 2026), so no date is printed.
-CONTESTED = {
-    "Q40083273": "A Minecraft Movie: Wikidata 5 April 2025, Wikipedia 4 April 2025",
-    "Q122741016": "Hamnet: Wikidata 27 November 2025, Wikipedia 26 November 2025",
-    "Q124393045": "Frankenstein: Wikidata 7 November 2025 (Netflix), Wikipedia 17 October 2025 (cinemas)",
-}
-# The studio's own page beats Wikidata, which has a later US day for both (pages read 24 Dec 2026).
+# Dates read on the studio's own page: value, page, when it was read.
 STUDIO = {
     "Q125975336": ("2026-02-06", "https://a24films.com/films/pillion", "2026-12-24T04:12:00+05:30"),
     "Q125971387": ("2025-10-24", "https://www.focusfeatures.com/bugonia", "2026-12-24T04:12:00+05:30"),
+    "Q118996994": ("2026-07-10", "https://movies.disney.com/moana-2026", "2026-12-24T04:19:00+05:30"),
 }
 
 
@@ -70,6 +69,32 @@ def release(entity: dict) -> tuple[str | None, str | None]:
     return (min(dates), "US") if dates else (None, None)
 
 
+def film_boxes(qids: list[str]) -> dict[str, dict]:
+    """The lead section of each film's English Wikipedia article, by Wikidata id."""
+    titles = {e["sitelinks"]["enwiki"]["title"]: qid for qid, e in fetch(qids, "sitelinks").items() if "enwiki" in e["sitelinks"]}
+    out, names = {}, list(titles)
+    for start in range(0, len(names), 25):
+        query = {"action": "query", "prop": "revisions", "rvprop": "content", "rvslots": "main", "rvsection": 0,
+                 "titles": "|".join(names[start:start + 25]), "format": "json", "formatversion": 2}
+        request = urllib.request.Request(WIKIPEDIA + urllib.parse.urlencode(query), headers={"User-Agent": "film-facts/1.0"})
+        with urllib.request.urlopen(request, timeout=60) as response:
+            for page in json.load(response)["query"]["pages"]:
+                out[titles[page["title"]]] = {"title": page["title"], "text": page["revisions"][0]["slots"]["main"]["content"]}
+        time.sleep(3)
+    return out
+
+
+def box_us_date(text: str) -> str | None:
+    """First date the film box itself gives to the United States. A date with no country is not a US date."""
+    start = re.search(r"\|\s*released\s*=", text)
+    if not start:
+        return None
+    box = re.split(r"\n\s*\|\s*\w+\s*=", text[start.end():])[0]
+    found = [f"{y}-{int(m):02}-{int(d):02}" for y, m, d, place in
+             re.findall(r"(\d{4})\|\s*(\d{1,2})\|\s*(\d{1,2})\|([^|{}]*)", box) if "United States" in place]
+    return min(found) if found else None
+
+
 def runtime(entity: dict) -> int | None:
     """Only when Wikidata gives one length. Several lengths mean several cuts, so none is printed."""
     found = {round(float(c["mainsnak"]["datavalue"]["value"]["amount"])) for c in claims(entity, "P2047")
@@ -89,7 +114,7 @@ def main() -> None:
         films = fetch([film["qid"]["value"] for film in files.values()], "claims")
         people = sorted({pid for e in films.values() for pid in ids(e, "P57") + ids(e, "P161")[:CAST_SHOWN]})
         raw = {"films": films, "names": fetch(people, "labels"),
-               "fetched_at": datetime.now(ZoneInfo("Asia/Kolkata")).isoformat(timespec="seconds")}
+               "boxes": film_boxes(list(films)), "fetched_at": datetime.now(ZoneInfo("Asia/Kolkata")).isoformat(timespec="seconds")}
         if args.cache:
             args.cache.write_text(json.dumps(raw), encoding="utf-8")
 
@@ -100,13 +125,19 @@ def main() -> None:
     for path, film in files.items():
         qid = film["qid"]["value"]
         entity, at = raw["films"][qid], raw["fetched_at"]
-        value, place = (None, None) if qid in CONTESTED else release(entity)
-        source, read_at = f"https://www.wikidata.org/wiki/{qid}#P577", at
-        if qid in STUDIO:
-            (value, source, read_at), place = STUDIO[qid], "US"
+        value, _ = release(entity)
+        box = raw["boxes"].get(qid, {})
         before = film["release_date"].get("value")
-        film["release_date"] = {"value": value, "place": place, "source": source, "fetched_at": read_at,
-                                "confidence": "verified" if value else "unverified"}
+        if qid in STUDIO:
+            value, source, read_at = STUDIO[qid]
+            second = None
+        else:
+            source, read_at = f"https://www.wikidata.org/wiki/{qid}#P577", at
+            second = "https://en.wikipedia.org/wiki/" + box["title"].replace(" ", "_") if box else None
+            if value is None or value != box_us_date(box.get("text", "")):
+                value = second = None
+        film["release_date"] = {"value": value, "place": "US" if value else None, "source": source, "second_source": second,
+                                "fetched_at": read_at, "confidence": "verified" if value else "unverified"}
         film["credits"] = {
             "source": "wikidata", "source_url": f"https://www.wikidata.org/wiki/{qid}", "fetched_at": at,
             "director": [n for n in map(name, ids(entity, "P57")) if n],
@@ -115,7 +146,7 @@ def main() -> None:
         }
         languages = ids(entity, "P364")
         note = "" if not languages or ENGLISH in languages else f" LANGUAGE {languages} file={film['original_language']['value']}"
-        print(f"{film['title']['value'][:34]:35}{before} -> {value} {place} | {film['credits']['director']} | "
+        print(f"{film['title']['value'][:34]:35}{before} -> {value} | {film['credits']['director']} | "
               f"{len(film['credits']['cast'])} cast | {film['credits']['runtime_min']}{note}")
         if not args.dry_run:
             path.write_text(json.dumps(film, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

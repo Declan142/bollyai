@@ -330,8 +330,18 @@ p {
   min-height: 0;
 }
 
-.marquee-panel--type h2 {
+.marquee-panel--type :is(h2, h3) {
   margin: 0;
+}
+
+.marquee-panel--type h3 {
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 4vw, 2.6rem);
+  line-height: 1.05;
+}
+
+.desk-films .marquee-panel + .film-grid {
+  margin-top: 14px;
 }
 
 .marquee-panel__line {

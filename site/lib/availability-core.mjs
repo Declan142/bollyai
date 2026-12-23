@@ -138,6 +138,10 @@ export function networkLabel(row) {
   return names.length < 2 ? names.join("") : `${names.slice(0, -1).join(", ")} and ${names.at(-1)}`;
 }
 
+// A show counts as made for a service only when every network on its row is that service. With another
+// network on the row, some seasons were made by someone else and the score may belong to them.
+export const madeOnlyFor = (row, names) => Boolean(row?.networks?.length) && row.networks.every((n) => names.includes(n));
+
 export const madeForLine = (row) => (networkLabel(row) ? ` Made for ${networkLabel(row)}, per Wikidata.` : "");
 
 // Availability wording no page may carry, in any template or prose field.

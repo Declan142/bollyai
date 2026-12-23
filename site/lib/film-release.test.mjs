@@ -19,6 +19,15 @@ test("every film date on file is a US date and says so", () => {
   }
 });
 
+test("a film date rests on two sources that agree, or on the studio's own page", () => {
+  for (const { slug, release_date } of films) {
+    if (release_date.value === null) continue;
+    const wikidata = release_date.source.startsWith("https://www.wikidata.org/");
+    if (wikidata) assert.match(release_date.second_source ?? "", /^https:\/\/en\.wikipedia\.org\/wiki\//, `${slug} has one source`);
+    else assert.match(release_date.source, /^https:\/\/(a24films\.com|www\.focusfeatures\.com|movies\.disney\.com)\//, slug);
+  }
+});
+
 test("pages take film dates from filmRelease, which carries the place", () => {
   for (const dir of ["app", "components"]) {
     for (const file of readdirSync(new URL(`${dir}/`, site), { recursive: true })) {

@@ -46,9 +46,11 @@ export function FilmHero({
             <span className={styles.brand}>BollyAI</span>
             <span className={styles.sep} aria-hidden="true">/</span>
             <span>{judged ? "The Verdict" : "Film facts"}</span>
-            <time className={styles.date} dateTime={film.date_modified}>
-              {formatDate(film.date_modified)}
-            </time>
+            {judged && (
+              <time className={styles.date} dateTime={film.date_modified}>
+                {formatDate(film.date_modified)}
+              </time>
+            )}
           </span>
 
           {eyebrow && <span className={styles.eyebrow}>{eyebrow}</span>}

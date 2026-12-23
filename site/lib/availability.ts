@@ -5,6 +5,7 @@ import {
   titlePage,
   titleMayNameService,
   madeForLine,
+  madeOnlyFor,
   networkLabel,
   watchLine,
   type AvailabilityRecord,
@@ -77,12 +78,12 @@ const HUB_NETWORKS: Record<string, string[]> = {
   "Prime Video": ["Amazon Prime Video", "Prime Video"]
 };
 
-// Scored shows made for a service, best first. Only shows with a Wikidata network row count, so
-// this says who a show was made for. It says nothing on where it streams in India.
+// Scored shows made for a service, best first. Only shows whose Wikidata row names no other
+// network count, so this says who a show was made for. It says nothing on where it streams in India.
 export function scoredShowsMadeFor(platform: string, all: Series[]) {
   const names = HUB_NETWORKS[platform] ?? [platform];
   return all
-    .filter((series) => networkRow(series.slug)?.networks.some((name) => names.includes(name)))
+    .filter((series) => madeOnlyFor(networkRow(series.slug), names))
     .flatMap((series) => {
       const [best] = series.seasons
         .filter((season) => season.bollymeter)

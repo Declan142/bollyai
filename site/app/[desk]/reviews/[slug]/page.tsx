@@ -69,8 +69,10 @@ export async function generateMetadata(props: { params: Promise<{ desk: string; 
 
 function creditRows(film: Film): { label: string; value: string }[] {
   const { director = [], cast = [], runtime_min = null } = film.credits ?? {};
+  // The one-line summary usually names the director already. Name them once.
+  const named = director.every((name) => film.logline.includes(name));
   return [
-    { label: director.length > 1 ? "Directors" : "Director", value: director.join(", ") },
+    { label: director.length > 1 ? "Directors" : "Director", value: named ? "" : director.join(", ") },
     { label: "Cast includes", value: cast.join(", ") },
     { label: "Running time", value: runtime_min ? `${runtime_min} minutes` : "" }
   ].filter((row) => row.value);
@@ -151,23 +153,22 @@ export default async function ReviewPage(props: { params: Promise<{ desk: string
             <section className="panel">
               <h2>About the Film</h2>
               <p>{film.logline}</p>
+              {credits.length > 0 && (
+                <>
+                  <dl className="watch-faq">
+                    {credits.map(({ label, value }) => (
+                      <div key={label}>
+                        <dt>{label}</dt>
+                        <dd>{value}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                  <p className="desk-films__note desk-films__note--after">
+                    From <a href={film.credits!.source_url}>Wikidata</a>, read {formatDate(film.credits!.fetched_at)}.
+                  </p>
+                </>
+              )}
             </section>
-            {credits.length > 0 && (
-              <section className="panel">
-                <h2>Who Made It</h2>
-                <dl className="watch-faq">
-                  {credits.map(({ label, value }) => (
-                    <div key={label}>
-                      <dt>{label}</dt>
-                      <dd>{value}</dd>
-                    </div>
-                  ))}
-                </dl>
-                <p className="desk-films__note desk-films__note--after">
-                  From <a href={film.credits!.source_url}>Wikidata</a>, read {formatDate(film.credits!.fetched_at)}.
-                </p>
-              </section>
-            )}
             {related.map(({ heading, films }) => (
               <section className="panel" key={heading}>
                 <h2>{heading}</h2>

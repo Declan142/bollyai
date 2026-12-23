@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { AnswerBlock } from "../../../components/AnswerBlock";
+import { BollyMeterDial } from "../../../components/BollyMeterDial";
 import { DateModified } from "../../../components/DateModified";
 import { JsonLd } from "../../../components/JsonLd";
 import { canonicalPlatform, serviceName } from "../../../lib/ott-feed.mjs";
@@ -40,6 +41,7 @@ export default async function OttPlatformPage(props: { params: Promise<{ platfor
   const service = serviceName(platform);
   // A thin calendar page gets the scored shows already on file. A busy one stays a calendar.
   const madeFor = entries.length <= 2 ? scoredShowsMadeFor(platform, getAllSeries()) : [];
+  const [top, ...others] = madeFor;
   const maker = platform === "Max" ? "HBO and HBO Max" : service;
   const answer = entries.length
     ? `${entries.length} ${service} release${entries.length === 1 ? "" : "s"} on the BollyAI calendar. Open the announcement to check the release region.`
@@ -87,15 +89,27 @@ export default async function OttPlatformPage(props: { params: Promise<{ platfor
         ))}
       </section>
       )}
-      {madeFor.length > 0 && (
+      {top && (
         <section className="desk-films">
           <h2>Best scored shows made for {maker}</h2>
           <p className="desk-films__note">
             Who made each show is per Wikidata, read {formatDate(networkFactsDate())}. This list does not say where a
             show streams in India today.
           </p>
+          <a className="marquee-panel marquee-panel--type" href={`/series/${top.series.slug}/`}>
+            <span className="marquee-panel__copy">
+              <h3>{top.series.title.value}</h3>
+              <span className="film-card__meta">
+                {[top.best.verdict, top.series.seasons.length > 1 && `Season ${top.best.number}`].filter(Boolean).join(", ")}
+              </span>
+              <span className="marquee-panel__line">{top.series.logline}</span>
+            </span>
+            <span className="marquee-panel__score">
+              <BollyMeterDial score={top.score} size="hero" />
+            </span>
+          </a>
           <div className="film-grid">
-            {madeFor.slice(0, SHOWN).map(({ series, best, score }) => (
+            {others.slice(0, SHOWN).map(({ series, best, score }) => (
               <a className="film-card film-card--type" href={`/series/${series.slug}/`} key={series.slug}>
                 <span className="film-card__body">
                   <strong>{series.title.value}</strong>
@@ -116,11 +130,6 @@ export default async function OttPlatformPage(props: { params: Promise<{ platfor
               </a>
             ))}
           </div>
-          {madeFor.length > SHOWN && (
-            <p className="desk-films__note desk-films__note--after">
-              The top {SHOWN} of {madeFor.length} scored shows made for {maker}.
-            </p>
-          )}
         </section>
       )}
       <nav className="mesh-links" aria-label="More release dates">
