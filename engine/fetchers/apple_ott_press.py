@@ -107,9 +107,9 @@ def title_pages(html: str, article: str) -> dict[str, str]:
 def release_day(tagline: str) -> date | None:
     if not tagline:
         raise SourceError("Apple Originals release heading is missing")
-    if re.search(r"\bseason\b|\btb[ad]\b|coming soon|to be announced|theat(?:re|er)|cinema", tagline, re.I):
+    if re.search(r"\bseason\b|\btb[ad]\b|coming soon|to be announced|theat(?:re|er|rical)|cinema", tagline, re.I):
         return None
-    match = re.fullmatch(r"(?:release|premiere) date:\s*(?:([a-z]+),\s*)?([a-z]+ \d{1,2}, \d{4})", tagline, re.I)
+    match = re.fullmatch(r"(?:release|premiere) date:\s*(?:streaming\s+)?(?:([a-z]+),\s*)?([a-z]+ \d{1,2}, \d{4})", tagline, re.I)
     if not match:
         raise SourceError(f"Unrecognised Apple release heading: {tagline}")
     try:

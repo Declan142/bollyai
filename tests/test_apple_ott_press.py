@@ -57,9 +57,15 @@ def test_official_premieres_are_confirmed_on_the_indian_streaming_listing():
         assert row["origin"] == "apple-tv-press"
 
 
-@pytest.mark.parametrize("tagline", ["Season 2 Release Date: December 2, 2026", "In theatres November 25", "Coming Soon"])
+@pytest.mark.parametrize("tagline", ["Season 2 Release Date: December 2, 2026", "In theatres November 25", "Coming Soon",
+    # Real heading, December 2026: it stopped the daily calendar for two weeks.
+    "Release Date: Select US theatrical February 19, 2027; Select UK theatrical and Apple TV on February 26, 2027"])
 def test_season_renewal_theatre_and_undated_windows_are_not_initial_streaming_premieres(tagline):
     assert release_day(tagline) is None
+
+
+def test_a_streaming_label_before_the_date_is_read_as_that_date():
+    assert release_day("Release Date: Streaming October 16, 2026") == date(2026, 10, 16)
 
 
 @pytest.mark.parametrize("tagline", ["", "Saturday November", "Release Date: Monday, December 4, 2026"])
