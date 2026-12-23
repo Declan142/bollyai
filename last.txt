@@ -4,7 +4,8 @@ Did:
   - OTT calendar now covers 21 December 2026 to 3 January 2027 from official and trade sources; week pages 52 and 53 added.
   - Fixed the two Apple heading shapes that had stopped the daily calendar job since 10 December (engine/fetchers).
   - Renewal status of 80 shows checked on 24 December; a new season never borrows an older season's score.
-  - Film dates: a US date is shown only when Wikidata and the film box on Wikipedia agree, or a studio page states it. 58 films show a date, 14 show none. India dates are not used: Wikidata's India rows mostly repeat the US day.
+  - Film dates: a US date is shown only when Wikidata and the film box on Wikipedia agree, or a studio page states it. 69 films show a date, 3 show none. India dates are not used: Wikidata's India rows mostly repeat the US day.
+  - Second release at 05:09 IST, commit afb676e7: eleven films got their US date back from the studio's own page (Disney, A24, Focus, Warner Bros, Netflix, Marvel), each equal to the day in Wikipedia's film box. Data, one script and one test changed; no page code.
   - Films without a score are "Film facts", not a review, with a true browser title, cast, director and running time.
   - Platform pages with few listings show the best scored shows made only for that service.
   - 1,964 episode blurbs cut in mid-sentence now end at their last full sentence; the drafting script is fixed too.
@@ -20,20 +21,22 @@ Artefacts:
   - site/lib/made-for.test.mjs
   - site/lib/blurb.test.mjs
 Verification:
-  - python3 -m pytest -q -> PASS: 608 tests passed on 303b40d9 (04:26 IST).
+  - python3 -m pytest -q -> PASS: 608 tests passed on 303b40d9 (04:26 IST), and 608 tests passed again on the content of afb676e7 (05:06 IST).
   - node --test site/lib -> PASS: 35 tests passed.
   - npm run build -> PASS: 6868 files, 768 asset references, 0 missing.
   - design review by a separate reviewer -> PASS: verified at 7.5 of 10, exactly on the bar (6.1, 7.0 and 7.4 in earlier rounds; the old live site scored 5.8).
   - live domain -> PASS: verified, 12 pages carry the same text as the scored build and 60 of 60 random sitemap addresses answer 200.
   - Cloudflare deployment 87002cc6-ab8b-4bf8-bd78-525ee91e2209 -> PASS: verified as production, latest stage success, commit 303b40d9.
+  - Cloudflare deployment 12b03878-4b66-40ed-879f-ec0f0b2e246a -> PASS: verified as production, latest stage success, commit afb676e7.
+  - Live check of the second release -> PASS: verified 37 of 37 changed pages and 40 of 40 random pages, 200 and same text as the build (05:10 IST).
 Open issues:
   - The site does not refresh by itself: the Cloudflare key used by the GitHub jobs has been refused since 17 November and the failure alerts are silent. A new key can only be made by the owner.
-  - Seven films lost a correct date under the two-source rule: Inside Out 2 (14 June 2024) and Moana 2 (27 November 2024) can be filled from Disney's own pages; also A Minecraft Movie, KPop Demon Hunters, Apex, The Rip, The Punisher: One Last Kill.
+  - Three films show no date: The Long Walk (the studio page would not open), Peaky Blinders: The Immortal Man (Netflix names no country for 6 March 2026), The Voice of Hind Rajab (only trade reports of 17 December 2025).
   - The footer says the owner edits and signs every verdict. That is not how the site is made; the wording is the owner's decision.
   - All box-office pages still say "Early estimates awaited", also for films of 2025. /ott/peacock/ is empty.
   - IndexNow was skipped on this release.
-Next step suggested: put the new Cloudflare key into the GitHub secret, run daily-refresh once by hand, then fill the seven film dates in the next regular build.
+Next step suggested: put the new Cloudflare key into the GitHub secret, then run daily-refresh once by hand.
 Network URLs:
   - https://bollyai.in/
   - https://bollyai.in/ott/calendar/
-  - https://87002cc6.bollyai-in.pages.dev
+  - https://12b03878.bollyai-in.pages.dev
