@@ -151,7 +151,7 @@ function resolvePoster(series: Series): Series {
   if (!src.startsWith("/")) return series;
   const onDisk = path.join(publicDir, src.replace(/^\//, ""));
   if (fs.existsSync(onDisk)) return attachPosterVariants(series);
-  return { ...series, poster: { ...series.poster, src: SERIES_POSTER_FALLBACK } };
+  return { ...series, poster: { ...series.poster, src: SERIES_POSTER_FALLBACK, alt: `${series.title.value} poster` } };
 }
 
 // Blurbs show on the show, season, episode and home pages, and in the page data for search engines,

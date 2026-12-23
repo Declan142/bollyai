@@ -63,10 +63,12 @@ export default async function BoxOfficePage(props: { params: Promise<{ desk: str
         showMeter={false}
       />
       <section className="content-sections">
-        <section className="panel">
-          <h2>Day-wise India Nett</h2>
-          <DayWiseTable rows={film.box_office.day_rows} />
-        </section>
+        {film.box_office.day_rows.length > 0 && (
+          <section className="panel">
+            <h2>Day-wise India Nett</h2>
+            <DayWiseTable rows={film.box_office.day_rows} />
+          </section>
+        )}
         <section className="panel">
           <h2>Trajectory</h2>
           <TrajectoryChart rows={film.box_office.day_rows} title={film.title.value} />
