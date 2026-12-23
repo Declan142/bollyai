@@ -1,4 +1,4 @@
-import { getAllFilms, type Film, type MoneyRange } from "./data";
+import { filmRelease, getAllFilms, type Film, type MoneyRange } from "./data";
 import type { ComparatorDayPoint, ComparatorFilmOption, ToolFilmOption, ToolMoneyRange } from "./tool-math";
 
 function toToolRange(range: MoneyRange | null | undefined): ToolMoneyRange | null {
@@ -9,7 +9,7 @@ function toToolRange(range: MoneyRange | null | undefined): ToolMoneyRange | nul
 }
 
 function filmYear(film: Film): string {
-  return film.release_date.value.slice(0, 4);
+  return filmRelease(film)?.date.slice(0, 4) ?? "";
 }
 
 function baseFilmOption(film: Film): ToolFilmOption {
@@ -18,7 +18,7 @@ function baseFilmOption(film: Film): ToolFilmOption {
     title: film.title.value,
     year: filmYear(film),
     industry: film.canonical_industry,
-    releaseDate: film.release_date.value,
+    release: filmRelease(film),
     dateModified: film.date_modified,
     status: film.status,
     posterSrc: film.poster.src,
@@ -79,7 +79,7 @@ export function getComparatorFilmOptions(): ComparatorFilmOption[] {
   return getAllFilms()
     .map((film) => ({
       ...baseFilmOption(film),
-      optionLabel: `${film.title.value} (${filmYear(film)})`,
+      optionLabel: filmYear(film) ? `${film.title.value} (${filmYear(film)})` : film.title.value,
       dayPoints: dayPointsForFilm(film)
     }))
     .filter((film) => film.dayPoints.length > 0)

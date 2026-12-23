@@ -549,6 +549,9 @@
   gap: clamp(32px, 6vw, 74px);
 }
 
+/* When no episode is recent enough for the left block, the lists take the whole row. */
+.discovery > :only-child { grid-column: 1 / -1; }
+
 .deepReads,
 .watchLists { min-width: 0; }
 

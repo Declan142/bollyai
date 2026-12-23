@@ -25,7 +25,7 @@ export type ToolFilmOption = {
   title: string;
   year: string;
   industry: string;
-  releaseDate: string;
+  release: { date: string; label: string; where: string } | null;
   dateModified: string;
   status: string;
   posterSrc: string;

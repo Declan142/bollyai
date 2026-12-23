@@ -20,9 +20,10 @@
     "confidence": "verified"
   },
   "release_date": {
-    "value": "2026-03-18",
-    "source": "wikidata",
-    "fetched_at": "2026-06-08T00:30:00+05:30",
+    "value": "2026-03-20",
+    "place": "US",
+    "source": "https://www.wikidata.org/wiki/Q107105860#P577",
+    "fetched_at": "2026-12-24T03:35:18+05:30",
     "confidence": "verified"
   },
   "status": "released",
@@ -81,5 +82,23 @@
     "attribution": "Poster © its producers. Used for criticism and review under fair dealing (Sec 52(1)(a)). Takedown: bollyai.in/takedown"
   },
   "_quarantine": [],
-  "date_modified": "2026-06-08T00:30:00+05:30"
+  "date_modified": "2026-06-08T00:30:00+05:30",
+  "credits": {
+    "source": "wikidata",
+    "source_url": "https://www.wikidata.org/wiki/Q107105860",
+    "fetched_at": "2026-12-24T03:35:18+05:30",
+    "director": [
+      "Phil Lord",
+      "Christopher Miller"
+    ],
+    "cast": [
+      "Ryan Gosling",
+      "Sandra Hüller",
+      "Milana Vayntrub",
+      "Lionel Boyce",
+      "Ken Leung",
+      "Liz Kingsman"
+    ],
+    "runtime_min": 156
+  }
 }

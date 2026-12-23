@@ -21,8 +21,9 @@
   },
   "release_date": {
     "value": "2026-04-24",
-    "source": "wikidata",
-    "fetched_at": "2026-06-25T02:14:22.544725+05:30",
+    "place": "India",
+    "source": "https://www.wikidata.org/wiki/Q132672651#P577",
+    "fetched_at": "2026-12-24T03:35:18+05:30",
     "confidence": "verified"
   },
   "status": "released",
@@ -77,5 +78,19 @@
   "ott": null,
   "poster": null,
   "_quarantine": [],
-  "date_modified": "2026-06-25T02:14:22.544725+05:30"
+  "date_modified": "2026-06-25T02:14:22.544725+05:30",
+  "credits": {
+    "source": "wikidata",
+    "source_url": "https://www.wikidata.org/wiki/Q132672651",
+    "fetched_at": "2026-12-24T03:35:18+05:30",
+    "director": [
+      "Baltasar Kormákur"
+    ],
+    "cast": [
+      "Taron Egerton",
+      "Eric Bana",
+      "Charlize Theron"
+    ],
+    "runtime_min": 95
+  }
 }

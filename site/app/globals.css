@@ -364,6 +364,14 @@ p {
   color: var(--text-dim);
 }
 
+.panel > h2 + :is(.film-grid, .watch-faq) {
+  margin-top: 18px;
+}
+
+.desk-films__note--after {
+  margin: 16px 0 0;
+}
+
 .film-grid {
   display: grid;
   gap: 14px;
@@ -391,7 +399,7 @@ p {
   padding: 18cqi 9cqi 0;
   color: var(--text);
   font-family: var(--font-display);
-  font-size: 14cqi;
+  font-size: 12.5cqi; /* the largest size at which a long single word still fits */
   font-weight: 420;
   line-height: 1.04;
   text-wrap: balance;
@@ -639,7 +647,8 @@ p {
   gap: 10px;
 }
 
-.calendar-list + .mesh-links {
+.calendar-list + .mesh-links,
+.desk-films + .mesh-links {
   margin-top: 24px;
 }
 

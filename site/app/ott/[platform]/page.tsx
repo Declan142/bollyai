@@ -4,10 +4,13 @@ import { DateModified } from "../../../components/DateModified";
 import { JsonLd } from "../../../components/JsonLd";
 import { canonicalPlatform, serviceName } from "../../../lib/ott-feed.mjs";
 import { formatDate, getOttCalendar, getOttPlatforms, platformSlug } from "../../../lib/data";
-import { languageName } from "../../../lib/series";
+import { networkFactsDate, scoredShowsMadeFor } from "../../../lib/availability";
+import { getAllSeries, languageName } from "../../../lib/series";
 import { pageSeo } from "../../../lib/seo";
 
 export const dynamicParams = false;
+
+const SHOWN = 24; // eight rows on a wide screen
 
 export function generateStaticParams() {
   return getOttPlatforms().map((platform) => ({ platform: platformSlug(platform) }));
@@ -35,6 +38,9 @@ export default async function OttPlatformPage(props: { params: Promise<{ platfor
   const entries = calendar.entries.filter((entry) => canonicalPlatform(entry.platform) === platform);
   const latest = entries.map((entry) => entry.fetched_at).sort().at(-1) ?? calendar.generated_at;
   const service = serviceName(platform);
+  // A thin calendar page gets the scored shows already on file. A busy one stays a calendar.
+  const madeFor = entries.length <= 2 ? scoredShowsMadeFor(platform, getAllSeries()) : [];
+  const maker = platform === "Max" ? "HBO and HBO Max" : service;
   const answer = entries.length
     ? `${entries.length} ${service} release${entries.length === 1 ? "" : "s"} on the BollyAI calendar. Open the announcement to check the release region.`
     : `No dated ${service} release is on the BollyAI calendar right now. A date appears once the platform announces it or two trade publications report it.`;
@@ -60,6 +66,7 @@ export default async function OttPlatformPage(props: { params: Promise<{ platfor
         <DateModified value={latest} />
       </section>
 
+      {entries.length > 0 && (
       <section className="calendar-list">
         {entries.map((entry) => (
           <article className="calendar-row" data-desk={entry.industry} key={`${entry.qid}-${entry.release_date}`}>
@@ -79,6 +86,43 @@ export default async function OttPlatformPage(props: { params: Promise<{ platfor
           </article>
         ))}
       </section>
+      )}
+      {madeFor.length > 0 && (
+        <section className="desk-films">
+          <h2>Best scored shows made for {maker}</h2>
+          <p className="desk-films__note">
+            Who made each show is per Wikidata, read {formatDate(networkFactsDate())}. This list does not say where a
+            show streams in India today.
+          </p>
+          <div className="film-grid">
+            {madeFor.slice(0, SHOWN).map(({ series, best, score }) => (
+              <a className="film-card film-card--type" href={`/series/${series.slug}/`} key={series.slug}>
+                <span className="film-card__body">
+                  <strong>{series.title.value}</strong>
+                  <span className="film-card__meta">
+                    {series.seasons.length === 1 ? "1 season" : `${series.seasons.length} seasons`} covered
+                  </span>
+                  {best.verdict && (
+                    <span className="film-card__meta">
+                      {best.verdict}
+                      {series.seasons.length > 1 ? `, Season ${best.number}` : ""}
+                    </span>
+                  )}
+                </span>
+                <span className="film-card__score">
+                  {score.toFixed(1)}
+                  <small>/10 BollyMeter</small>
+                </span>
+              </a>
+            ))}
+          </div>
+          {madeFor.length > SHOWN && (
+            <p className="desk-films__note desk-films__note--after">
+              The top {SHOWN} of {madeFor.length} scored shows made for {maker}.
+            </p>
+          )}
+        </section>
+      )}
       <nav className="mesh-links" aria-label="More release dates">
         <a href="/ott/calendar/">Full streaming calendar</a>
       </nav>

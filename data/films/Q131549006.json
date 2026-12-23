@@ -21,8 +21,9 @@
   },
   "release_date": {
     "value": "2025-12-25",
-    "source": "wikidata",
-    "fetched_at": "2026-06-25T02:14:22.544725+05:30",
+    "place": "US",
+    "source": "https://www.wikidata.org/wiki/Q131549006#P577",
+    "fetched_at": "2026-12-24T03:35:18+05:30",
     "confidence": "verified"
   },
   "status": "released",
@@ -77,5 +78,22 @@
   "ott": null,
   "poster": null,
   "_quarantine": [],
-  "date_modified": "2026-06-25T02:14:22.544725+05:30"
+  "date_modified": "2026-06-25T02:14:22.544725+05:30",
+  "credits": {
+    "source": "wikidata",
+    "source_url": "https://www.wikidata.org/wiki/Q131549006",
+    "fetched_at": "2026-12-24T03:35:18+05:30",
+    "director": [
+      "Tom Gormican"
+    ],
+    "cast": [
+      "Jack Black",
+      "Paul Rudd",
+      "Daniela Melchior",
+      "Thandiwe Newton",
+      "Steve Zahn",
+      "Selton Mello"
+    ],
+    "runtime_min": null
+  }
 }

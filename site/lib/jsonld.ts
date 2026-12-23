@@ -1,6 +1,6 @@
 import { indiaAnswer, seasonFacts } from "./availability";
 import type { Film } from "./data";
-import { formatDate } from "./data";
+import { filmRelease, formatDate } from "./data";
 import type { Series, SeriesSeason, EpisodeReview } from "./series";
 import type { Ending } from "./endings";
 import type { Prediction } from "./predictions";
@@ -18,6 +18,19 @@ export function breadcrumbJsonLd(items: Array<{ name: string; url: string }>) {
       name: item.name,
       item: `${siteUrl}${item.url}`
     }))
+  };
+}
+
+// Same date and country as the page shows. No labelled date on the page, none here.
+export function releaseSchema(release: { date: string; where: string } | null) {
+  if (!release) return {};
+  return {
+    datePublished: release.date,
+    releasedEvent: {
+      "@type": "PublicationEvent",
+      startDate: release.date,
+      location: { "@type": "Country", name: release.where === "the US" ? "United States" : release.where }
+    }
   };
 }
 
@@ -45,7 +58,7 @@ export function reviewJsonLd(film: Film) {
     itemReviewed: {
       "@type": "Movie",
       name: film.title.value,
-      datePublished: film.release_date.value,
+      ...releaseSchema(filmRelease(film)),
       identifier: film.qid.value,
       sameAs: `https://www.wikidata.org/wiki/${film.qid.value}`
     },

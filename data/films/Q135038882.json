@@ -14,16 +14,17 @@
     "confidence": "verified"
   },
   "original_language": {
-    "value": "en",
-    "source": "wikidata",
-    "fetched_at": "2026-06-25T02:14:22.544725+05:30",
+    "value": "ar",
+    "source": "https://www.wikidata.org/wiki/Q135038882#P364",
+    "fetched_at": "2026-12-24T03:35:18+05:30",
     "confidence": "verified"
   },
   "release_date": {
-    "value": "2025-11-26",
-    "source": "wikidata",
-    "fetched_at": "2026-06-25T02:14:22.544725+05:30",
-    "confidence": "verified"
+    "value": null,
+    "place": null,
+    "source": "https://www.wikidata.org/wiki/Q135038882#P577",
+    "fetched_at": "2026-12-24T03:35:18+05:30",
+    "confidence": "unverified"
   },
   "status": "released",
   "logline": "2025 film directed by Kaouther Ben Hania",
@@ -77,5 +78,20 @@
   "ott": null,
   "poster": null,
   "_quarantine": [],
-  "date_modified": "2026-06-25T02:14:22.544725+05:30"
+  "date_modified": "2026-06-25T02:14:22.544725+05:30",
+  "credits": {
+    "source": "wikidata",
+    "source_url": "https://www.wikidata.org/wiki/Q135038882",
+    "fetched_at": "2026-12-24T03:35:18+05:30",
+    "director": [
+      "Kaouther Ben Hania"
+    ],
+    "cast": [
+      "Amer Hlehel",
+      "Clara Khoury",
+      "Motaz Malhees",
+      "Saja Kilani"
+    ],
+    "runtime_min": 89
+  }
 }

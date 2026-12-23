@@ -36,7 +36,16 @@ export type Film = {
   canonical_industry: DeskSlug;
   title: SourceValue<string>;
   original_language: SourceValue<string>;
-  release_date: SourceValue<string>;
+  // The date and the country it belongs to travel together. No India or US date on file: both null.
+  release_date: SourceValue<string | null> & { place: "India" | "US" | null };
+  credits?: {
+    source: string;
+    source_url: string;
+    fetched_at: string;
+    director: string[];
+    cast: string[];
+    runtime_min: number | null;
+  };
   status: "upcoming" | "live" | "released" | "ott";
   date_modified: string;
   logline: string;
@@ -585,12 +594,23 @@ export function filmHome(film: Film): string | null {
   return film.ott?.platform.value ? serviceName(film.ott.platform.value) : null;
 }
 
+// A release date is shown only with its country. A date without one is not a fact a reader can use.
+export function filmRelease(film: Film): { date: string; label: string; where: string } | null {
+  const { value, place } = film.release_date;
+  if (!value || !place) return null;
+  return { date: value, label: `${place} release`, where: place === "US" ? "the US" : place };
+}
+
 // One plain sentence on a film with no score: when it came out and where it streams.
 export function filmFactLine(film: Film): string {
   const home = filmHome(film);
-  const date = formatDate(film.release_date.value);
-  const opening = new Date(film.release_date.value).getTime() > Date.now() ? "is set for release on" : "came out on";
-  return `${film.title.value} ${opening} ${date}${home ? ` and streams on ${home} (not India-specific)` : ""}.`;
+  const release = filmRelease(film);
+  const facts = [
+    release &&
+      `${new Date(release.date).getTime() > Date.now() ? "is set for release" : "was released"} in ${release.where} on ${formatDate(release.date)}`,
+    home && `streams on ${home} (not India-specific)`
+  ].filter(Boolean);
+  return facts.length ? `${film.title.value} ${facts.join(" and ")}.` : "";
 }
 
 export function budgetDisplay(film: Film): string {

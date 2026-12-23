@@ -1,5 +1,5 @@
 import type { Film } from "../lib/data";
-import { budgetDisplay, filmHome, formatCrore, formatDate } from "../lib/data";
+import { budgetDisplay, filmHome, filmRelease, formatCrore, formatDate } from "../lib/data";
 import { languageName } from "../lib/series";
 import { BollyMeterDial } from "./BollyMeterDial";
 import { DateModified } from "./DateModified";
@@ -18,7 +18,7 @@ export function FilmHero({
   showMeter = true
 }: {
   film: Film;
-  eyebrow: string;
+  eyebrow?: string;
   answer: string;
   showMeter?: boolean;
 }) {
@@ -27,11 +27,14 @@ export function FilmHero({
   const budget = film.budget?.first_party === true ? budgetDisplay(film) : null;
   const posterless = isPosterless(film.poster.src);
   const home = filmHome(film);
+  const release = filmRelease(film);
+  // A page with neither a score nor a trade rung holds facts only, and must not be billed as a verdict.
+  const judged = film.bollymeter !== null || film.verdict.ladder_rung !== null;
   // The ladder is drawn only when it can say something: a rung on file, or a run still open.
   const showLadder = film.verdict.ladder_rung !== null || film.status === "live";
 
   return (
-    <section className={styles.hero} data-desk={film.canonical_industry} aria-label={`${film.title.value} verdict`}>
+    <section className={styles.hero} data-desk={film.canonical_industry} aria-label={`${film.title.value} ${judged ? "verdict" : "film facts"}`}>
       <div className={styles.ambient} aria-hidden="true">
         {!posterless && <img src={film.poster.src} alt="" decoding="async" loading="eager" />}
       </div>
@@ -42,13 +45,13 @@ export function FilmHero({
           <span className={styles.masthead}>
             <span className={styles.brand}>BollyAI</span>
             <span className={styles.sep} aria-hidden="true">/</span>
-            <span>The Verdict</span>
+            <span>{judged ? "The Verdict" : "Film facts"}</span>
             <time className={styles.date} dateTime={film.date_modified}>
               {formatDate(film.date_modified)}
             </time>
           </span>
 
-          <span className={styles.eyebrow}>{eyebrow}</span>
+          {eyebrow && <span className={styles.eyebrow}>{eyebrow}</span>}
 
           <h1 className={styles.title}>{film.title.value}</h1>
 
@@ -82,27 +85,31 @@ export function FilmHero({
 
           {!posterless && (
             <div className={styles.facts}>
-              <span>{formatDate(film.release_date.value)}</span>
+              {release && <span>{release.label} {formatDate(release.date)}</span>}
               <span>{languageName(film.original_language.value)}</span>
               {budget && <span>Budget {budget}</span>}
             </div>
           )}
 
-          <ul className={styles.honesty} aria-label="Why you can trust this">
-            <li>Disclosed AI critic</li>
-            {hasBo && <li>Cited box office</li>}
-            <li>No fake ratings</li>
-          </ul>
+          {(judged || hasBo) && (
+            <ul className={styles.honesty} aria-label="Why you can trust this">
+              <li>Disclosed AI critic</li>
+              {hasBo && <li>Cited box office</li>}
+              <li>No fake ratings</li>
+            </ul>
+          )}
 
           <DateModified value={film.date_modified} />
         </div>
 
         {posterless ? (
           <dl className={styles.sheet}>
-            <div>
-              <dt>Release date</dt>
-              <dd>{formatDate(film.release_date.value)}</dd>
-            </div>
+            {release && (
+              <div>
+                <dt>{release.label}</dt>
+                <dd>{formatDate(release.date)}</dd>
+              </div>
+            )}
             {home && (
               <div>
                 <dt>Streams on</dt>

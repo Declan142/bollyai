@@ -21,8 +21,9 @@
   },
   "release_date": {
     "value": "2025-11-07",
-    "source": "wikidata",
-    "fetched_at": "2026-06-13T00:00:00+05:30",
+    "place": "India",
+    "source": "https://www.wikidata.org/wiki/Q124393045#P577",
+    "fetched_at": "2026-12-24T03:35:18+05:30",
     "confidence": "verified"
   },
   "status": "ott",
@@ -95,5 +96,22 @@
   },
   "poster": null,
   "_quarantine": [],
-  "date_modified": "2026-06-13T00:00:00+05:30"
+  "date_modified": "2026-06-13T00:00:00+05:30",
+  "credits": {
+    "source": "wikidata",
+    "source_url": "https://www.wikidata.org/wiki/Q124393045",
+    "fetched_at": "2026-12-24T03:35:18+05:30",
+    "director": [
+      "Guillermo del Toro"
+    ],
+    "cast": [
+      "Oscar Isaac",
+      "Jacob Elordi",
+      "Mia Goth",
+      "Christoph Waltz",
+      "Charles Dance",
+      "David Bradley"
+    ],
+    "runtime_min": 149
+  }
 }

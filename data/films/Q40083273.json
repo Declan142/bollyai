@@ -20,10 +20,11 @@
     "confidence": "verified"
   },
   "release_date": {
-    "value": "2025-04-04",
-    "source": "wikidata",
-    "fetched_at": "2026-06-13T00:00:00+05:30",
-    "confidence": "verified"
+    "value": null,
+    "place": null,
+    "source": "https://www.wikidata.org/wiki/Q40083273#P577",
+    "fetched_at": "2026-12-24T03:35:18+05:30",
+    "confidence": "unverified"
   },
   "status": "ott",
   "logline": "Jared Hess directs a live-action adventure comedy based on Mojang Minecraft, with outsiders pulled into the cubic Overworld and helped by Steve. Critics are mixed-to-negative, while audience response and box office are stronger.",
@@ -95,5 +96,26 @@
   },
   "poster": null,
   "_quarantine": [],
-  "date_modified": "2026-06-13T00:00:00+05:30"
+  "date_modified": "2026-06-13T00:00:00+05:30",
+  "credits": {
+    "source": "wikidata",
+    "source_url": "https://www.wikidata.org/wiki/Q40083273",
+    "fetched_at": "2026-12-24T03:35:18+05:30",
+    "director": [
+      "Peter Sollett",
+      "Jared Hess",
+      "Shawn Levy",
+      "Rob McElhenney",
+      "Jared and Jerusha Hess"
+    ],
+    "cast": [
+      "Jack Black",
+      "Jason Momoa",
+      "Emma Myers",
+      "Danielle Brooks",
+      "Sebastian Eugene Hansen",
+      "Jennifer Coolidge"
+    ],
+    "runtime_min": 101
+  }
 }

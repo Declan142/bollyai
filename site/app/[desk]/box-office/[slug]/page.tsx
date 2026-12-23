@@ -45,6 +45,8 @@ export default async function BoxOfficePage(props: { params: Promise<{ desk: str
     notFound();
   }
 
+  // A row that is still waiting for its number is a placeholder, not a day of box office.
+  const dayRows = film.box_office.day_rows.filter((row) => row.net_inr_cr.value !== null);
   const net = film.box_office.totals.india_net_inr_cr.value;
   const deskLabel = getDesk(film.canonical_industry)?.label ?? film.canonical_industry;
 
@@ -63,10 +65,10 @@ export default async function BoxOfficePage(props: { params: Promise<{ desk: str
         showMeter={false}
       />
       <section className="content-sections">
-        {film.box_office.day_rows.length > 0 && (
+        {dayRows.length > 0 && (
           <section className="panel">
             <h2>Day-wise India Nett</h2>
-            <DayWiseTable rows={film.box_office.day_rows} />
+            <DayWiseTable rows={dayRows} />
           </section>
         )}
         <section className="panel">

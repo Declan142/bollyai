@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import { DeskTint } from "../../../../components/DeskTint";
 import { FilmHero } from "../../../../components/FilmHero";
 import { JsonLd } from "../../../../components/JsonLd";
-import { filmHome, formatDate, getAllFilms, getFilm } from "../../../../lib/data";
+import { filmFactLine, filmHome, getAllFilms, getFilm } from "../../../../lib/data";
 import { getDesk } from "../../../../lib/desks";
 import { breadcrumbJsonLd } from "../../../../lib/jsonld";
 import { pageSeo } from "../../../../lib/seo";
@@ -51,7 +51,7 @@ export default async function UpcomingPage(props: { params: Promise<{ desk: stri
       <FilmHero
         film={film}
         eyebrow="Upcoming and buildup archive"
-        answer={`${film.title.value} released on ${formatDate(film.release_date.value)}. This durable buildup page keeps the pre-release trail and links to the review plus day-wise tracker.`}
+        answer={`${filmFactLine(film)} This durable buildup page keeps the pre-release trail and links to the review plus day-wise tracker.`}
         showMeter={false}
       />
       <section className="content-sections">

@@ -21,8 +21,9 @@
   },
   "release_date": {
     "value": "2026-04-24",
-    "source": "wikidata",
-    "fetched_at": "2026-06-13T00:00:00+05:30",
+    "place": "India",
+    "source": "https://www.wikidata.org/wiki/Q116677364#P577",
+    "fetched_at": "2026-12-24T03:35:18+05:30",
     "confidence": "verified"
   },
   "status": "released",
@@ -80,5 +81,22 @@
   "ott": null,
   "poster": null,
   "_quarantine": [],
-  "date_modified": "2026-06-13T00:00:00+05:30"
+  "date_modified": "2026-06-13T00:00:00+05:30",
+  "credits": {
+    "source": "wikidata",
+    "source_url": "https://www.wikidata.org/wiki/Q116677364",
+    "fetched_at": "2026-12-24T03:35:18+05:30",
+    "director": [
+      "Antoine Fuqua"
+    ],
+    "cast": [
+      "Jaafar Jackson",
+      "Colman Domingo",
+      "Nia Long",
+      "Miles Teller",
+      "Joseph David-Jones",
+      "Laura Harrier"
+    ],
+    "runtime_min": 127
+  }
 }

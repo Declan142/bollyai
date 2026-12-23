@@ -210,7 +210,9 @@ def seed_films(dry_run: bool = False) -> tuple[list[dict], list[str]]:
             "canonical_industry": "hollywood",
             "title": source_value(title),
             "original_language": source_value("en"),
-            "release_date": source_value(release_date),
+            # The query does not say which country a date is for, and pages never show a date without one.
+            # scripts/batch/film_facts_wikidata.py fills date and place together.
+            "release_date": {**source_value(None, confidence="unverified"), "place": None},
             "status": status,
             "logline": logline,
             "budget": None,

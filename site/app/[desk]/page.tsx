@@ -6,7 +6,7 @@ import { DeskTint } from "../../components/DeskTint";
 import { FilmCard } from "../../components/FilmCard";
 import { isPosterless } from "../../components/PosterImage";
 import { DESK_SLUGS, getDesk } from "../../lib/desks";
-import { filmHome, formatDate, getFilmsByDesk, getLatestModified } from "../../lib/data";
+import { filmHome, filmRelease, formatDate, getFilmsByDesk, getLatestModified } from "../../lib/data";
 import { pageSeo } from "../../lib/seo";
 
 export const dynamicParams = false;
@@ -34,6 +34,7 @@ export default async function DeskHub(props: { params: Promise<{ desk: string }>
 
   const films = getFilmsByDesk(params.desk);
   const [lead, ...rest] = films;
+  const leadRelease = lead && filmRelease(lead);
 
   return (
     <DeskTint desk={desk.slug} className="page-shell">
@@ -56,8 +57,12 @@ export default async function DeskHub(props: { params: Promise<{ desk: string }>
             <span className="marquee-panel__copy">
               <h2>{lead.title.value}</h2>
               <span className="film-card__meta">
-                {formatDate(lead.release_date.value)}
-                {filmHome(lead) ? `, streams on ${filmHome(lead)} (not India-specific)` : ""}
+                {[
+                  leadRelease && `${leadRelease.label} ${formatDate(leadRelease.date)}`,
+                  filmHome(lead) && `streams on ${filmHome(lead)} (not India-specific)`
+                ]
+                  .filter(Boolean)
+                  .join(", ")}
               </span>
               <span className="marquee-panel__line">{lead.logline}</span>
               {lead.verdict.ladder_rung && <span className="pill">{lead.verdict.ladder_rung}</span>}
@@ -80,7 +85,7 @@ export default async function DeskHub(props: { params: Promise<{ desk: string }>
                 )}
                 <div className="film-grid">
                   {list.map((film) => (
-                    <FilmCard key={film.slug} film={film} type="box-office" />
+                    <FilmCard key={film.slug} film={film} type={film.box_office.totals.india_net_inr_cr.value && !film.bollymeter ? "box-office" : "review"} />
                   ))}
                 </div>
               </section>

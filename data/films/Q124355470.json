@@ -20,10 +20,11 @@
     "confidence": "verified"
   },
   "release_date": {
-    "value": "2026-03-06",
-    "source": "wikidata",
-    "fetched_at": "2026-06-25T02:14:22.544725+05:30",
-    "confidence": "verified"
+    "value": null,
+    "place": null,
+    "source": "https://www.wikidata.org/wiki/Q124355470#P577",
+    "fetched_at": "2026-12-24T03:35:18+05:30",
+    "confidence": "unverified"
   },
   "status": "ott",
   "logline": "2026 British film directed by Tom Harper",
@@ -92,5 +93,22 @@
   },
   "poster": null,
   "_quarantine": [],
-  "date_modified": "2026-12-24T01:31:00+05:30"
+  "date_modified": "2026-12-24T01:31:00+05:30",
+  "credits": {
+    "source": "wikidata",
+    "source_url": "https://www.wikidata.org/wiki/Q124355470",
+    "fetched_at": "2026-12-24T03:35:18+05:30",
+    "director": [
+      "Tom Harper"
+    ],
+    "cast": [
+      "Cillian Murphy",
+      "Rebecca Ferguson",
+      "Stephen Graham",
+      "Tim Roth",
+      "Sophie Rundle",
+      "Ned Dennehy"
+    ],
+    "runtime_min": 112
+  }
 }

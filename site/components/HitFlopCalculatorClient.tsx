@@ -104,7 +104,7 @@ export function HitFlopCalculatorClient({ films }: { films: ToolFilmOption[] }) 
           <select value={selectedFilm.slug} onChange={(event) => setFilmSlug(event.target.value)}>
             {films.map((film) => (
               <option value={film.slug} key={film.slug}>
-                {film.title} ({film.year})
+                {film.year ? `${film.title} (${film.year})` : film.title}
               </option>
             ))}
           </select>

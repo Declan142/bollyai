@@ -20,10 +20,11 @@
     "confidence": "verified"
   },
   "release_date": {
-    "value": "2024-06-14",
-    "source": "wikidata",
-    "fetched_at": "2026-06-13T00:00:00+05:30",
-    "confidence": "verified"
+    "value": null,
+    "place": null,
+    "source": "https://www.wikidata.org/wiki/Q113877606#P577",
+    "fetched_at": "2026-12-24T03:35:18+05:30",
+    "confidence": "unverified"
   },
   "status": "ott",
   "logline": "Pixar follows Riley at thirteen as Anxiety and other new emotions disrupt Headquarters during a hockey-camp transition. Reviews are positive, and box office coverage frames it as a record-setting animated sequel.",
@@ -95,5 +96,15 @@
   },
   "poster": null,
   "_quarantine": [],
-  "date_modified": "2026-06-13T00:00:00+05:30"
+  "date_modified": "2026-06-13T00:00:00+05:30",
+  "credits": {
+    "source": "wikidata",
+    "source_url": "https://www.wikidata.org/wiki/Q113877606",
+    "fetched_at": "2026-12-24T03:35:18+05:30",
+    "director": [
+      "Kelsey Mann"
+    ],
+    "cast": [],
+    "runtime_min": 96
+  }
 }

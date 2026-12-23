@@ -20,9 +20,10 @@
     "confidence": "verified"
   },
   "release_date": {
-    "value": "2025-11-05",
-    "source": "wikidata",
-    "fetched_at": "2026-06-25T02:14:22.544725+05:30",
+    "value": "2025-11-14",
+    "place": "India",
+    "source": "https://www.wikidata.org/wiki/Q125449414#P577",
+    "fetched_at": "2026-12-24T03:35:18+05:30",
     "confidence": "verified"
   },
   "status": "released",
@@ -77,5 +78,22 @@
   "ott": null,
   "poster": null,
   "_quarantine": [],
-  "date_modified": "2026-06-25T02:14:22.544725+05:30"
+  "date_modified": "2026-06-25T02:14:22.544725+05:30",
+  "credits": {
+    "source": "wikidata",
+    "source_url": "https://www.wikidata.org/wiki/Q125449414",
+    "fetched_at": "2026-12-24T03:35:18+05:30",
+    "director": [
+      "Edgar Wright"
+    ],
+    "cast": [
+      "Glen Powell",
+      "Josh Brolin",
+      "Katy O'Brian",
+      "Daniel Ezra",
+      "Karl Glusman",
+      "Lee Pace"
+    ],
+    "runtime_min": 133
+  }
 }

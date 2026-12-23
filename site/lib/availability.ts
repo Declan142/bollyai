@@ -70,6 +70,30 @@ export function originalNetwork(series: Series): OriginalNetwork {
   return { label: series.platform.value, sourced: false, url: null, fetchedOn: "" };
 }
 
+// Services whose Wikidata network goes by another name than our hub's.
+const HUB_NETWORKS: Record<string, string[]> = {
+  Max: ["HBO", "HBO Max", "Max"],
+  "Apple TV+": ["Apple TV", "Apple TV+"],
+  "Prime Video": ["Amazon Prime Video", "Prime Video"]
+};
+
+// Scored shows made for a service, best first. Only shows with a Wikidata network row count, so
+// this says who a show was made for. It says nothing on where it streams in India.
+export function scoredShowsMadeFor(platform: string, all: Series[]) {
+  const names = HUB_NETWORKS[platform] ?? [platform];
+  return all
+    .filter((series) => networkRow(series.slug)?.networks.some((name) => names.includes(name)))
+    .flatMap((series) => {
+      const [best] = series.seasons
+        .filter((season) => season.bollymeter)
+        .sort((a, b) => b.bollymeter!.score - a.bollymeter!.score);
+      return best ? [{ series, best, score: best.bollymeter!.score }] : [];
+    })
+    .sort((a, b) => b.score - a.score || a.series.title.value.localeCompare(b.series.title.value));
+}
+
+export const networkFactsDate = () => (networkRow(""), networkDate);
+
 export type SeasonFacts = {
   complete: boolean; // our season set is the whole run
   range: string; // "Seasons 1 to 3"

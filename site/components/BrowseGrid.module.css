@@ -251,6 +251,9 @@
 }
 .card:hover .media :global(img) { transform: scale(1.055); }
 
+/* the verdict tag sits in the bottom corner, so the title poster's mark moves above it */
+.media :global(.type-poster__mark) { padding-bottom: 42px; }
+
 /* bottom scrim so the verdict pill always reads over art */
 .media::after {
   content: "";

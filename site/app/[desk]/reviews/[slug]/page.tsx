@@ -1,9 +1,10 @@
 import { notFound } from "next/navigation";
 import { BollyMeter } from "../../../../components/BollyMeter";
 import { DeskTint } from "../../../../components/DeskTint";
+import { FilmCard } from "../../../../components/FilmCard";
 import { FilmHero } from "../../../../components/FilmHero";
 import { JsonLd } from "../../../../components/JsonLd";
-import { filmFactLine, getAllFilms, getFilm } from "../../../../lib/data";
+import { filmFactLine, filmHome, formatDate, getAllFilms, getFilm, type Film } from "../../../../lib/data";
 import { getDesk } from "../../../../lib/desks";
 import { breadcrumbJsonLd, reviewJsonLd } from "../../../../lib/jsonld";
 import { pageSeo } from "../../../../lib/seo";
@@ -41,6 +42,29 @@ export async function generateMetadata(props: { params: Promise<{ desk: string; 
   return { title, description, ...pageSeo({ path: `/${params.desk}/reviews/${params.slug}/`, image: film.poster.src, type: "article" }) };
 }
 
+function creditRows(film: Film): { label: string; value: string }[] {
+  const { director = [], cast = [], runtime_min = null } = film.credits ?? {};
+  return [
+    { label: director.length > 1 ? "Directors" : "Director", value: director.join(", ") },
+    { label: "Cast includes", value: cast.join(", ") },
+    { label: "Running time", value: runtime_min ? `${runtime_min} minutes` : "" }
+  ].filter((row) => row.value);
+}
+
+// Scored films a reader can move on to: same director first, then the same streaming service.
+function relatedScored(film: Film): { heading: string; films: Film[] }[] {
+  const scored = getAllFilms().filter((item) => item.bollymeter && item.slug !== film.slug);
+  const best = (list: Film[]) => list.sort((a, b) => b.bollymeter!.score - a.bollymeter!.score).slice(0, 6);
+  const directors = film.credits?.director ?? [];
+  const byDirector = best(scored.filter((item) => item.credits?.director.some((name) => directors.includes(name))));
+  const home = filmHome(film);
+  const byHome = best(scored.filter((item) => home && filmHome(item) === home && !byDirector.includes(item)));
+  return [
+    { heading: "Scored Films by the Same Director", films: byDirector },
+    { heading: `Scored Films on ${home}`, films: byHome }
+  ].filter((row) => row.films.length > 0);
+}
+
 export default async function ReviewPage(props: { params: Promise<{ desk: string; slug: string }> }) {
   const params = await props.params;
   const film = getFilm(params.desk, params.slug);
@@ -50,6 +74,9 @@ export default async function ReviewPage(props: { params: Promise<{ desk: string
 
   const reviewPath = `/${film.canonical_industry}/reviews/${film.slug}/`;
   const deskLabel = getDesk(film.canonical_industry)?.label ?? film.canonical_industry;
+
+  const credits = film.bollymeter ? [] : creditRows(film);
+  const related = film.bollymeter ? [] : relatedScored(film);
 
   return (
     <DeskTint desk={film.canonical_industry} className="film-page">
@@ -61,19 +88,19 @@ export default async function ReviewPage(props: { params: Promise<{ desk: string
         data={breadcrumbJsonLd([
           { name: "Home", url: "/" },
           { name: film.canonical_industry, url: `/${film.canonical_industry}/` },
-          { name: `${film.title.value} review`, url: reviewPath }
+          { name: film.bollymeter ? `${film.title.value} review` : film.title.value, url: reviewPath }
         ])}
       />
       <FilmHero
         film={film}
-        eyebrow="Review"
+        eyebrow={film.bollymeter ? "Review" : undefined}
         answer={
           film.bollymeter
             ? `${film.title.value} is a BollyAI ${film.bollymeter.score.toFixed(1)}/10${
                 film.verdict.ladder_rung ? ` with a ${film.verdict.ladder_rung} trade verdict` : film.status === "live" ? " with a still-tracking trade verdict" : ""
               }. The score is a craft number, not a box-office cheer chant.`
             : film.status !== "live"
-            ? `${filmFactLine(film)} BollyAI has not scored it.`
+            ? `${filmFactLine(film) || `${film.title.value} has no release date on file for India or the US.`} BollyAI has not scored it.`
             : `${film.title.value} is still in its run. BollyAI is reading the room before scoring it, and the trade verdict stays open until the run ends.`
         }
       />
@@ -100,6 +127,35 @@ export default async function ReviewPage(props: { params: Promise<{ desk: string
               <h2>About the Film</h2>
               <p>{film.logline}</p>
             </section>
+            {credits.length > 0 && (
+              <section className="panel">
+                <h2>Who Made It</h2>
+                <dl className="watch-faq">
+                  {credits.map(({ label, value }) => (
+                    <div key={label}>
+                      <dt>{label}</dt>
+                      <dd>{value}</dd>
+                    </div>
+                  ))}
+                </dl>
+                <p className="desk-films__note desk-films__note--after">
+                  From <a href={film.credits!.source_url}>Wikidata</a>, read {formatDate(film.credits!.fetched_at)}.
+                </p>
+              </section>
+            )}
+            {related.map(({ heading, films }) => (
+              <section className="panel" key={heading}>
+                <h2>{heading}</h2>
+                <div className="film-grid">
+                  {films.map((item) => (
+                    <FilmCard key={item.slug} film={item} type="review" />
+                  ))}
+                </div>
+                {films.some((item) => filmHome(item)) && (
+                  <p className="desk-films__note desk-films__note--after">Streaming names are the global services and can differ in India.</p>
+                )}
+              </section>
+            ))}
             <section className="panel">
               <h2>Why There Is No Score</h2>
               <p>

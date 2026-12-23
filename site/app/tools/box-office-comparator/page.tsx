@@ -1,3 +1,4 @@
+import { releaseSchema } from "../../../lib/jsonld";
 import { AnswerBlock } from "../../../components/AnswerBlock";
 import { BoxOfficeComparatorClient } from "../../../components/BoxOfficeComparatorClient";
 import { JsonLd } from "../../../components/JsonLd";
@@ -32,7 +33,7 @@ export default function BoxOfficeComparatorPage() {
             item: {
               "@type": "Movie",
               name: film.title,
-              datePublished: film.releaseDate,
+              ...releaseSchema(film.release),
               url: `https://bollyai.in${film.trackerPath}`
             }
           }))

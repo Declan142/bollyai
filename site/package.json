@@ -9,7 +9,7 @@
     "lint:aggregate": "node scripts/assert-no-aggregate-rating.mjs",
     "lint:india": "node scripts/assert-india-availability.mjs",
     "lint:static-assets": "node scripts/assert-static-assets.mjs",
-    "test:ott": "node --test lib/ott-feed.test.mjs lib/film-order.test.mjs lib/blurb.test.mjs",
+    "test:ott": "node --test lib/ott-feed.test.mjs lib/film-order.test.mjs lib/blurb.test.mjs lib/film-release.test.mjs",
     "test:boxoffice": "node --test lib/boxoffice-schema.test.mjs"
   },
   "dependencies": {

@@ -20,10 +20,11 @@
     "confidence": "verified"
   },
   "release_date": {
-    "value": "2024-11-27",
-    "source": "wikidata",
-    "fetched_at": "2026-06-13T00:00:00+05:30",
-    "confidence": "verified"
+    "value": null,
+    "place": null,
+    "source": "https://www.wikidata.org/wiki/Q124457266#P577",
+    "fetched_at": "2026-12-24T03:35:18+05:30",
+    "confidence": "unverified"
   },
   "status": "ott",
   "logline": "Moana and Maui reunite for a wider ocean voyage after a call from Moana wayfinding ancestors. Reception is mixed, with critics often finding it entertaining but below the first film.",
@@ -95,5 +96,16 @@
   },
   "poster": null,
   "_quarantine": [],
-  "date_modified": "2026-06-13T00:00:00+05:30"
+  "date_modified": "2026-06-13T00:00:00+05:30",
+  "credits": {
+    "source": "wikidata",
+    "source_url": "https://www.wikidata.org/wiki/Q124457266",
+    "fetched_at": "2026-12-24T03:35:18+05:30",
+    "director": [
+      "David Derrick Jr.",
+      "Dana Ledoux Miller"
+    ],
+    "cast": [],
+    "runtime_min": 100
+  }
 }
