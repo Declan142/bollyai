@@ -26,7 +26,7 @@
     "fetched_at": "2026-06-13T10:14:06+05:30",
     "confidence": "verified"
   },
-  "status": "running",
+  "status": "ended",
   "genres": [
     "Romance",
     "Drama",
@@ -39,10 +39,10 @@
     "attribution": "Poster copyright Netflix / Daniel L. Paulson Productions. Used for criticism and review under fair dealing (Sec 52(1)(a)). Takedown: bollyai.in/takedown"
   },
   "renewal": {
-    "state": "awaiting",
-    "note": "Season 5 premiered June 11, 2026 on Netflix. No sixth season has been announced as of June 2026.",
-    "source": "Wikipedia",
-    "source_url": "https://en.wikipedia.org/wiki/Sweet_Magnolias"
+    "state": "ended",
+    "note": "Netflix cancelled Sweet Magnolias after five seasons, so Season 5 was the last.",
+    "source": "TVLine",
+    "source_url": "https://www.tvline.com/2263038/sweet-magnolias-canceled-netflix-joanna-garcia-swisher-ladies-of-the-house/"
   },
   "seasons": [
     {
@@ -240,5 +240,5 @@
     }
   ],
   "_quarantine": [],
-  "date_modified": "2026-07-13T02:09:22+05:30"
+  "date_modified": "2026-12-24T01:10:00+05:30"
 }

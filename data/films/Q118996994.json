@@ -25,8 +25,8 @@
     "fetched_at": "2026-06-25T02:14:22.544725+05:30",
     "confidence": "verified"
   },
-  "status": "upcoming",
-  "logline": "upcoming film directed by Thomas Kail",
+  "status": "ott",
+  "logline": "Live-action remake of the 2016 Disney animated film, directed by Thomas Kail",
   "budget": null,
   "box_office": {
     "day_rows": [
@@ -74,8 +74,23 @@
     "tracking": false
   },
   "bollymeter": null,
-  "ott": null,
+  "ott": {
+    "platform": {
+      "value": "Disney+",
+      "source": "https://deadline.com/2026/10/moana-disney-plus-live-action-premiere-1237155790/",
+      "fetched_at": "2026-12-24T01:20:00+05:30",
+      "confidence": "verified"
+    },
+    "date": {
+      "value": "2026-10-21",
+      "source": "https://deadline.com/2026/10/moana-disney-plus-live-action-premiere-1237155790/",
+      "fetched_at": "2026-12-24T01:20:00+05:30",
+      "confidence": "verified"
+    },
+    "source_url": "https://deadline.com/2026/10/moana-disney-plus-live-action-premiere-1237155790/",
+    "source_type": "trade"
+  },
   "poster": null,
   "_quarantine": [],
-  "date_modified": "2026-06-25T02:14:22.544725+05:30"
+  "date_modified": "2026-12-24T01:20:00+05:30"
 }

@@ -26,7 +26,7 @@
     "fetched_at": "2026-06-09T12:00:00+05:30",
     "confidence": "verified"
   },
-  "status": "returning",
+  "status": "ended",
   "genres": [
     "Historical",
     "Drama",
@@ -39,10 +39,10 @@
     "attribution": "Poster © Netflix / Katharina Eyssen. Used for criticism and review under fair dealing (Sec 52(1)(a)). Takedown: bollyai.in/takedown"
   },
   "renewal": {
-    "state": "renewed",
-    "note": "Season 3 entered production in 2025. Netflix confirmed renewal after Season 2's November 2024 release.",
-    "source": "Wikipedia",
-    "source_url": "https://en.wikipedia.org/wiki/The_Empress_(TV_series)"
+    "state": "ended",
+    "note": "The Empress has ended. The third and final season was released on Netflix on November 12, 2026.",
+    "source": "Netflix",
+    "source_url": "https://about.netflix.com/en/news/the-empress-date-announcement-of-the-final-and-third-season"
   },
   "seasons": [
     {
@@ -123,5 +123,5 @@
     }
   ],
   "_quarantine": [],
-  "date_modified": "2026-06-09T12:00:00+05:30"
+  "date_modified": "2026-12-24T01:10:00+05:30"
 }

@@ -26,7 +26,7 @@
     "fetched_at": "2026-06-18T12:00:00+05:30",
     "confidence": "verified"
   },
-  "status": "running",
+  "status": "returning",
   "genres": [
     "Drama",
     "Medical",
@@ -40,9 +40,9 @@
   },
   "renewal": {
     "state": "renewed",
-    "note": "BBC One renewed through Series 14 (2025). One of the longest-running drama series in BBC history, with a Christmas special accompanying each season.",
-    "source": "BBC",
-    "source_url": "https://www.bbc.co.uk/mediacentre/latestnews/2024/call-the-midwife-renewed"
+    "note": "The main show is on a break, with a sixteenth series promised \"in due course\". A three-part prequel, Sisters in Arms, takes the Christmas 2026 slot on BBC One.",
+    "source": "Hello!",
+    "source_url": "https://www.hellomagazine.com/film/922538/call-the-midwife-season-16-reveal/"
   },
   "seasons": [
     {
@@ -402,5 +402,5 @@
     }
   ],
   "_quarantine": [],
-  "date_modified": "2026-06-18T12:00:00+05:30"
+  "date_modified": "2026-12-24T01:30:00+05:30"
 }

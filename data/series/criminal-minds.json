@@ -26,7 +26,7 @@
     "fetched_at": "2026-06-18T12:00:00+05:30",
     "confidence": "verified"
   },
-  "status": "running",
+  "status": "returning",
   "genres": [
     "Crime",
     "Thriller",
@@ -41,10 +41,10 @@
     "attribution": "Poster © CBS / ABC Studios. Used for criticism and review under fair dealing (Sec 52(1)(a)). Takedown: bollyai.in/takedown"
   },
   "renewal": {
-    "state": "renewed",
-    "note": "Revived as Criminal Minds: Evolution on Paramount+ in November 2022 after the original CBS run ended in February 2020; renewed through Season 20 premiering 2027.",
-    "source": "Variety",
-    "source_url": "https://variety.com/tv/criminal-minds/"
+    "state": "final-season",
+    "note": "Season 20 will premiere in 2027 and will be the final season on Paramount+. The season list on this page stops at Season 15, the end of the CBS run.",
+    "source": "Paramount+",
+    "source_url": "https://www.paramountplus.com/sneak-peak/criminal-minds-evolution-season-20/"
   },
   "seasons": [
     {
@@ -439,5 +439,5 @@
     }
   ],
   "_quarantine": [],
-  "date_modified": "2026-06-18T12:00:00+05:30"
+  "date_modified": "2026-12-24T01:10:00+05:30"
 }

@@ -26,7 +26,7 @@
     "fetched_at": "2026-06-09T10:00:00+05:30",
     "confidence": "verified"
   },
-  "status": "returning",
+  "status": "running",
   "genres": [
     "Comedy",
     "Mystery",
@@ -40,10 +40,10 @@
     "attribution": "Poster © Hulu / 20th Television. Used for criticism and review under fair dealing (Sec 52(1)(a)). Takedown: bollyai.in/takedown"
   },
   "renewal": {
-    "state": "renewed",
-    "note": "Renewed for Season 6, set to film in London, announced October 2025 after Season 5 concluded on October 28, 2025.",
+    "state": "awaiting",
+    "note": "Season 6, set in London and titled Only Murders in London, premiered on Hulu on December 8, 2026. New episodes arrive on Tuesdays.",
     "source": "Variety",
-    "source_url": "https://variety.com/2025/tv/news/only-murders-in-the-building-renewed-season-6-1236180437/"
+    "source_url": "https://au.variety.com/2026/tv/news/tv-news-roundup-week-of-august-24-39708/"
   },
   "seasons": [
     {
@@ -235,5 +235,5 @@
     }
   ],
   "_quarantine": [],
-  "date_modified": "2026-06-09T10:00:00+05:30"
+  "date_modified": "2026-12-24T01:10:00+05:30"
 }

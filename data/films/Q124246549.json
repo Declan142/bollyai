@@ -25,7 +25,7 @@
     "fetched_at": "2026-06-13T00:00:00+05:30",
     "confidence": "verified"
   },
-  "status": "live",
+  "status": "ott",
   "logline": "Jon Favreau brings Din Djarin and Grogu from The Mandalorian into a theatrical Star Wars continuation after the fall of the Empire. Reviews are mixed, with fans warmer than critics.",
   "budget": null,
   "box_office": {
@@ -77,8 +77,23 @@
     "score": 5.9,
     "basis": "Rotten Tomatoes and Metacritic show mixed critic reception with a stronger audience response. The score treats it as fan-pleasing franchise continuation, not a major critical event."
   },
-  "ott": null,
+  "ott": {
+    "platform": {
+      "value": "Disney+",
+      "source": "https://press.disneyplus.com/news/star-wars-the-mandalorian",
+      "fetched_at": "2026-12-24T01:20:00+05:30",
+      "confidence": "verified"
+    },
+    "date": {
+      "value": "2026-09-02",
+      "source": "https://press.disneyplus.com/news/star-wars-the-mandalorian",
+      "fetched_at": "2026-12-24T01:20:00+05:30",
+      "confidence": "verified"
+    },
+    "source_url": "https://press.disneyplus.com/news/star-wars-the-mandalorian",
+    "source_type": "press"
+  },
   "poster": null,
   "_quarantine": [],
-  "date_modified": "2026-06-13T00:00:00+05:30"
+  "date_modified": "2026-12-24T01:20:00+05:30"
 }

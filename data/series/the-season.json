@@ -27,7 +27,11 @@
     "confidence": "verified"
   },
   "status": "running",
-  "genres": ["Drama", "Thriller", "Romance"],
+  "genres": [
+    "Drama",
+    "Thriller",
+    "Romance"
+  ],
   "logline": "Old money and new arrivals collide when a friend group descends on Hong Kong for a summer of yachts, secrets, and score-settling as boating season begins.",
   "poster": {
     "src": "/img/series/the-season/poster.jpg",
@@ -36,9 +40,9 @@
   },
   "renewal": {
     "state": "awaiting",
-    "note": "All 6 episodes of season 1 released June 17, 2026; no season 2 decision announced yet as of this writing.",
-    "source": "Wikipedia",
-    "source_url": "https://en.wikipedia.org/wiki/The_Season"
+    "note": "The first season of The Season, a drama set in Hong Kong's wealthy social scene, was released on Hulu in June 2026.",
+    "source": "ABC News",
+    "source_url": "https://abcnews.com/culture/story/hulus-season-new-perfect-summer-watch/?id=134116757"
   },
   "seasons": [
     {
@@ -74,5 +78,5 @@
     }
   ],
   "_quarantine": [],
-  "date_modified": "2026-07-04T15:35:34+05:30"
+  "date_modified": "2026-12-24T01:10:00+05:30"
 }

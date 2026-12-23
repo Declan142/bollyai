@@ -26,8 +26,13 @@
     "fetched_at": "2026-06-18T12:00:00+05:30",
     "confidence": "verified"
   },
-  "status": "running",
-  "genres": ["Crime", "Drama", "Mystery", "Thriller"],
+  "status": "returning",
+  "genres": [
+    "Crime",
+    "Drama",
+    "Mystery",
+    "Thriller"
+  ],
   "logline": "A detective investigates murders and serious crime in the remote Shetland Islands, where the archipelago's isolation, tight community bonds, and stark landscape make every crime resonate far beyond its immediate facts.",
   "poster": {
     "src": "/img/series/shetland/poster.jpg",
@@ -36,9 +41,9 @@
   },
   "renewal": {
     "state": "renewed",
-    "note": "An eleventh series has been commissioned, with Alison O'Donnell departing after that final season. Ashley Jensen continues as DI Ruth Calder following Douglas Henshall's exit after Series 7.",
-    "source": "Wikipedia",
-    "source_url": "https://en.wikipedia.org/wiki/Shetland_(TV_series)"
+    "note": "The show has been renewed for series 12, with Ashley Jensen returning and filming due to begin in 2027.",
+    "source": "BBC Countryfile Magazine",
+    "source_url": "https://www.countryfile.com/tv/cult-classic-bbc-drama-shetland-returns-for-12th-series"
   },
   "seasons": [
     {
@@ -304,5 +309,5 @@
     }
   ],
   "_quarantine": [],
-  "date_modified": "2026-06-18T12:00:00+05:30"
+  "date_modified": "2026-12-24T01:30:00+05:30"
 }

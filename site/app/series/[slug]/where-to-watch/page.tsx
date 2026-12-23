@@ -100,8 +100,8 @@ export default async function WhereToWatchPage(props: { params: Promise<{ slug: 
       : series.renewal.state === "ended" || series.renewal.state === "limited"
         ? `${t} is complete - no further seasons are planned.`
         : series.renewal.state === "final-season"
-          ? `${t} is in its final season.`
-          : `A new season of ${t} has not been confirmed yet.`;
+          ? `${t} is ending with its final season.`
+          : `No further season of ${t} has been confirmed yet.`;
 
   return (
     <DeskTint desk={series.canonical_industry} className="film-page">

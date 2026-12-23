@@ -26,7 +26,7 @@
     "fetched_at": "2026-06-09T10:25:00+05:30",
     "confidence": "verified"
   },
-  "status": "returning",
+  "status": "running",
   "genres": [
     "Comedy",
     "Romance",
@@ -40,9 +40,9 @@
   },
   "renewal": {
     "state": "final-season",
-    "note": "Season 5 aired December 2025. Season 6 has been announced as the final series.",
-    "source": "Wikipedia",
-    "source_url": "https://en.wikipedia.org/wiki/Emily_in_Paris"
+    "note": "Season 6 is the last. Netflix set it for December 24, 2026. The verdict on this page covers the show up to Season 5.",
+    "source": "Netflix Tudum",
+    "source_url": "https://www.netflix.com/tudum/articles/emily-in-paris-season-6-plot-release-date-news"
   },
   "seasons": [
     {
@@ -825,5 +825,5 @@
     }
   ],
   "_quarantine": [],
-  "date_modified": "2026-07-05T13:30:00+05:30"
+  "date_modified": "2026-12-24T01:10:00+05:30"
 }

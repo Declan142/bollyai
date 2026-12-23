@@ -26,7 +26,7 @@
     "fetched_at": "2026-06-13T12:00:00+05:30",
     "confidence": "verified"
   },
-  "status": "running",
+  "status": "returning",
   "genres": [
     "Drama",
     "Medical",
@@ -40,9 +40,9 @@
   },
   "renewal": {
     "state": "renewed",
-    "note": "Renewed through Season 3 in January 2026, ahead of Season 2's January 8 premiere on Max.",
-    "source": "Wikipedia",
-    "source_url": "https://en.wikipedia.org/wiki/The_Pitt_(TV_series)"
+    "note": "Season 3 premieres on HBO Max on January 7, 2027. Season 2 began on January 8, 2026.",
+    "source": "Variety",
+    "source_url": "https://au.variety.com/2026/tv/news/the-pitt-season-3-release-date-hbo-max-42924/"
   },
   "seasons": [
     {
@@ -303,5 +303,5 @@
     }
   ],
   "_quarantine": [],
-  "date_modified": "2026-06-13T12:00:00+05:30"
+  "date_modified": "2026-12-24T01:10:00+05:30"
 }

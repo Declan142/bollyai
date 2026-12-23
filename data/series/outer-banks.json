@@ -26,7 +26,7 @@
     "fetched_at": "2026-06-09T12:00:00+05:30",
     "confidence": "verified"
   },
-  "status": "returning",
+  "status": "ended",
   "genres": [
     "Mystery",
     "Adventure",
@@ -41,10 +41,10 @@
     "attribution": "Poster © Netflix / Red Canoe Productions. Used for criticism and review under fair dealing (Sec 52(1)(a)). Takedown: bollyai.in/takedown"
   },
   "renewal": {
-    "state": "final-season",
-    "note": "Renewed for a fifth and final season, confirmed to premiere in 2026. Creators Jonas Pate, Josh Pate, and Shannon Burke have signalled the story concludes with Season 5.",
-    "source": "Wikipedia",
-    "source_url": "https://en.wikipedia.org/wiki/Outer_Banks_(TV_series)"
+    "state": "ended",
+    "note": "Outer Banks has ended. The fifth and final season, with 10 episodes, was released on Netflix on August 20, 2026.",
+    "source": "Netflix Tudum",
+    "source_url": "https://www.netflix.com/tudum/articles/outer-banks-season-5"
   },
   "seasons": [
     {
@@ -313,5 +313,5 @@
     }
   ],
   "_quarantine": [],
-  "date_modified": "2026-07-05T14:00:00+05:30"
+  "date_modified": "2026-12-24T01:10:00+05:30"
 }

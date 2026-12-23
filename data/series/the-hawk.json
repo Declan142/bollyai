@@ -26,7 +26,7 @@
     "fetched_at": "2026-07-23T21:40:14+05:30",
     "confidence": "verified"
   },
-  "status": "running",
+  "status": "ended",
   "genres": [
     "Comedy",
     "Sports"
@@ -38,10 +38,10 @@
     "attribution": "Poster © Netflix / Gloria Sanchez Productions. Used for criticism and review under fair dealing (Sec 52(1)(a)). Takedown: bollyai.in/takedown"
   },
   "renewal": {
-    "state": "awaiting",
-    "note": "The ten-episode first season released in full on Netflix on July 16, 2026. No second-season decision has been announced.",
-    "source": "Wikipedia",
-    "source_url": "https://en.wikipedia.org/wiki/The_Hawk_(TV_series)"
+    "state": "ended",
+    "note": "Netflix cancelled The Hawk after one season of 10 episodes.",
+    "source": "TheWrap",
+    "source_url": "https://thewrap.com/media-platforms/tv/will-ferrell-the-hawk-netflix-canceled-one-season"
   },
   "seasons": [
     {
@@ -82,5 +82,5 @@
     }
   ],
   "_quarantine": [],
-  "date_modified": "2026-07-23T21:40:14+05:30"
+  "date_modified": "2026-12-24T01:10:00+05:30"
 }

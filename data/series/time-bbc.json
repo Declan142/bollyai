@@ -26,8 +26,12 @@
     "fetched_at": "2026-06-16T12:00:00+05:30",
     "confidence": "verified"
   },
-  "status": "returning",
-  "genres": ["Drama", "Crime", "Psychological"],
+  "status": "running",
+  "genres": [
+    "Drama",
+    "Crime",
+    "Psychological"
+  ],
   "logline": "Jimmy McGovern's anthology prison drama puts two extraordinary actors in opposite cells: in Season 1, Sean Bean as a guilt-consumed prisoner and Stephen Graham as the officer trapped between duty and mercy.",
   "poster": {
     "src": "/img/series/time-bbc/poster.jpg",
@@ -35,10 +39,10 @@
     "attribution": "Poster © BBC One / ITV Studios. Used for criticism and review under fair dealing (Sec 52(1)(a)). Takedown: bollyai.in/takedown"
   },
   "renewal": {
-    "state": "renewed",
-    "note": "Series 3 confirmed in November 2025 with Siobhan Finneran returning as prison chaplain; new lead cast to be announced.",
-    "source": "BBC",
-    "source_url": "https://www.bbc.co.uk/mediacentre/2025/time-series-3"
+    "state": "awaiting",
+    "note": "Series 3, set in a young offenders institution, aired on BBC One in October 2026. David Tennant starred, with Siobhan Finneran returning as the prison chaplain.",
+    "source": "The Spectator Australia",
+    "source_url": "https://www.spectator.com.au/2026/10/bbc1s-time-isnt-subtle-but-its-still-riveting/"
   },
   "seasons": [
     {
@@ -123,5 +127,5 @@
     }
   ],
   "_quarantine": [],
-  "date_modified": "2026-06-16T12:00:00+05:30"
+  "date_modified": "2026-12-24T01:10:00+05:30"
 }

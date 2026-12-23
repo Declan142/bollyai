@@ -26,8 +26,11 @@
     "fetched_at": "2026-06-18T12:00:00+05:30",
     "confidence": "verified"
   },
-  "status": "running",
-  "genres": ["Comedy", "Slice of Life"],
+  "status": "returning",
+  "genres": [
+    "Comedy",
+    "Slice of Life"
+  ],
   "logline": "Five catastrophically self-interested friends run a dive bar in Philadelphia, scheme constantly, learn nothing, and somehow remain friends because none of them are capable of anything better.",
   "poster": {
     "src": "/img/series/its-always-sunny-in-philadelphia/poster.jpg",
@@ -35,10 +38,10 @@
     "attribution": "Poster © FX Productions / RCG Productions. Used for criticism and review under fair dealing (Sec 52(1)(a)). Takedown: bollyai.in/takedown"
   },
   "renewal": {
-    "state": "returning",
-    "note": "Season 17 aired July to August 2025. As of June 2026, the show holds the record for the longest-running American live-action sitcom by seasons. Season 18 is in development.",
-    "source": "Wikipedia",
-    "source_url": "https://en.wikipedia.org/wiki/It%27s_Always_Sunny_in_Philadelphia"
+    "state": "awaiting",
+    "note": "Season 18 began on FX on August 17, 2026.",
+    "source": "Variety",
+    "source_url": "https://au.variety.com/2026/tv/news/its-always-sunny-in-philadelphia-season-18-release-date-38598/"
   },
   "seasons": [
     {
@@ -579,5 +582,5 @@
     }
   ],
   "_quarantine": [],
-  "date_modified": "2026-06-18T12:00:00+05:30"
+  "date_modified": "2026-12-24T01:30:00+05:30"
 }

@@ -26,7 +26,7 @@
     "fetched_at": "2026-06-09T10:05:00+05:30",
     "confidence": "verified"
   },
-  "status": "returning",
+  "status": "ended",
   "genres": [
     "Drama",
     "Historical",
@@ -39,10 +39,10 @@
     "attribution": "Poster © BBC / Company Pictures / Playground Entertainment. Used for criticism and review under fair dealing (Sec 52(1)(a)). Takedown: bollyai.in/takedown"
   },
   "renewal": {
-    "state": "renewed",
-    "note": "Season 2, titled Wolf Hall: The Mirror and the Light, aired on BBC One from November to December 2024, adapting Hilary Mantel's third novel. The series continued with Mark Rylance reprising Thomas Cromwell.",
-    "source": "Wikipedia",
-    "source_url": "https://en.wikipedia.org/wiki/Wolf_Hall_(TV_series)"
+    "state": "ended",
+    "note": "Wolf Hall is complete. Its second and final season, The Mirror and the Light, adapted the last book of Hilary Mantel's trilogy.",
+    "source": "The Arts Desk",
+    "source_url": "https://theartsdesk.com/tv/wolf-hall-mirror-and-light-bbc-one-review-handsome-finale-hilary-mantel-adaptation"
   },
   "seasons": [
     {
@@ -138,5 +138,5 @@
     }
   ],
   "_quarantine": [],
-  "date_modified": "2026-06-09T10:05:00+05:30"
+  "date_modified": "2026-12-24T01:10:00+05:30"
 }

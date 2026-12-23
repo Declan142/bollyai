@@ -26,7 +26,7 @@
     "fetched_at": "2026-06-09T10:00:00+05:30",
     "confidence": "verified"
   },
-  "status": "running",
+  "status": "returning",
   "genres": [
     "Mystery",
     "Thriller",
@@ -41,10 +41,10 @@
     "attribution": "Poster © Netflix / A+E Studios. Used for criticism and review under fair dealing (Sec 52(1)(a)). Takedown: bollyai.in/takedown"
   },
   "renewal": {
-    "state": "running",
-    "note": "A fifth and confirmed final season was ordered on January 28, 2026. Season 4 debuted February 5, 2026. The show is adapted from Michael Connelly's Mickey Haller novel series.",
-    "source": "Deadline",
-    "source_url": "https://deadline.com/2026/01/the-lincoln-lawyer-renewed-season-5-final-season-netflix-1236261680/"
+    "state": "final-season",
+    "note": "The fifth and final season premieres on Netflix on February 11, 2027.",
+    "source": "Netflix Tudum",
+    "source_url": "https://www.netflix.com/tudum/articles/the-lincoln-lawyer-season-5-cast-release-date-news"
   },
   "seasons": [
     {
@@ -202,5 +202,5 @@
     }
   ],
   "_quarantine": [],
-  "date_modified": "2026-07-05T14:30:00+05:30"
+  "date_modified": "2026-12-24T01:10:00+05:30"
 }

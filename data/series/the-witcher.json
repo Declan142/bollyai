@@ -26,7 +26,7 @@
     "fetched_at": "2026-06-08T05:00:00+05:30",
     "confidence": "verified"
   },
-  "status": "running",
+  "status": "returning",
   "genres": [
     "Fantasy",
     "Action",
@@ -39,10 +39,10 @@
     "attribution": "Poster © Netflix. Used for criticism and review under fair dealing (Sec 52(1)(a)). Takedown: bollyai.in/takedown"
   },
   "renewal": {
-    "state": "running",
-    "note": "Season 4 premiered October 2025 with Liam Hemsworth replacing Henry Cavill as Geralt; no Season 5 confirmation as of June 2026.",
-    "source": "Wikipedia",
-    "source_url": "https://en.wikipedia.org/wiki/The_Witcher_(TV_series)"
+    "state": "final-season",
+    "note": "Season 4 was released on October 30, 2025. The fifth and final season has been filmed and is now expected in 2027, What's on Netflix reports.",
+    "source": "What's on Netflix",
+    "source_url": "https://www.whats-on-netflix.com/news/the-witcher-season-5-netflix-release-date-story-details/"
   },
   "seasons": [
     {
@@ -673,5 +673,5 @@
     }
   ],
   "_quarantine": [],
-  "date_modified": "2026-06-12T16:32:31+05:30"
+  "date_modified": "2026-12-24T01:10:00+05:30"
 }

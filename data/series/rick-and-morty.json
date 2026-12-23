@@ -26,8 +26,13 @@
     "fetched_at": "2026-06-18T12:00:00+05:30",
     "confidence": "verified"
   },
-  "status": "running",
-  "genres": ["Sci-Fi", "Comedy", "Adventure", "Psychological"],
+  "status": "returning",
+  "genres": [
+    "Sci-Fi",
+    "Comedy",
+    "Adventure",
+    "Psychological"
+  ],
   "logline": "A genius alcoholic scientist and his anxious teenage grandson ricochet across infinite dimensions, dismantling sci-fi conventions and family sitcom tropes in equal measure.",
   "poster": {
     "src": "/img/series/rick-and-morty/poster.jpg",
@@ -35,10 +40,10 @@
     "attribution": "Poster © Adult Swim / Williams Street. Used for criticism and review under fair dealing (Sec 52(1)(a)). Takedown: bollyai.in/takedown"
   },
   "renewal": {
-    "state": "running",
-    "note": "Season 9 aired May-July 2026. Adult Swim has not announced a cancellation; the series continues under its 70-episode renewal deal signed in 2018.",
-    "source": "Wikipedia",
-    "source_url": "https://en.wikipedia.org/wiki/Rick_and_Morty"
+    "state": "renewed",
+    "note": "Season 9 ran from May 24 to July 26, 2026. The show is renewed through Season 12, and its makers are targeting summer 2027 for Season 10.",
+    "source": "Bleeding Cool",
+    "source_url": "https://bleedingcool.com/tv/rick-and-morty-season-10-tracking-for-summer-2027-harmon-marder/"
   },
   "seasons": [
     {
@@ -322,11 +327,11 @@
         "pull_quotes": []
       },
       "audience": null,
-      "review_body": "Season 9 is currently airing (May-July 2026) and carries a 100% Rotten Tomatoes score based on early reviews. The new voice performances are fully internalised and the show's mythology confidence is at a post-Roiland high. Full critical consensus is still forming as the season completes its run.",
+      "review_body": "Season 9 ran from May 24 to July 26, 2026 and carried a 100% Rotten Tomatoes score in its early reviews. The new voice performances are fully internalised and the show's mythology confidence is at a post-Roiland high.",
       "season_over_season": "Season 9 arrives with early assessments pointing to the show's best work since the voice recasting.",
       "episode_reviews": []
     }
   ],
   "_quarantine": [],
-  "date_modified": "2026-06-18T12:00:00+05:30"
+  "date_modified": "2026-12-24T01:20:00+05:30"
 }
