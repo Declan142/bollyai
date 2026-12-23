@@ -22,14 +22,14 @@ export function breadcrumbJsonLd(items: Array<{ name: string; url: string }>) {
 }
 
 // Same date and country as the page shows. No labelled date on the page, none here.
-export function releaseSchema(release: { date: string; where: string } | null) {
+export function releaseSchema(release: { date: string } | null) {
   if (!release) return {};
   return {
     datePublished: release.date,
     releasedEvent: {
       "@type": "PublicationEvent",
       startDate: release.date,
-      location: { "@type": "Country", name: release.where === "the US" ? "United States" : release.where }
+      location: { "@type": "Country", name: "United States" }
     }
   };
 }

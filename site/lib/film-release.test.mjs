@@ -8,13 +8,13 @@ const films = readdirSync(filmsDir)
   .filter((file) => file.endsWith(".json"))
   .map((file) => JSON.parse(readFileSync(new URL(file, filmsDir), "utf8")));
 
-test("every film date on file names its country, India or US", () => {
+test("every film date on file is a US date and says so", () => {
   assert.ok(films.length > 0);
   for (const { slug, release_date } of films) {
     if (release_date.value === null) assert.equal(release_date.place, null, slug);
     else {
       assert.match(release_date.value, /^\d{4}-\d\d-\d\d$/, slug);
-      assert.ok(["India", "US"].includes(release_date.place), `${slug} has a date without a place`);
+      assert.equal(release_date.place, "US", `${slug} has a date without a US place`);
     }
   }
 });

@@ -4,7 +4,7 @@ import { DeskTint } from "../../../../components/DeskTint";
 import { FilmCard } from "../../../../components/FilmCard";
 import { FilmHero } from "../../../../components/FilmHero";
 import { JsonLd } from "../../../../components/JsonLd";
-import { filmFactLine, filmHome, formatDate, getAllFilms, getFilm, type Film } from "../../../../lib/data";
+import { filmFactLine, filmHome, filmRelease, formatDate, getAllFilms, getFilm, type Film } from "../../../../lib/data";
 import { getDesk } from "../../../../lib/desks";
 import { breadcrumbJsonLd, reviewJsonLd } from "../../../../lib/jsonld";
 import { pageSeo } from "../../../../lib/seo";
@@ -16,6 +16,31 @@ export function generateStaticParams() {
     desk: film.canonical_industry,
     slug: film.slug
   }));
+}
+
+// A film with no score is named for what its page holds, and only the parts it really has.
+function unscoredTitle(film: Film): string | { absolute: string } {
+  const parts = [
+    filmRelease(film) && "release date",
+    film.credits?.cast.length && "cast",
+    filmHome(film) && "where it streams"
+  ].filter((part): part is string => Boolean(part));
+  const list = parts.length > 1 ? `${parts.slice(0, -1).join(", ")} and ${parts.at(-1)}` : parts[0] ?? "film facts";
+  const title = `${film.title.value}: ${list}`;
+  // Same limit as the where-to-watch titles: the site name goes when it would pass 60 characters.
+  return `${title} | BollyAI`.length > 60 ? { absolute: title } : title;
+}
+
+function unscoredDescription(film: Film): string {
+  const { director = [], cast = [] } = film.credits ?? {};
+  return [
+    filmFactLine(film),
+    director.length > 0 && `Directed by ${director.join(" and ")}.`,
+    cast.length > 0 && `Cast includes ${cast.slice(0, 3).join(", ")}.`,
+    "BollyAI has not scored it."
+  ]
+    .filter((sentence): sentence is string => Boolean(sentence))
+    .reduce((text, sentence) => (`${text} ${sentence}`.trim().length > 158 ? text : `${text} ${sentence}`.trim()), "");
 }
 
 export async function generateMetadata(props: { params: Promise<{ desk: string; slug: string }> }) {
@@ -31,14 +56,14 @@ export async function generateMetadata(props: { params: Promise<{ desk: string; 
     ? `${filmTitle} Review: ${rung} Trade Verdict`
     : score
     ? `${filmTitle} Review: BollyMeter ${score}/10`
-    : `${filmTitle} Review - Verdict Tracking`;
+    : unscoredTitle(film);
   const verdictPart = rung
     ? `Verdict: ${rung}${score ? `, BollyMeter ${score}/10` : ""}.`
     : score
     ? `BollyMeter ${score}/10, verdict still open.`
     : film.status === "live" ? "Verdict tracking, run not closed yet." : "No BollyAI verdict yet.";
   const raw = `Is ${filmTitle} worth watching? ${verdictPart} ${film.logline}`;
-  const description = raw.slice(0, 158).replace(/\s+\S*$/, "");
+  const description = !rung && !score ? unscoredDescription(film) : raw.slice(0, 158).replace(/\s+\S*$/, "");
   return { title, description, ...pageSeo({ path: `/${params.desk}/reviews/${params.slug}/`, image: film.poster.src, type: "article" }) };
 }
 
@@ -100,7 +125,7 @@ export default async function ReviewPage(props: { params: Promise<{ desk: string
                 film.verdict.ladder_rung ? ` with a ${film.verdict.ladder_rung} trade verdict` : film.status === "live" ? " with a still-tracking trade verdict" : ""
               }. The score is a craft number, not a box-office cheer chant.`
             : film.status !== "live"
-            ? `${filmFactLine(film) || `${film.title.value} has no release date on file for India or the US.`} BollyAI has not scored it.`
+            ? `${filmFactLine(film) || `${film.title.value} has no US release date on file.`} BollyAI has not scored it.`
             : `${film.title.value} is still in its run. BollyAI is reading the room before scoring it, and the trade verdict stays open until the run ends.`
         }
       />

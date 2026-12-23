@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Fill release date with its country, director, cast and running time for every film, from Wikidata.
 
-Date rule: the earliest India date, else the earliest US date, else no date. A date tied to a city,
-a state or a cinema does not count, because that is usually a premiere. The country is stored beside
+Date rule: the earliest US date that Wikidata has not withdrawn, else no date. India rows are not used:
+most only repeat the US day (Zootopia 2 says 26 November 2025, but it opened in India on the 28th).
+A date tied to a city, a state or a cinema does not count, because that is usually a premiere. The country is stored beside
 the date (`release_date.place`), and pages never show a date without it.
 
 Usage: python3 scripts/batch/film_facts_wikidata.py [--dry-run] [--cache FILE]
@@ -20,7 +21,7 @@ from zoneinfo import ZoneInfo
 
 FILMS = Path(__file__).resolve().parents[2] / "data" / "films"
 API = "https://www.wikidata.org/w/api.php?"
-INDIA, US, MINUTE, ENGLISH = "Q668", "Q30", "Q7727", "Q1860"
+US, MINUTE, ENGLISH = "Q30", "Q7727", "Q1860"
 CAST_SHOWN = 6
 # Wikidata and Wikipedia give different US days for these (checked 24 Dec 2026), so no date is printed.
 CONTESTED = {
@@ -52,20 +53,15 @@ def ids(entity: dict, prop: str) -> list[str]:
 
 
 def release(entity: dict) -> tuple[str | None, str | None]:
-    dates: dict[str, list[str]] = {INDIA: [], US: []}
+    dates: list[str] = []
     for claim in claims(entity, "P577"):
         value = claim["mainsnak"]["datavalue"]["value"]
         if value["precision"] != 11:
             continue
         for place in claim.get("qualifiers", {}).get("P291", []):
-            place_id = place["datavalue"]["value"]["id"] if place["snaktype"] == "value" else None
-            if place_id in dates:
-                dates[place_id].append(value["time"][1:11])
-    if dates[INDIA]:
-        return min(dates[INDIA]), "India"
-    if dates[US]:
-        return min(dates[US]), "US"
-    return None, None
+            if place["snaktype"] == "value" and place["datavalue"]["value"]["id"] == US:
+                dates.append(value["time"][1:11])
+    return (min(dates), "US") if dates else (None, None)
 
 
 def runtime(entity: dict) -> int | None:

@@ -36,8 +36,8 @@ export type Film = {
   canonical_industry: DeskSlug;
   title: SourceValue<string>;
   original_language: SourceValue<string>;
-  // The date and the country it belongs to travel together. No India or US date on file: both null.
-  release_date: SourceValue<string | null> & { place: "India" | "US" | null };
+  // The date and the country it belongs to travel together. No US date on file: both null.
+  release_date: SourceValue<string | null> & { place: "US" | null };
   credits?: {
     source: string;
     source_url: string;
@@ -598,7 +598,7 @@ export function filmHome(film: Film): string | null {
 export function filmRelease(film: Film): { date: string; label: string; where: string } | null {
   const { value, place } = film.release_date;
   if (!value || !place) return null;
-  return { date: value, label: `${place} release`, where: place === "US" ? "the US" : place };
+  return { date: value, label: `${place} release`, where: "the US" };
 }
 
 // One plain sentence on a film with no score: when it came out and where it streams.
